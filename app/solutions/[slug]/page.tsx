@@ -56,12 +56,12 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
   };
 
   return (
-    <PageShell eyebrow={`${product.name} · ${product.label}`} title={p.headline} description={p.summary} align="center" withCta>
+    <PageShell eyebrow={`${product.name} · ${product.label}`} title={p.headline} description={p.summary} align="center">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* actions */}
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
-        <BookingLink className={buttonStyles.primary}>
+        <BookingLink topic={product.name} className={buttonStyles.primary}>
           {p.cta} <ArrowRight className="size-4" />
         </BookingLink>
         <Link href={routes.solutions} className={buttonStyles.ghost}>

@@ -5,8 +5,7 @@ import { motion } from "framer-motion";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 export { buttonStyles } from "@/components/ui/styles";
-import { scrollToContact } from "@/lib/hooks";
-import { routes, siteConfig } from "@/lib/site";
+import { routes } from "@/lib/site";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -37,7 +36,7 @@ export function Reveal({
 
 /* ───────────────────────── Container ───────────────────────── */
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-16", className)}>{children}</div>;
 }
 
 /* ───────────────────────── Section heading ───────────────────────── */
@@ -84,31 +83,20 @@ export function SpotlightCard({
 }
 
 /* ───────────────────────── Buttons ───────────────────────── */
-/**
- * Link tới form tư vấn. Nếu trang hiện tại có form: cuộn mượt + focus ô email.
- * Nếu không: điều hướng về `/#contact`.
- */
+/** Link tới trang liên hệ. `topic` được điền sẵn vào ô nhu cầu của form. */
 export function BookingLink({
   children,
   className,
   onNavigate,
+  topic,
 }: {
   children: ReactNode;
   className?: string;
   onNavigate?: () => void;
+  topic?: string;
 }) {
   return (
-    <Link
-      href={routes.contact}
-      className={className}
-      onClick={(e) => {
-        onNavigate?.();
-        if (scrollToContact(siteConfig.contactAnchor)) {
-          e.preventDefault();
-          history.replaceState(null, "", `#${siteConfig.contactAnchor}`);
-        }
-      }}
-    >
+    <Link href={topic ? `${routes.contact}?topic=${encodeURIComponent(topic)}` : routes.contact} className={className} onClick={onNavigate}>
       {children}
     </Link>
   );

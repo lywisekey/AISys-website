@@ -2,7 +2,7 @@ import { Hero } from "@/components/Hero";
 import { BentoProducts } from "@/components/BentoProducts";
 import { HowItWorks } from "@/components/HowItWorks";
 import { BlogPreview } from "@/components/BlogPreview";
-import { FooterCTA } from "@/components/FooterCTA";
+import { SiteFooter } from "@/components/FooterCTA";
 
 export default function HomePage() {
   return (
@@ -11,7 +11,7 @@ export default function HomePage() {
       <BentoProducts />
       <HowItWorks />
       <BlogPreview />
-      <FooterCTA />
+      <SiteFooter />
     </main>
   );
 }

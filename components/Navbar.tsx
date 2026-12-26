@@ -62,7 +62,7 @@ export function Navbar() {
           : "border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Điều hướng chính">
+      <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-16" aria-label="Điều hướng chính">
         <Logo priority />
 
         {/* Desktop menu */}
@@ -147,7 +147,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>Đặt lịch tư vấn</BookingLink>
+          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>Liên hệ</BookingLink>
           <button
             type="button"
             className="flex size-9 items-center justify-center rounded-lg border border-line text-fg md:hidden"
@@ -205,7 +205,7 @@ export function Navbar() {
               )}
               <div className="pt-3">
                 <BookingLink onNavigate={closeAll} className={cn(buttonStyles.primary, "w-full")}>
-                  Đặt lịch tư vấn
+                  Liên hệ
                 </BookingLink>
               </div>
             </div>

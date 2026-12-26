@@ -36,14 +36,3 @@ export function useMediaQuery(query: string) {
 
   return matches;
 }
-
-/** Cuộn tới form tư vấn và focus ô email. */
-export function scrollToContact(anchor = "contact") {
-  const section = document.getElementById(anchor);
-  if (!section) return false;
-  section.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.setTimeout(() => {
-    document.getElementById("contact-email")?.focus({ preventScroll: true });
-  }, 600);
-  return true;
-}

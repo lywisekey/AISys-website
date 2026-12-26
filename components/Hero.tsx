@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/visuals/ArchitectureDiagram";
 import { BookingLink, Container, buttonStyles } from "@/components/ui/primitives";
 import { siteConfig } from "@/lib/site";
@@ -52,8 +52,8 @@ export function Hero() {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <BookingLink className={cn(buttonStyles.secondary, "h-11 w-full px-5 sm:w-auto")}>
-              <CalendarDays className="size-4 text-muted" />
-              Đặt lịch tư vấn
+              <MessageSquare className="size-4 text-muted" />
+              Liên hệ
             </BookingLink>
           </motion.div>
         </div>

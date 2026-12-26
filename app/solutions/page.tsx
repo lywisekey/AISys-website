@@ -24,11 +24,10 @@ export default function SolutionsPage() {
       title="Bốn giải pháp, một nền tảng"
       description="Mỗi giải pháp là một hệ thống chúng tôi đang tự dùng mỗi ngày. Software Factory làm ra phần mềm, AI Agents gánh việc lặp lại, AI Security kiểm tra trước khi ra thực tế, AI SEO mang khách hàng tới."
       align="center"
-      withCta
     >
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>
-          Đặt lịch tư vấn <ArrowRight className="size-4" />
+          Liên hệ <ArrowRight className="size-4" />
         </BookingLink>
         <Link href={routes.services} className={buttonStyles.ghost}>
           Cách hợp tác

@@ -27,11 +27,10 @@ export default function ServicesPage() {
       title="Làm việc với AISys"
       description="Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn."
       align="center"
-      withCta
     >
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>
-          Đặt buổi 60 phút <ArrowRight className="size-4" />
+          Liên hệ đặt buổi 60 phút <ArrowRight className="size-4" />
         </BookingLink>
         <Link href={routes.solutions} className={buttonStyles.ghost}>
           Xem 4 giải pháp
@@ -72,7 +71,7 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-8">
-                  <BookingLink className={cn(e.featured ? buttonStyles.primary : buttonStyles.secondary, "w-full")}>{e.cta}</BookingLink>
+                  <BookingLink topic={e.name} className={cn(e.featured ? buttonStyles.primary : buttonStyles.secondary, "w-full")}>{e.cta}</BookingLink>
                 </div>
               </div>
             </Reveal>

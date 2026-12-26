@@ -12,7 +12,6 @@ export const siteConfig = {
   description:
     "Xây dựng, vận hành và bảo mật hệ sinh thái AI cho doanh nghiệp: Software Factory, Enterprise AI Agents, AI Security và AI SEO.",
   contactEmail: "greenlabs80@gmail.com",
-  contactAnchor: "contact",
   copyrightYear: 2026,
   foundedYear: 2020,
   saasUrl: "https://toolgo.app/",
@@ -27,9 +26,8 @@ export const routes = {
   privacy: "/privacy",
   service: (slug: string) => `/services/${slug}`,
   blog: "/blog",
-  post: (slug: string) => `/blog/${slug}`,
   about: "/about",
-  contact: `/#${siteConfig.contactAnchor}`,
+  contact: "/contact",
 } as const;
 
 export type ProductSlug = "ai-agents" | "software-factory" | "ai-security" | "ai-seo";
@@ -101,46 +99,3 @@ export const navItems: NavItem[] = [
   { label: "About Us", href: routes.about },
 ];
 
-export type Post = {
-  slug: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  readTime: string;
-  date: string;
-  /** dùng để chọn họa tiết minh họa bằng code */
-  visual: "security" | "factory" | "agents";
-};
-
-export const posts: Post[] = [
-  {
-    slug: "prompt-injection-rag-7-lop-phong-thu",
-    category: "AI Security",
-    title: "Phòng chống Prompt Injection trong hệ thống RAG doanh nghiệp: 7 lớp phòng thủ thực chiến",
-    excerpt:
-      "Từ input sanitization, phân tách ngữ cảnh đến output filtering — kiến trúc guardrail nhiều tầng để bảo vệ LLM truy cập dữ liệu nội bộ.",
-    readTime: "8 phút đọc",
-    date: "18/12/2026",
-    visual: "security",
-  },
-  {
-    slug: "software-factory-rut-ngan-60-time-to-market",
-    category: "Case Study",
-    title: "Rút ngắn 60% thời gian ra mắt với Software Factory: bài học từ dự án nền tảng tài chính",
-    excerpt:
-      "Cách chuẩn hóa spec, AI-assisted coding và pipeline kiểm thử tự động giúp đội 12 kỹ sư phát hành mỗi tuần mà không tăng lỗi production.",
-    readTime: "12 phút đọc",
-    date: "04/12/2026",
-    visual: "factory",
-  },
-  {
-    slug: "ai-agent-erp-rbac-audit-log",
-    category: "AI Agents",
-    title: "Thiết kế AI Agent truy cập ERP an toàn: RBAC, audit log và human-in-the-loop",
-    excerpt:
-      "Mô hình phân quyền theo vai trò cho tool-calling, ghi vết mọi hành động của agent và điểm phê duyệt bắt buộc với tác vụ rủi ro cao.",
-    readTime: "10 phút đọc",
-    date: "21/11/2026",
-    visual: "agents",
-  },
-];

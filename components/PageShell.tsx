@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import { BookingCTA, SiteFooter } from "@/components/FooterCTA";
+import { SiteFooter } from "@/components/FooterCTA";
 import { Container } from "@/components/ui/primitives";
 import { routes } from "@/lib/site";
 
@@ -14,15 +14,12 @@ export function PageShell({
   title,
   description,
   children,
-  withCta = false,
   align = "left",
 }: {
   eyebrow: string;
   title: string;
   description?: string;
   children?: ReactNode;
-  /** Hiển thị form đặt lịch tư vấn cuối trang */
-  withCta?: boolean;
   /** "center": hero căn giữa kiểu trang sản phẩm, câu đầu của mô tả được nhấn mạnh */
   align?: "left" | "center";
 }) {
@@ -62,7 +59,6 @@ export function PageShell({
             )}
           </div>
         </Container>
-        {withCta && <BookingCTA />}
       </main>
       <SiteFooter />
     </>

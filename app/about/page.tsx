@@ -22,7 +22,6 @@ export default function AboutPage() {
       eyebrow={`About Us · Est. ${siteConfig.foundedYear}`}
       title="Đội kỹ sư nhỏ, làm AI ứng dụng từ 2020"
       description="AISys xây dựng, vận hành và bảo mật hệ sinh thái AI cho doanh nghiệp qua bốn giải pháp: Software Factory, Enterprise AI Agents, AI Security và AI SEO. Chúng tôi nhận dự án trọn gói, hoặc cử kỹ sư tham gia trực tiếp vào đội của bạn."
-      withCta
     >
       {/* Stats */}
       <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
