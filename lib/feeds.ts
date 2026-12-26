@@ -1,13 +1,16 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import type { ProductSlug } from "@/lib/site";
 
 /**
  * Tổng hợp bài viết về AI từ RSS/Atom của các nguồn uy tín.
  * Chỉ lấy tiêu đề + đoạn trích ngắn + link về bài gốc. Bản quyền thuộc tác giả.
- * Kết quả được cache và làm mới mỗi giờ (`use cache` + cacheLife("hours")).
+ * Kết quả được cache và làm mới mỗi giờ (`use cache` + cacheLife("hours")),
+ * và được làm mới chủ động mỗi sáng bởi cron /api/cron/feeds.
  */
+
+export const FEEDS_TAG = "feeds";
 
 export type FeedSource = {
   id: string;
@@ -47,8 +50,8 @@ export const FEED_SOURCES: FeedSource[] = [
   { id: "google-search", name: "Google Search Central", site: "https://developers.google.com/search/blog", feed: "https://developers.google.com/search/blog/feed.xml", topic: "ai-seo" },
 ];
 
-const PER_SOURCE = 8;
-const MAX_ITEMS = 60;
+const PER_SOURCE = 20;
+const MAX_ITEMS = 200;
 const MAX_AGE_DAYS = 120;
 
 const AI_RE = /\b(AI|LLMs?|GPT[-\w]*|genAI|generative|machine learning|ML|agents?|agentic|copilot|gemini|claude|codex|model context protocol|MCP|prompt|RAG|embedding|transformer|neural)\b/i;
@@ -165,6 +168,7 @@ async function fetchSource(source: FeedSource, cutoff: number): Promise<FeedItem
 export async function getFeedItems(): Promise<FeedItem[]> {
   "use cache";
   cacheLife("hours");
+  cacheTag(FEEDS_TAG);
 
   const cutoff = Date.now() - MAX_AGE_DAYS * 86_400_000;
   const results = await Promise.allSettled(FEED_SOURCES.map((s) => fetchSource(s, cutoff)));
