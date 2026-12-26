@@ -12,6 +12,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getPillar } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames, serviceJsonLd } from "@/lib/jsonld";
 import { solutionMeta } from "@/lib/seo";
 import { getProduct, products, routes } from "@/lib/site";
 
@@ -109,8 +110,21 @@ async function SolutionContent({ params }: { params: PageProps<"/[lang]/solution
   };
 
   return (
-    <PageShell eyebrow={`${product.name} · ${product.label}`} title={p.headline} description={p.summary} align="center">
+    <PageShell
+      eyebrow={`${product.name} · ${product.label}`}
+      title={p.headline}
+      description={p.summary}
+      align="center"
+      crumbs={[
+        { name: crumbNames.solutions[lang], path: routes.solutions },
+        { name: product.name, path: routes.solution(product.slug) },
+      ]}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(lang, product, solutionMeta[product.slug].description[lang])) }}
+      />
 
       {/* actions */}
       <Reveal className="flex flex-wrap items-center justify-center gap-3">

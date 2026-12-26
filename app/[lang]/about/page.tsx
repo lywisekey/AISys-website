@@ -9,6 +9,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -92,7 +93,7 @@ export default async function AboutPage() {
   const t = T[lang];
   const { principles, stats, team } = getCompany(lang);
   return (
-    <PageShell eyebrow={`About Us · Est. ${siteConfig.foundedYear}`} title={t.title} description={t.description}>
+    <PageShell eyebrow={`About Us · Est. ${siteConfig.foundedYear}`} title={t.title} description={t.description} crumbs={[{ name: crumbNames.about[lang], path: routes.about }]}>
       {/* Stats */}
       <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (

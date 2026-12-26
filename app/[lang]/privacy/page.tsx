@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
@@ -187,7 +188,7 @@ export default async function PrivacyPage() {
   const lang = await getLang();
   const t = T[lang];
   return (
-    <PageShell eyebrow={`${t.updated}: ${UPDATED}`} title={t.title} description={t.description}>
+    <PageShell eyebrow={`${t.updated}: ${UPDATED}`} title={t.title} description={t.description} crumbs={[{ name: crumbNames.privacy[lang], path: routes.privacy }]}>
       {lang === "vi" ? <BodyVi /> : <BodyEn />}
     </PageShell>
   );

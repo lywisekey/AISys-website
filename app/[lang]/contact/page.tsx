@@ -6,6 +6,7 @@ import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/ui/primitives";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
@@ -54,6 +55,7 @@ export default async function ContactPage() {
       title={t.title}
       description={t.description}
       align="center"
+      crumbs={[{ name: crumbNames.contact[lang], path: routes.contact }]}
     >
       <div className="mx-auto mt-6 grid max-w-5xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <Reveal className="order-2 lg:order-1">

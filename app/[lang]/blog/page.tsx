@@ -4,6 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { FEED_SOURCES, getFeedItems } from "@/lib/feeds";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default async function BlogPage() {
       title={t.title}
       description={t.description}
       align="center"
+      crumbs={[{ name: crumbNames.blog[lang], path: routes.blog }]}
     >
       <BlogFeed items={items} />
 

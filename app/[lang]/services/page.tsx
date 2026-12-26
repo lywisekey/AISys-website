@@ -7,6 +7,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany, getProblemSolutions } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { getProduct, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -65,6 +66,7 @@ export default async function ServicesPage() {
       title={t.title}
       description={t.description}
       align="center"
+      crumbs={[{ name: crumbNames.services[lang], path: routes.services }]}
     >
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>

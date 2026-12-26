@@ -9,6 +9,7 @@ import { Spotlight } from "@/components/visuals/solutions/Spotlights";
 import { getPillar } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -53,6 +54,7 @@ export default async function SolutionsPage() {
       title={t.title}
       description={t.description}
       align="center"
+      crumbs={[{ name: crumbNames.solutions[lang], path: routes.solutions }]}
     >
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>
