@@ -33,7 +33,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một hoá đơn đi từ hộp thư vào sổ chi phí, có người duyệt",
     headline: "Dịch vụ AI Agent cho doanh nghiệp: đội agent làm việc trong hệ thống của bạn",
     intro:
-      "AISys cung cấp dịch vụ AI agent cho doanh nghiệp, triển khai trên nền tảng Nexa. Mỗi agent có chỉ dẫn, model, công cụ và ngân sách riêng. Nhân viên giao việc bằng ngôn ngữ tự nhiên, duyệt những thao tác quan trọng và để agent tự chạy theo lịch hoặc theo sự kiện. Agent được nối vào chính các hệ thống bạn đang dùng, quyền truy cập được giới hạn rõ, và mọi lần chạy đều ghi lại người yêu cầu, model, chi phí và kết quả.",
+      "AISys phát triển AI agent doanh nghiệp (enterprise AI agents), xây dựng và triển khai trên nền tảng Nexa. Mỗi agent có chỉ dẫn, model, công cụ và ngân sách riêng. Nhân viên giao việc bằng ngôn ngữ tự nhiên, duyệt những thao tác quan trọng và để agent tự chạy theo lịch hoặc theo sự kiện. Agent được nối vào chính các hệ thống bạn đang dùng, quyền truy cập được giới hạn rõ, và mọi lần chạy đều ghi lại người yêu cầu, model, chi phí và kết quả.",
     cta: "Trao đổi quy trình cần tự động hoá",
     ctaNote: "Mô tả quy trình đang tốn nhiều công nhất. Chúng tôi dựng thử agent trên dữ liệu thật để bạn đánh giá trước khi quyết định.",
     includes: ["Nền tảng Nexa", "Agent & Agent Builder", "Workflow & Routine", "Knowledge base (RAG)", "Document & Vision Agent", "Kênh chat: Slack, Teams, Zalo…"],
@@ -265,9 +265,9 @@ export const pillars: Pillar[] = [
     slug: "ai-security",
     summary: "AI chạy công cụ, kỹ sư duyệt từng lệnh rủi ro. Mỗi lỗ hổng có bằng chứng thật và cách tái hiện, trong đúng phạm vi bạn cho phép.",
     sceneTitle: "Một đợt kiểm thử: chặn lệnh sai, duyệt lệnh rủi ro, ra bằng chứng",
-    headline: "Kiểm thử bảo mật hệ thống AI, có người giám sát từng bước",
+    headline: "Red teaming AI và pentest LLM, có người giám sát từng bước",
     intro:
-      "AISys kiểm thử bảo mật hệ thống AI trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
+      "AISys cung cấp dịch vụ red teaming AI và pentest LLM cho chatbot, agent và hệ thống RAG, cùng kiểm thử bảo mật web, API và hạ tầng, tất cả trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
     cta: "Trao đổi phạm vi kiểm thử",
     ctaNote: "Cho chúng tôi biết hệ thống cần kiểm thử và phạm vi được uỷ quyền. Mọi đợt kiểm thử đều bắt đầu bằng văn bản cho phép và quy tắc rõ ràng.",
     includes: ["Nền tảng Hydra", "Pentest web & API", "Deep Assessment", "Quét định kỳ", "Red-teaming AI", "Báo cáo & tái kiểm thử"],
@@ -382,9 +382,9 @@ export const pillars: Pillar[] = [
     slug: "ai-seo",
     summary: "Agent tìm cơ hội, viết, đăng và theo dõi thứ hạng. Bạn chọn mức tự động hoá và duyệt những gì quan trọng.",
     sceneTitle: "Một bài viết đi từ cơ hội tới top 5 Google",
-    headline: "Dịch vụ AI SEO: SEO Agent làm việc mỗi ngày, bạn chỉ cần duyệt",
+    headline: "Dịch vụ AI SEO agent: agent làm việc mỗi ngày, bạn chỉ cần duyệt",
     intro:
-      "Dịch vụ AI SEO của AISys chạy trên SEO Autopilot, một agent SEO kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
+      "Dịch vụ AI SEO agent của AISys chạy trên SEO Autopilot, một AI SEO agent kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
     cta: "Trao đổi mục tiêu tăng trưởng",
     ctaNote: "Gửi website và nhóm khách hàng mục tiêu. Audit đầu tiên chạy trong 2–24 giờ, có chiến lược và kế hoạch 14 ngày.",
     includes: ["SEO Autopilot", "Cơ hội từ Search Console", "Kế hoạch & viết bài", "Quality Gate", "Bảo vệ thứ hạng", "Báo cáo tuần"],
