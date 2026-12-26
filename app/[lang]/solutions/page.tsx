@@ -9,6 +9,7 @@ import { Spotlight } from "@/components/visuals/solutions/Spotlights";
 import { getPillar } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageTitles } from "@/lib/seo";
 import { products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: "Solutions", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.solutions) };
+  return { title: pageTitles.solutions[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.solutions) };
 }
 
 /** Solutions = "AISys làm được gì". Cách hợp tác & quy trình nằm ở /services. */

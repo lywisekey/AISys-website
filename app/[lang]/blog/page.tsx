@@ -4,6 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { FEED_SOURCES, getFeedItems } from "@/lib/feeds";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageTitles } from "@/lib/seo";
 import { routes } from "@/lib/site";
 
 const T = {
@@ -29,7 +30,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: "Blog", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.blog) };
+  return { title: pageTitles.blog[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.blog) };
 }
 
 export default async function BlogPage() {

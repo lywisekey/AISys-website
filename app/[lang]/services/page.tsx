@@ -7,6 +7,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany, getProblemSolutions } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageTitles } from "@/lib/seo";
 import { getProduct, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +50,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: "Services", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.services) };
+  return { title: pageTitles.services[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.services) };
 }
 
 function H2({ children }: { children: React.ReactNode }) {

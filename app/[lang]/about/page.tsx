@@ -9,6 +9,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageTitles } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -87,7 +88,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: "About Us", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.about) };
+  return { title: pageTitles.about[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.about) };
 }
 
 export default async function AboutPage() {

@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/solutions/
   const product = getProduct(slug);
   const pillar = getPillar(lang, slug);
   return product && pillar
-    ? { title: product.name, description: pillar.summary, alternates: alternatesFor(lang, routes.solution(slug)) }
+    ? { title: lang === "vi" ? `${product.name} · ${product.subtitle.vi}` : product.name, description: pillar.summary, alternates: alternatesFor(lang, routes.solution(slug)) }
     : { title: "Solutions" };
 }
 
