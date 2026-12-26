@@ -88,8 +88,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Phát triển AI Agent doanh nghiệp: Tự động hoá 24/7 | AISys",
     },
     description: {
-      en: "Enterprise AI agents development on the Nexa platform: AI agents, workflows and routines that run business tasks around the clock, wired into your CRM, ERP and docs, with approvals.",
-      vi: "Phát triển AI agent doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
+      en: "AI agent development company: enterprise AI agents development on Nexa, running business tasks 24/7, wired into your CRM, ERP and docs, with approvals.",
+      vi: "Công ty phát triển AI agent doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu, có bước duyệt và kiểm soát chi phí.",
     },
   },
   "software-factory": {
@@ -98,18 +98,18 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Software Factory: Nhà máy phần mềm AI-native | AISys",
     },
     description: {
-      en: "A role-based team of AI agents (CTO, BA, Dev, QA, DevOps) working in your GitHub repo, steered and signed off by AISys engineers at every step.",
-      vi: "Software Factory: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm việc ngay trên GitHub của bạn, do kỹ sư AISys định hướng và nghiệm thu từng bước.",
+      en: "AI software development company: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers at every step.",
+      vi: "Công ty phát triển phần mềm AI: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
     },
   },
   "ai-security": {
     title: {
-      en: "AI Red Teaming Services & LLM Penetration Testing | AISys",
-      vi: "Red teaming AI & Pentest LLM: Kiểm thử bảo mật AI | AISys",
+      en: "AI Penetration Testing Services & LLM Red Teaming | AISys",
+      vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI red teaming services and LLM penetration testing for chatbots and agents, plus AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command.",
-      vi: "Dịch vụ red teaming AI và pentest LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
+      en: "AI penetration testing services and LLM red teaming service for chatbots and agents, plus AI pentesting of web apps and APIs. A human approves risky commands.",
+      vi: "Dịch vụ pentest AI và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.

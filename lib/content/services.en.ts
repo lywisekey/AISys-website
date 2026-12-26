@@ -15,7 +15,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "An invoice goes from the inbox to the expense ledger, with a human sign-off",
     headline: "Enterprise AI agents development: a team of agents working inside your systems",
     intro:
-      "AISys handles enterprise AI agents development, building and deploying agents on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
+      "AISys is an AI agent development company: we handle enterprise AI agents development, building and deploying agents on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
     cta: "Discuss a process to automate",
     ctaNote: "Describe the process that takes the most effort today. We build a trial agent on your real data so you can judge it before deciding.",
     includes: ["Nexa platform", "Agents & Agent Builder", "Workflows & Routines", "Knowledge base (RAG)", "Document & Vision Agents", "Chat channels: Slack, Teams, Zalo…"],
@@ -143,9 +143,9 @@ export const pillars: Pillar[] = [
     summary:
       "Agents carry most of the workload, engineers own the quality. From requirements and design to code, testing and deployment, right in your repo.",
     sceneTitle: "A feature goes from request to staging",
-    headline: "A software team made of AISys engineers and AI agents",
+    headline: "AI-native software delivery by a team of AISys engineers and AI agents",
     intro:
-      "Software Factory is AISys's production core. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
+      "Software Factory is the AI-native software delivery core of AISys, an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
     cta: "Talk to an engineer",
     ctaNote: "Describe the product or system you need. We set up the agent team and run a first batch of work so you can see the speed and quality before committing.",
     includes: ["Role-based AI agent team", "Software development", "Automated QA & review", "Cloud & DevOps", "Architecture consulting"],
@@ -272,9 +272,10 @@ export const pillars: Pillar[] = [
     summary:
       "AI runs the tools, engineers approve every risky command. Each vulnerability comes with real evidence and reproduction steps, strictly within the scope you authorise.",
     sceneTitle: "One assessment: block the wrong commands, approve the risky ones, produce evidence",
-    headline: "AI red teaming and LLM penetration testing, with a human overseeing every step",
+    headline: "AI penetration testing services and LLM red teaming, with a human overseeing every step",
     intro:
-      "AISys provides AI red teaming services and LLM penetration testing for chatbots, agents and RAG systems, plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
+      "AISys provides AI penetration testing services and an LLM red teaming service for chatbots, agents and RAG systems, plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
+    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
     includes: ["Hydra platform", "Web & API pentesting", "Deep Assessment", "Scheduled scans", "AI red-teaming", "Reports & retesting"],
