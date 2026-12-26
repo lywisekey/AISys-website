@@ -9,18 +9,68 @@ import { Spotlight } from "@/components/visuals/solutions/Spotlights";
 import { TiltStage } from "@/components/visuals/solutions/TiltStage";
 import { BookingLink, Reveal, SpotlightCard } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
-import { getPillar } from "@/lib/services";
+import { getPillar } from "@/lib/content";
+import { alternatesFor, localizePath } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
 import { getProduct, products, routes } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
+const T = {
+  en: {
+    all: "See all solutions",
+    sceneNote: "Simulated with sample data; hover to pause.",
+    problemsTitle: "Sound familiar?",
+    problemsLead: "These are the reasons clients usually come to us. If you see yourself here, we already have a way to start.",
+    can: (name: string) => `What ${name} can do`,
+    outcomes: "Outcomes",
+    outcomesTitle: "What you get",
+    delivery: "Delivery",
+    deliveryTitle: "How we roll it out",
+    deliveryNote: "The technical side of working together. For meetings, quotes and handover, see the Services page.",
+    tech: "Technology",
+    techTitle: "Under the hood",
+    techNote: "Chosen to fit the systems you already have and the team that will run them; we don't make you switch to ours.",
+    faqTitle: "Frequently asked questions",
+    faqNote: (name: string) => `Questions clients often ask about ${name}.`,
+    together: "Better together",
+    togetherTitle: (name: string) => `Often paired with ${name}`,
+    togetherNote: "All AISys solutions share one platform, so they combine with very little effort.",
+    details: "See details",
+  },
+  vi: {
+    all: "Xem tất cả giải pháp",
+    sceneNote: "Mô phỏng với dữ liệu minh hoạ, rê chuột để tạm dừng.",
+    problemsTitle: "Bạn đang gặp chuyện này?",
+    problemsLead: "Đây là những lý do khách hàng hay tìm tới chúng tôi. Thấy mình trong đó thì mình đã có sẵn cách bắt đầu.",
+    can: (name: string) => `${name} làm được gì`,
+    outcomes: "Kết quả",
+    outcomesTitle: "Điều bạn nhận được",
+    delivery: "Triển khai",
+    deliveryTitle: "Chúng tôi triển khai thế nào",
+    deliveryNote: "Phần kỹ thuật khi làm cùng nhau. Còn chuyện gặp gỡ, báo giá và bàn giao, bạn xem ở trang Services.",
+    tech: "Công nghệ",
+    techTitle: "Công nghệ bên dưới",
+    techNote: "Chọn theo hệ thống bạn đang có và đội sẽ vận hành nó, không bắt bạn đổi theo chúng tôi.",
+    faqTitle: "Câu hỏi thường gặp",
+    faqNote: (name: string) => `Những câu khách hàng hay hỏi về ${name}.`,
+    together: "Dùng cùng nhau",
+    togetherTitle: (name: string) => `Thường đi cùng ${name}`,
+    togetherNote: "Các giải pháp của AISys dùng chung một nền tảng, nên ghép lại với nhau rất nhẹ nhàng.",
+    details: "Xem chi tiết",
+  },
+};
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const lang = await getLang();
   const product = getProduct(slug);
-  const pillar = getPillar(slug);
-  return product && pillar ? { title: product.name, description: pillar.intro } : { title: "Solutions" };
+  const pillar = getPillar(lang, slug);
+  return product && pillar
+    ? { title: product.name, description: pillar.summary, alternates: alternatesFor(lang, routes.solution(slug)) }
+    : { title: "Solutions" };
 }
 
 function SectionTitle({ eyebrow, title, note }: { eyebrow: string; title: string; note?: string }) {
@@ -34,7 +84,7 @@ function SectionTitle({ eyebrow, title, note }: { eyebrow: string; title: string
 }
 
 /** Đọc `params` bên trong <Suspense> để App Shell dùng chung cho mọi link (Instant Navigations). */
-export default function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
+export default function SolutionPage({ params }: PageProps<"/[lang]/solutions/[slug]">) {
   return (
     <Suspense fallback={<div className="min-h-dvh" />}>
       <SolutionContent params={params} />
@@ -42,10 +92,12 @@ export default function SolutionPage({ params }: PageProps<"/solutions/[slug]">)
   );
 }
 
-async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug]">["params"] }) {
+async function SolutionContent({ params }: { params: PageProps<"/[lang]/solutions/[slug]">["params"] }) {
   const { slug } = await params;
+  const lang = await getLang();
+  const t = T[lang];
   const product = getProduct(slug);
-  const p = getPillar(slug);
+  const p = getPillar(lang, slug);
   if (!product || !p) notFound();
 
   const others = products.filter((x) => x.slug !== product.slug);
@@ -64,8 +116,8 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
         <BookingLink topic={product.name} className={buttonStyles.primary}>
           {p.cta} <ArrowRight className="size-4" />
         </BookingLink>
-        <Link href={routes.solutions} className={buttonStyles.ghost}>
-          Xem tất cả giải pháp
+        <Link href={localizePath(lang, routes.solutions)} className={buttonStyles.ghost}>
+          {t.all}
         </Link>
       </Reveal>
 
@@ -75,7 +127,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
           <SolutionScene slug={product.slug} tint={product.tint} />
         </TiltStage>
         <p className="mt-5 text-center text-sm text-muted">
-          <span className="text-fg">{p.sceneTitle}.</span> Mô phỏng với dữ liệu minh hoạ, rê chuột để tạm dừng.
+          <span className="text-fg">{p.sceneTitle}.</span> {t.sceneNote}
         </p>
         <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2">
           {p.includes.map((i) => (
@@ -89,9 +141,9 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* problems */}
       <section className="mt-32 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <Reveal>
-          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">Bạn đang gặp chuyện này?</h2>
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{t.problemsTitle}</h2>
           <Lead
-            text="Đây là những lý do khách hàng hay tìm tới chúng tôi. Thấy mình trong đó thì mình đã có sẵn cách bắt đầu."
+            text={t.problemsLead}
             className="mt-4 text-[15px] leading-relaxed"
           />
         </Reveal>
@@ -108,7 +160,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* capabilities */}
       <section className="mt-32">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{product.name} làm được gì</h2>
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{t.can(product.name)}</h2>
           <Lead text={p.intro} className="mt-4 text-[15px] leading-relaxed" />
         </Reveal>
         <div className="mt-12 grid md:grid-cols-2 md:divide-x md:divide-line">
@@ -137,7 +189,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
 
       {/* value */}
       <section className="mt-32">
-        <SectionTitle eyebrow="Kết quả" title="Điều bạn nhận được" />
+        <SectionTitle eyebrow={t.outcomes} title={t.outcomesTitle} />
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
           {p.value.map((v) => (
             <li key={v} className="flex gap-3 bg-surface p-6 text-sm font-medium leading-relaxed text-fg">
@@ -153,9 +205,9 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* approach */}
       <section className="mt-32">
         <SectionTitle
-          eyebrow="Triển khai"
-          title="Chúng tôi triển khai thế nào"
-          note="Phần kỹ thuật khi làm cùng nhau. Còn chuyện gặp gỡ, báo giá và bàn giao, bạn xem ở trang Services."
+          eyebrow={t.delivery}
+          title={t.deliveryTitle}
+          note={t.deliveryNote}
         />
         <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {p.approach.map((a, i) => (
@@ -176,16 +228,16 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* tech */}
       <section className="mt-32">
         <SectionTitle
-          eyebrow="Công nghệ"
-          title="Công nghệ bên dưới"
-          note="Chọn theo hệ thống bạn đang có và đội sẽ vận hành nó, không bắt bạn đổi theo chúng tôi."
+          eyebrow={t.tech}
+          title={t.techTitle}
+          note={t.techNote}
         />
         <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-surface">
-          {p.tech.map((t) => (
-            <div key={t.group} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
-              <p className="w-36 shrink-0 font-mono text-xs uppercase tracking-wider text-subtle">{t.group}</p>
+          {p.tech.map((g) => (
+            <div key={g.group} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
+              <p className="w-36 shrink-0 font-mono text-xs uppercase tracking-wider text-subtle">{g.group}</p>
               <ul className="flex flex-wrap gap-2">
-                {t.items.map((it) => (
+                {g.items.map((it) => (
                   <li key={it} className="rounded-md border border-line bg-ink/[0.03] px-2.5 py-1 text-sm text-fg">
                     {it}
                   </li>
@@ -199,8 +251,8 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* faq */}
       <section className="mt-32 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <Reveal>
-          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">Câu hỏi thường gặp</h2>
-          <p className="mt-3 text-[15px] text-muted">Những câu khách hàng hay hỏi về {product.name}.</p>
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{t.faqTitle}</h2>
+          <p className="mt-3 text-[15px] text-muted">{t.faqNote(product.name)}</p>
         </Reveal>
         <div className="divide-y divide-line border-y border-line">
           {p.faq.map((f) => (
@@ -218,19 +270,19 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       {/* other pillars */}
       <section className="mt-32">
         <SectionTitle
-          eyebrow="Dùng cùng nhau"
-          title={`Thường đi cùng ${product.name}`}
-          note="Các giải pháp của AISys dùng chung một nền tảng, nên ghép lại với nhau rất nhẹ nhàng."
+          eyebrow={t.together}
+          title={t.togetherTitle(product.name)}
+          note={t.togetherNote}
         />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {others.map((o) => (
-            <Link key={o.slug} href={o.href} className="group flex">
+            <Link key={o.slug} href={localizePath(lang, o.href)} className="group flex">
               <SpotlightCard className="flex w-full flex-col p-6">
                 <o.icon className="size-5" style={{ color: o.tint }} />
                 <h3 className="mt-4 font-semibold text-fg">{o.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{o.short}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{o.short[lang]}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm text-fg">
-                  Xem chi tiết <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  {t.details} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </SpotlightCard>
             </Link>

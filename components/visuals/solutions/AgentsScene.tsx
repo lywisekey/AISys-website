@@ -3,34 +3,116 @@
 import { motion } from "framer-motion";
 import { Bot, Check, FileSpreadsheet, FileText, LoaderCircle, Mail, MessageSquare, UserCheck, X } from "lucide-react";
 import { Fragment } from "react";
+import { useLang } from "@/components/I18nProvider";
 import { cn } from "@/lib/utils";
 import { Connector, Panel, SceneFrame, type SceneStep, Stagger, stateOf, Swap } from "./SceneFrame";
 
-const STEPS: SceneStep[] = [
-  { label: "Email hoá đơn mới tới", ms: 2400 },
-  { label: "Agent đọc & đối chiếu chứng từ", ms: 3600 },
-  { label: "Chờ kế toán duyệt trong Inbox", ms: 3200 },
-  { label: "Ghi Google Sheets, báo Teams", ms: 2800 },
-  { label: "Hoàn tất, ghi log & chi phí", ms: 2600 },
-];
+const ICONS = [Mail, Bot, UserCheck, FileSpreadsheet];
 
-const NODES = [
-  { icon: Mail, label: "Trigger", sub: "Email mới" },
-  { icon: Bot, label: "Agent", sub: "Document Agent" },
-  { icon: UserCheck, label: "Duyệt", sub: "Inbox" },
-  { icon: FileSpreadsheet, label: "Hành động", sub: "Sheets · Teams" },
-];
-
-const FIELDS = [
-  ["Nhà cung cấp", "Công ty TNHH Minh Phát"],
-  ["Số hoá đơn", "INV-2291"],
-  ["Tổng tiền", "48.600.000 ₫"],
-  ["Đối chiếu PO-0815", "Khớp số lượng & đơn giá"],
-];
+const T = {
+  en: {
+    title: "nexa · workflow: process incoming invoices",
+    steps: [
+      { label: "New invoice email arrives", ms: 2400 },
+      { label: "Agent reads & matches the document", ms: 3600 },
+      { label: "Waiting for accounting approval in Inbox", ms: 3200 },
+      { label: "Write to Google Sheets, notify Teams", ms: 2800 },
+      { label: "Done, run & cost logged", ms: 2600 },
+    ] as SceneStep[],
+    nodes: [
+      { label: "Trigger", sub: "New email" },
+      { label: "Agent", sub: "Document Agent" },
+      { label: "Approve", sub: "Inbox" },
+      { label: "Action", sub: "Sheets · Teams" },
+    ],
+    mailbox: "Mailbox · accounts@company.com",
+    from: "From:",
+    fromAddr: "billing@acmesupplies.com",
+    subject: "Subject:",
+    subjectText: "December invoice · INV-2291",
+    trigger: "↳ Trigger: email with an invoice attached",
+    extract: "Document Agent · extraction",
+    fields: [
+      ["Supplier", "Acme Supplies Ltd."],
+      ["Invoice no.", "INV-2291"],
+      ["Total", "$1,940.00"],
+      ["Match PO-0815", "Quantities & prices match"],
+    ],
+    source: "Source: Payment policy.pdf · p. 3",
+    inbox: "Inbox · needs approval",
+    approveTitle: "Add 1 row to “Expenses 2026”",
+    approveMeta: "Acme Supplies · INV-2291 · $1,940.00 · due 01/05",
+    reject: "Reject",
+    approve: "Approve",
+    approved: "Approved by accounting",
+    sheet: "Google Sheets · Expenses 2026",
+    row1: ["Globex · INV-2287", "495.00"],
+    row2: ["Acme Supplies · INV-2291", "1,940.00"],
+    teams: "Microsoft Teams · #accounting",
+    teamsMsg: "Logged invoice INV-2291 ($1,940), payment due 01/05.",
+    activity: "Activity · run completed",
+    stats: [
+      ["Steps", "6"],
+      ["Time", "14s"],
+      ["Cost", "$0.04"],
+    ],
+    checks: ["Approver & approval time recorded", "Every tool call can be replayed", "Within the agent's monthly budget"],
+  },
+  vi: {
+    title: "nexa · workflow: xử lý hoá đơn đầu vào",
+    steps: [
+      { label: "Email hoá đơn mới tới", ms: 2400 },
+      { label: "Agent đọc & đối chiếu chứng từ", ms: 3600 },
+      { label: "Chờ kế toán duyệt trong Inbox", ms: 3200 },
+      { label: "Ghi Google Sheets, báo Teams", ms: 2800 },
+      { label: "Hoàn tất, ghi log & chi phí", ms: 2600 },
+    ] as SceneStep[],
+    nodes: [
+      { label: "Trigger", sub: "Email mới" },
+      { label: "Agent", sub: "Document Agent" },
+      { label: "Duyệt", sub: "Inbox" },
+      { label: "Hành động", sub: "Sheets · Teams" },
+    ],
+    mailbox: "Hộp thư · ketoan@congty.vn",
+    from: "Từ:",
+    fromAddr: "billing@minhphat.vn",
+    subject: "Tiêu đề:",
+    subjectText: "Hoá đơn tháng 12 · INV-2291",
+    trigger: "↳ Trigger: email có đính kèm hoá đơn",
+    extract: "Document Agent · trích xuất",
+    fields: [
+      ["Nhà cung cấp", "Công ty TNHH Minh Phát"],
+      ["Số hoá đơn", "INV-2291"],
+      ["Tổng tiền", "48.600.000 ₫"],
+      ["Đối chiếu PO-0815", "Khớp số lượng & đơn giá"],
+    ],
+    source: "Nguồn: Quy trình thanh toán.pdf · tr. 3",
+    inbox: "Inbox · cần duyệt",
+    approveTitle: "Ghi 1 dòng vào “Sổ chi phí 2026”",
+    approveMeta: "Minh Phát · INV-2291 · 48.600.000 ₫ · hạn 05/01",
+    reject: "Từ chối",
+    approve: "Duyệt",
+    approved: "Kế toán đã duyệt",
+    sheet: "Google Sheets · Sổ chi phí 2026",
+    row1: ["Đông Á · INV-2287", "12.400.000"],
+    row2: ["Minh Phát · INV-2291", "48.600.000"],
+    teams: "Microsoft Teams · #ke-toan",
+    teamsMsg: "Đã ghi hoá đơn INV-2291 (48,6 tr ₫), hạn thanh toán 05/01.",
+    activity: "Activity · run hoàn tất",
+    stats: [
+      ["Bước", "6"],
+      ["Thời gian", "14s"],
+      ["Chi phí", "$0.04"],
+    ],
+    checks: ["Người duyệt & thời điểm duyệt được lưu", "Có thể xem lại từng lần gọi công cụ", "Nằm trong ngân sách tháng của agent"],
+  },
+};
 
 export function AgentsScene({ tint }: { tint: string }) {
+  const t = T[useLang()];
+  const NODES = t.nodes.map((n, i) => ({ ...n, icon: ICONS[i] }));
   return (
-    <SceneFrame title="nexa · workflow: xử lý hoá đơn đầu vào" steps={STEPS} tint={tint}>
+    <SceneFrame title={t.title} steps={t.steps} tint={tint}>
       {(phase) => (
         <div className="grid gap-5 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           {/* flow */}
@@ -76,13 +158,13 @@ export function AgentsScene({ tint }: { tint: string }) {
           <div className="min-h-[290px] lg:min-h-[264px]">
             <Swap k={phase}>
               {phase === 0 && (
-                <Panel label="Hộp thư · ketoan@congty.vn">
+                <Panel label={t.mailbox}>
                   <div className="space-y-2 text-sm">
                     <p className="text-fg">
-                      <span className="text-subtle">Từ:</span> billing@minhphat.vn
+                      <span className="text-subtle">{t.from}</span> {t.fromAddr}
                     </p>
                     <p className="text-fg">
-                      <span className="text-subtle">Tiêu đề:</span> Hoá đơn tháng 12 · INV-2291
+                      <span className="text-subtle">{t.subject}</span> {t.subjectText}
                     </p>
                     <div className="mt-3 flex items-center gap-2 rounded-lg border border-line px-3 py-2">
                       <FileText className="size-4 text-subtle" />
@@ -90,15 +172,15 @@ export function AgentsScene({ tint }: { tint: string }) {
                       <span className="ml-auto font-mono text-[11px] text-subtle">214 KB</span>
                     </div>
                     <p className="pt-2 font-mono text-[11px]" style={{ color: tint }}>
-                      ↳ Trigger: email có đính kèm hoá đơn
+                      {t.trigger}
                     </p>
                   </div>
                 </Panel>
               )}
               {phase === 1 && (
-                <Panel label="Document Agent · trích xuất">
+                <Panel label={t.extract}>
                   <Stagger gap={0.5} className="space-y-2">
-                    {FIELDS.map(([k, v], i) => (
+                    {t.fields.map(([k, v], i) => (
                       <div key={k} className="flex items-center justify-between gap-3 border-b border-line pb-2 text-sm last:border-0">
                         <span className="text-subtle">{k}</span>
                         <span className={cn("text-right font-medium", i === 3 ? "text-success" : "text-fg")}>
@@ -108,16 +190,16 @@ export function AgentsScene({ tint }: { tint: string }) {
                       </div>
                     ))}
                   </Stagger>
-                  <p className="mt-3 font-mono text-[11px] text-subtle">Nguồn: Quy trình thanh toán.pdf · tr. 3</p>
+                  <p className="mt-3 font-mono text-[11px] text-subtle">{t.source}</p>
                 </Panel>
               )}
               {phase === 2 && (
-                <Panel label="Inbox · cần duyệt">
-                  <p className="text-sm font-medium text-fg">Ghi 1 dòng vào “Sổ chi phí 2026”</p>
-                  <p className="mt-1 text-sm text-muted">Minh Phát · INV-2291 · 48.600.000 ₫ · hạn 05/01</p>
+                <Panel label={t.inbox}>
+                  <p className="text-sm font-medium text-fg">{t.approveTitle}</p>
+                  <p className="mt-1 text-sm text-muted">{t.approveMeta}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1 rounded-md border border-line px-3 py-1.5 text-sm text-muted">
-                      <X className="size-3.5" /> Từ chối
+                      <X className="size-3.5" /> {t.reject}
                     </span>
                     <span className="relative inline-flex">
                       <motion.span
@@ -126,7 +208,7 @@ export function AgentsScene({ tint }: { tint: string }) {
                         animate={{ scale: [1, 1, 0.94, 1] }}
                         transition={{ times: [0, 0.7, 0.8, 1], duration: 2.2 }}
                       >
-                        <Check className="size-3.5" /> Duyệt
+                        <Check className="size-3.5" /> {t.approve}
                       </motion.span>
                     </span>
                   </div>
@@ -136,42 +218,38 @@ export function AgentsScene({ tint }: { tint: string }) {
                     transition={{ delay: 1.9 }}
                     className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
                   >
-                    <Check className="size-3" /> Kế toán đã duyệt
+                    <Check className="size-3" /> {t.approved}
                   </motion.p>
                 </Panel>
               )}
               {phase === 3 && (
                 <div className="space-y-3">
-                  <Panel label="Google Sheets · Sổ chi phí 2026">
+                  <Panel label={t.sheet}>
                     <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 font-mono text-[11px]">
-                      <span className="text-subtle">Đông Á · INV-2287</span>
-                      <span className="text-subtle">12.400.000</span>
+                      <span className="text-subtle">{t.row1[0]}</span>
+                      <span className="text-subtle">{t.row1[1]}</span>
                       <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }} className="text-fg">
-                        Minh Phát · INV-2291
+                        {t.row2[0]}
                       </motion.span>
                       <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-fg">
-                        48.600.000
+                        {t.row2[1]}
                       </motion.span>
                     </div>
                   </Panel>
                   <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}>
-                    <Panel label="Microsoft Teams · #ke-toan">
+                    <Panel label={t.teams}>
                       <p className="flex gap-2 text-sm text-fg">
                         <MessageSquare className="mt-0.5 size-4 shrink-0" style={{ color: tint }} />
-                        Đã ghi hoá đơn INV-2291 (48,6 tr ₫), hạn thanh toán 05/01.
+                        {t.teamsMsg}
                       </p>
                     </Panel>
                   </motion.div>
                 </div>
               )}
               {phase === 4 && (
-                <Panel label="Activity · run hoàn tất">
+                <Panel label={t.activity}>
                   <div className="grid grid-cols-3 gap-3">
-                    {[
-                      ["Bước", "6"],
-                      ["Thời gian", "14s"],
-                      ["Chi phí", "$0.04"],
-                    ].map(([k, v]) => (
+                    {t.stats.map(([k, v]) => (
                       <div key={k} className="rounded-lg border border-line p-3">
                         <p className="text-[11px] text-subtle">{k}</p>
                         <p className="mt-1 text-lg font-semibold tracking-tight text-fg">{v}</p>
@@ -179,9 +257,9 @@ export function AgentsScene({ tint }: { tint: string }) {
                     ))}
                   </div>
                   <Stagger gap={0.3} className="mt-4 space-y-1.5 text-sm text-muted">
-                    {["Người duyệt & thời điểm duyệt được lưu", "Có thể xem lại từng lần gọi công cụ", "Nằm trong ngân sách tháng của agent"].map((t) => (
-                      <span key={t} className="flex items-center gap-2">
-                        <Check className="size-3.5 text-success" /> {t}
+                    {t.checks.map((c) => (
+                      <span key={c} className="flex items-center gap-2">
+                        <Check className="size-3.5 text-success" /> {c}
                       </span>
                     ))}
                   </Stagger>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 export { buttonStyles } from "@/components/ui/styles";
+import { useHref } from "@/components/I18nProvider";
 import { routes } from "@/lib/site";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -95,8 +96,13 @@ export function BookingLink({
   onNavigate?: () => void;
   topic?: string;
 }) {
+  const href = useHref();
   return (
-    <Link href={topic ? `${routes.contact}?topic=${encodeURIComponent(topic)}` : routes.contact} className={className} onClick={onNavigate}>
+    <Link
+      href={href(topic ? `${routes.contact}?topic=${encodeURIComponent(topic)}` : routes.contact)}
+      className={className}
+      onClick={onNavigate}
+    >
       {children}
     </Link>
   );

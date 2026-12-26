@@ -3,8 +3,10 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { FeedItem } from "@/lib/feeds";
+import { useLang } from "@/components/I18nProvider";
 import { products, type ProductSlug } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { formatFeedDate } from "./date";
 import { FeedCard, TopicChip } from "./FeedCard";
 
 type Filter = "all" | ProductSlug;
@@ -27,7 +29,30 @@ function pageList(page: number, total: number): (number | "…")[] {
 }
 
 /** Danh sách bài tổng hợp: lọc theo mảng, phân trang 15 bài; trang 1 có 3 bài mới nhất dạng thẻ. */
+const T = {
+  en: {
+    all: "All",
+    filter: "Filter by area",
+    empty: "No new posts in this section yet. Check back soon.",
+    pagination: "Pagination",
+    posts: "posts",
+    prev: "Previous page",
+    next: "Next page",
+  },
+  vi: {
+    all: "Tất cả",
+    filter: "Lọc theo mảng",
+    empty: "Chưa có bài mới trong mục này. Quay lại sau nhé.",
+    pagination: "Phân trang",
+    posts: "bài",
+    prev: "Trang trước",
+    next: "Trang sau",
+  },
+};
+
 export function BlogFeed({ items }: { items: FeedItem[] }) {
+  const lang = useLang();
+  const t = T[lang];
   const [filter, setFilter] = useState<Filter>("all");
   const [page, setPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
@@ -50,7 +75,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
   };
 
   const tabs: { id: Filter; label: string }[] = [
-    { id: "all", label: "Tất cả" },
+    { id: "all", label: t.all },
     ...products.map((p) => ({ id: p.slug as Filter, label: p.name })),
   ];
 
@@ -58,7 +83,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
     <div ref={topRef} className="scroll-mt-24">
       <div
         role="tablist"
-        aria-label="Lọc theo mảng"
+        aria-label={t.filter}
         className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
       >
         {tabs.map((t) => (
@@ -92,7 +117,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
 
       {shown.length === 0 ? (
         <p className="mt-16 text-center text-sm text-muted">
-          Chưa có bài mới trong mục này. Quay lại sau nhé.
+          {t.empty}
         </p>
       ) : (
         <>
@@ -131,7 +156,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
                       dateTime={it.date}
                       className="font-mono text-xs text-subtle"
                     >
-                      {it.dateLabel}
+                      {formatFeedDate(it.date, lang)}
                     </time>
                     <span className="min-w-0">
                       <span className="block font-medium text-fg group-hover:underline group-hover:underline-offset-4">
@@ -153,20 +178,20 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
 
           {totalPages > 1 && (
             <nav
-              aria-label="Phân trang"
+              aria-label={t.pagination}
               className="mt-10 flex flex-wrap items-center justify-between gap-4"
             >
               <p className="text-sm text-subtle">
                 {(current - 1) * PAGE_SIZE + 1}–
                 {Math.min(current * PAGE_SIZE, shown.length)} / {shown.length}{" "}
-                bài
+                {t.posts}
               </p>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => go(current - 1)}
                   disabled={current === 1}
-                  aria-label="Trang trước"
+                  aria-label={t.prev}
                   className="flex size-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:text-fg disabled:opacity-40"
                 >
                   <ChevronLeft className="size-4" />
@@ -197,7 +222,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
                   type="button"
                   onClick={() => go(current + 1)}
                   disabled={current === totalPages}
-                  aria-label="Trang sau"
+                  aria-label={t.next}
                   className="flex size-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:text-fg disabled:opacity-40"
                 >
                   <ChevronRight className="size-4" />

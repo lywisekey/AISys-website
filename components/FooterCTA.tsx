@@ -2,52 +2,89 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { useHref, useLang } from "@/components/I18nProvider";
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/ui/primitives";
+import type { Locale } from "@/lib/i18n";
 import { products, routes, siteConfig } from "@/lib/site";
 
-const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
-  {
-    title: "Giải pháp",
-    links: [{ label: "Tổng quan giải pháp", href: routes.solutions }, ...products.map((p) => ({ label: p.name, href: p.href }))],
+type Column = { title: string; links: { label: string; href: string }[] };
+
+const T = {
+  en: {
+    solutions: "Solutions",
+    overview: "Solutions overview",
+    company: "Company",
+    howWeWork: "How we work",
+    about: "About",
+    blog: "Blog",
+    contact: "Contact",
+    resources: "Resources",
+    aiReading: "AI reading list",
+    privacy: "Privacy policy",
   },
-  {
-    title: "Công ty",
-    links: [
-      { label: "Cách hợp tác", href: routes.services },
-      { label: "About Us", href: routes.about },
-      { label: "Blog", href: routes.blog },
-      { label: "Liên hệ", href: routes.contact },
-    ],
+  vi: {
+    solutions: "Giải pháp",
+    overview: "Tổng quan giải pháp",
+    company: "Công ty",
+    howWeWork: "Cách hợp tác",
+    about: "About Us",
+    blog: "Blog",
+    contact: "Liên hệ",
+    resources: "Tài nguyên",
+    aiReading: "Blog AI tổng hợp",
+    privacy: "Chính sách bảo mật",
   },
-  {
-    title: "Tài nguyên",
-    links: [
-      { label: "Blog AI tổng hợp", href: routes.blog },
-      { label: "Chính sách bảo mật", href: routes.privacy },
-    ],
-  },
-];
+};
+
+function columns(lang: Locale): Column[] {
+  const t = T[lang];
+  return [
+    {
+      title: t.solutions,
+      links: [{ label: t.overview, href: routes.solutions }, ...products.map((p) => ({ label: p.name, href: p.href }))],
+    },
+    {
+      title: t.company,
+      links: [
+        { label: t.howWeWork, href: routes.services },
+        { label: t.about, href: routes.about },
+        { label: t.blog, href: routes.blog },
+        { label: t.contact, href: routes.contact },
+      ],
+    },
+    {
+      title: t.resources,
+      links: [
+        { label: t.aiReading, href: routes.blog },
+        { label: t.privacy, href: routes.privacy },
+      ],
+    },
+  ];
+}
 
 export function SiteFooter() {
+  const lang = useLang();
+  const href = useHref();
+
   return (
     <footer className="border-t border-line">
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs">
             <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted">{siteConfig.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{siteConfig.description[lang]}</p>
             <a href={`mailto:${siteConfig.contactEmail}`} className="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
               <Mail className="size-4" /> {siteConfig.contactEmail}
             </a>
           </div>
-          {FOOTER_COLUMNS.map((col) => (
+          {columns(lang).map((col) => (
             <div key={col.title}>
               <p className="text-sm font-medium text-fg">{col.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg">
+                    <Link href={href(l.href)} className="text-sm text-muted transition-colors hover:text-fg">
                       {l.label}
                     </Link>
                   </li>
@@ -61,8 +98,8 @@ export function SiteFooter() {
           <p>
             © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
-          <Link href={routes.privacy} className="hover:text-fg">
-            Chính sách bảo mật
+          <Link href={href(routes.privacy)} className="hover:text-fg">
+            {T[lang].privacy}
           </Link>
         </div>
       </Container>

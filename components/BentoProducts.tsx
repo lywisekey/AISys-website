@@ -7,7 +7,9 @@ import { AgentConsole } from "@/components/mockups/AgentConsole";
 import { PipelineFlow } from "@/components/mockups/PipelineFlow";
 import { SecurityStatus } from "@/components/mockups/SecurityStatus";
 import { SeoChart } from "@/components/mockups/SeoChart";
+import { useHref, useLang } from "@/components/I18nProvider";
 import { Container, Reveal, SectionHeading, SpotlightCard } from "@/components/ui/primitives";
+import type { L10n } from "@/lib/i18n";
 import { getProduct, type ProductSlug } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -20,55 +22,89 @@ type BentoItem = {
   className: string;
 };
 
-const ITEMS: BentoItem[] = [
-  {
-    slug: "ai-agents",
-    title: "AI Agents thiết kế riêng cho nghiệp vụ doanh nghiệp",
-    description:
-      "Tự động hóa các quy trình lặp đi lặp lại, kết nối trực tiếp với dữ liệu nội bộ (CRM, ERP, Docs) để tra cứu, lập báo cáo và xử lý tác vụ 24/7 với độ chính xác cao.",
-    tags: ["Kết nối dữ liệu nội bộ", "Kiểm soát quyền truy cập", "Vận hành 24/7"],
-    mockup: <AgentConsole />,
-    className: "md:col-span-6 lg:col-span-7",
+type Copy = { title: string; description: string; tags?: string[] };
+
+const COPY: L10n<Record<ProductSlug, Copy>> = {
+  en: {
+    "ai-agents": {
+      title: "AI agents built for how your business actually works",
+      description:
+        "Automate repetitive workflows and connect straight to your internal data (CRM, ERP, docs) to look things up, build reports and handle tasks 24/7 with high accuracy.",
+      tags: ["Connected to internal data", "Access control", "Runs 24/7"],
+    },
+    "software-factory": {
+      title: "Software Factory: fast, consistent software delivery",
+      description:
+        "A new way of building software that we run in-house: standardized processes combined with AI-assisted coding, automated testing and continuous delivery.",
+      tags: ["Shorter time to market", "Consistent code quality", "Ready to scale"],
+    },
+    "ai-security": {
+      title: "Protect your AI systems and core data",
+      description:
+        "Red-teaming, defense against prompt injection and control of sensitive data leaks before your AI applications go into production.",
+    },
+    "ai-seo": {
+      title: "Grow organic search traffic with AI",
+      description:
+        "Systematic keyword research, content structured to technical SEO standards, and wider reach across Google and AI search engines (GEO/AEO).",
+    },
   },
-  {
-    slug: "software-factory",
-    title: "Software Factory: Sản xuất phần mềm tốc độ & chuẩn mực",
-    description:
-      "Mô hình phát triển phần mềm thế hệ mới được vận hành nội bộ bởi chúng tôi — kết hợp quy trình chuẩn hóa với AI hỗ trợ lập trình, kiểm thử tự động (Automated Testing) và triển khai liên tục.",
-    tags: ["Rút ngắn thời gian ra mắt", "Chất lượng mã nguồn đồng nhất", "Sẵn sàng mở rộng"],
-    mockup: <PipelineFlow />,
-    className: "md:col-span-6 lg:col-span-5",
+  vi: {
+    "ai-agents": {
+      title: "AI Agents thiết kế riêng cho nghiệp vụ doanh nghiệp",
+      description:
+        "Tự động hóa các quy trình lặp đi lặp lại, kết nối trực tiếp với dữ liệu nội bộ (CRM, ERP, Docs) để tra cứu, lập báo cáo và xử lý tác vụ 24/7 với độ chính xác cao.",
+      tags: ["Kết nối dữ liệu nội bộ", "Kiểm soát quyền truy cập", "Vận hành 24/7"],
+    },
+    "software-factory": {
+      title: "Software Factory: Sản xuất phần mềm tốc độ & chuẩn mực",
+      description:
+        "Mô hình phát triển phần mềm thế hệ mới được vận hành nội bộ bởi chúng tôi — kết hợp quy trình chuẩn hóa với AI hỗ trợ lập trình, kiểm thử tự động (Automated Testing) và triển khai liên tục.",
+      tags: ["Rút ngắn thời gian ra mắt", "Chất lượng mã nguồn đồng nhất", "Sẵn sàng mở rộng"],
+    },
+    "ai-security": {
+      title: "Bảo vệ hệ thống AI & dữ liệu cốt lõi",
+      description:
+        "Kiểm thử xâm nhập (Red-teaming), phòng chống tấn công Prompt Injection và kiểm soát rò rỉ dữ liệu nhạy cảm trước khi đưa ứng dụng AI vào vận hành thực tế.",
+    },
+    "ai-seo": {
+      title: "Tăng trưởng lưu lượng tìm kiếm tự nhiên với AI",
+      description:
+        "Hệ thống hóa nghiên cứu từ khóa, tối ưu cấu trúc nội dung chuẩn SEO kỹ thuật (Technical SEO) và mở rộng độ phủ trên cả Google lẫn các công cụ tìm kiếm AI (GEO/AEO).",
+    },
   },
-  {
-    slug: "ai-security",
-    title: "Bảo vệ hệ thống AI & dữ liệu cốt lõi",
-    description:
-      "Kiểm thử xâm nhập (Red-teaming), phòng chống tấn công Prompt Injection và kiểm soát rò rỉ dữ liệu nhạy cảm trước khi đưa ứng dụng AI vào vận hành thực tế.",
-    mockup: <SecurityStatus />,
-    className: "md:col-span-6 lg:col-span-5",
-  },
-  {
-    slug: "ai-seo",
-    title: "Tăng trưởng lưu lượng tìm kiếm tự nhiên với AI",
-    description:
-      "Hệ thống hóa nghiên cứu từ khóa, tối ưu cấu trúc nội dung chuẩn SEO kỹ thuật (Technical SEO) và mở rộng độ phủ trên cả Google lẫn các công cụ tìm kiếm AI (GEO/AEO).",
-    mockup: <SeoChart />,
-    className: "md:col-span-6 lg:col-span-7",
-  },
+};
+
+const LAYOUT: { slug: ProductSlug; mockup: ReactNode; className: string }[] = [
+  { slug: "ai-agents", mockup: <AgentConsole />, className: "md:col-span-6 lg:col-span-7" },
+  { slug: "software-factory", mockup: <PipelineFlow />, className: "md:col-span-6 lg:col-span-5" },
+  { slug: "ai-security", mockup: <SecurityStatus />, className: "md:col-span-6 lg:col-span-5" },
+  { slug: "ai-seo", mockup: <SeoChart />, className: "md:col-span-6 lg:col-span-7" },
 ];
 
+const HEADING = {
+  en: {
+    title: "What we do best",
+    description:
+      "Building software, automating operations, security and growth: four solutions on one shared platform. Use one, or combine them.",
+  },
+  vi: {
+    title: "Năng lực cốt lõi của chúng tôi",
+    description:
+      "Làm phần mềm, tự động hoá nghiệp vụ, bảo mật và tăng trưởng: bốn giải pháp dùng chung một nền tảng, dùng riêng hay ghép lại đều được.",
+  },
+};
+
 export function BentoProducts() {
+  const lang = useLang();
+  const items: BentoItem[] = LAYOUT.map((l) => ({ ...l, ...COPY[lang][l.slug] }));
   return (
     <section id="solutions" className="relative py-24 sm:py-32">
       <Container>
-        <SectionHeading
-          eyebrow="Solutions"
-          title="Năng lực cốt lõi của chúng tôi"
-          description="Làm phần mềm, tự động hoá nghiệp vụ, bảo mật và tăng trưởng: bốn giải pháp dùng chung một nền tảng, dùng riêng hay ghép lại đều được."
-        />
+        <SectionHeading eyebrow="Solutions" title={HEADING[lang].title} description={HEADING[lang].description} />
 
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-12 sm:mt-16">
-          {ITEMS.map((item, i) => (
+          {items.map((item, i) => (
             <Reveal key={item.slug} delay={(i % 2) * 0.08} className={cn("flex", item.className)}>
               <BentoCard item={item} />
             </Reveal>
@@ -80,6 +116,8 @@ export function BentoProducts() {
 }
 
 function BentoCard({ item }: { item: BentoItem }) {
+  const lang = useLang();
+  const href = useHref();
   const product = getProduct(item.slug);
   if (!product) return null;
   const Icon = product.icon;
@@ -94,8 +132,8 @@ function BentoCard({ item }: { item: BentoItem }) {
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{product.label}</span>
         </span>
         <Link
-          href={product.href}
-          aria-label={`Tìm hiểu ${product.name}`}
+          href={href(product.href)}
+          aria-label={`${lang === "vi" ? "Tìm hiểu" : "Learn about"} ${product.name}`}
           className="flex size-8 items-center justify-center rounded-full border border-line text-subtle transition-all duration-300 hover:border-ink/20 hover:text-fg group-hover/spot:text-fg"
         >
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/spot:-translate-y-px group-hover/spot:translate-x-px" />
@@ -104,7 +142,7 @@ function BentoCard({ item }: { item: BentoItem }) {
 
       <div className="relative mt-6">
         <p className="text-sm font-medium text-subtle">
-          {product.name} <span className="text-ink/20">/</span> {product.nameVi}
+          {product.name} <span className="text-ink/20">/</span> {product.subtitle[lang]}
         </p>
         <h3 className="mt-2 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-fg sm:text-2xl">{item.title}</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">{item.description}</p>

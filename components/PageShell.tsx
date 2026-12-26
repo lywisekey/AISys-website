@@ -3,13 +3,15 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/FooterCTA";
 import { Container } from "@/components/ui/primitives";
+import { localizePath } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
 import { routes } from "@/lib/site";
 
 /**
  * Khung dùng chung cho các trang con (/solutions, /services, /blog, /about).
  * Thay `children` bằng nội dung thật khi phát triển từng trang.
  */
-export function PageShell({
+export async function PageShell({
   eyebrow,
   title,
   description,
@@ -24,12 +26,13 @@ export function PageShell({
   align?: "left" | "center";
 }) {
   const centered = align === "center";
+  const lang = await getLang();
   return (
     <>
       <main className="relative overflow-hidden">
         <Container className="relative py-24 sm:py-32">
-          <Link href={routes.home} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-            <ArrowLeft className="size-4" /> Trang chủ
+          <Link href={localizePath(lang, routes.home)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+            <ArrowLeft className="size-4" /> {lang === "vi" ? "Trang chủ" : "Home"}
           </Link>
           <div className={centered ? "mx-auto max-w-4xl text-center" : undefined}>
             <p className={centered ? "mt-12 text-sm text-muted" : "mt-10 font-mono text-xs uppercase tracking-[0.18em] text-accent-soft"}>
@@ -54,7 +57,7 @@ export function PageShell({
           <div className={centered ? "mt-10" : "mt-14"}>
             {children ?? (
               <div className="rounded-2xl border border-dashed border-line bg-surface/50 p-10 text-center text-sm text-subtle">
-                Nội dung trang đang được hoàn thiện.
+                {lang === "vi" ? "Nội dung trang đang được hoàn thiện." : "This page is coming soon."}
               </div>
             )}
           </div>

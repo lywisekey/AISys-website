@@ -2,49 +2,89 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, LoaderCircle } from "lucide-react";
+import { useLang } from "@/components/I18nProvider";
+import type { L10n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Panel, SceneFrame, type SceneStep } from "./SceneFrame";
 
-const STEPS: SceneStep[] = [
-  { label: "CTO nhận yêu cầu, tách task", ms: 2800 },
-  { label: "BA viết spec, Designer làm giao diện", ms: 3000 },
-  { label: "Backend & Frontend lập trình", ms: 3000 },
-  { label: "Reviewer soát code, QA chạy e2e", ms: 3200 },
-  { label: "DevOps deploy môi trường thử", ms: 3000 },
-];
+const T = {
+  en: {
+    title: "software factory · live",
+    steps: [
+      { label: "CTO takes the request, splits tasks", ms: 2800 },
+      { label: "BA writes the spec, Designer does the UI", ms: 3000 },
+      { label: "Backend & Frontend write the code", ms: 3000 },
+      { label: "Reviewer checks code, QA runs e2e", ms: 3200 },
+      { label: "DevOps deploys to staging", ms: 3000 },
+    ] as SceneStep[],
+    chart: "Agent team",
+    feed: "Recent activity",
+    done: "Tasks done",
+    items: [
+      [{ who: "CTO", text: "Split “Online booking page” into 5 tasks", tag: "SF-120" }],
+      [
+        { who: "BA", text: "Attached spec.md · 12 acceptance criteria", tag: "SF-121" },
+        { who: "Designer", text: "Attached 3 mockups + DESIGN.md", tag: "SF-122" },
+      ],
+      [
+        { who: "Backend", text: "Opened PR #48 · booking & reminder API", tag: "SF-123" },
+        { who: "Frontend", text: "Opened PR #49 · booking screen", tag: "SF-124" },
+      ],
+      [
+        { who: "Reviewer", text: "2 security comments → fixed, approved", tag: "PR #48" },
+        { who: "QA", text: "24/24 e2e tests passed · 6 screenshots", tag: "SF-125" },
+      ],
+      [{ who: "DevOps", text: "Deployed to staging · 1m42s", tag: "SF-126" }],
+    ] as FeedItem[][],
+  },
+  vi: {
+    title: "software factory · live",
+    steps: [
+      { label: "CTO nhận yêu cầu, tách task", ms: 2800 },
+      { label: "BA viết spec, Designer làm giao diện", ms: 3000 },
+      { label: "Backend & Frontend lập trình", ms: 3000 },
+      { label: "Reviewer soát code, QA chạy e2e", ms: 3200 },
+      { label: "DevOps deploy môi trường thử", ms: 3000 },
+    ] as SceneStep[],
+    chart: "Sơ đồ đội agent",
+    feed: "Hoạt động gần đây",
+    done: "Task xong",
+    items: [
+      [{ who: "CTO", text: "Tách “Trang đặt lịch online” thành 5 task", tag: "SF-120" }],
+      [
+        { who: "BA", text: "Đính kèm spec.md · 12 tiêu chí nghiệm thu", tag: "SF-121" },
+        { who: "Designer", text: "Đính kèm 3 mockup + DESIGN.md", tag: "SF-122" },
+      ],
+      [
+        { who: "Backend", text: "Mở PR #48 · API đặt lịch & nhắc hẹn", tag: "SF-123" },
+        { who: "Frontend", text: "Mở PR #49 · màn hình đặt lịch", tag: "SF-124" },
+      ],
+      [
+        { who: "Reviewer", text: "2 góp ý bảo mật → đã sửa, approve", tag: "PR #48" },
+        { who: "QA", text: "24/24 test e2e đạt · 6 ảnh chụp", tag: "SF-125" },
+      ],
+      [{ who: "DevOps", text: "Deploy staging thành công · 1m42s", tag: "SF-126" }],
+    ] as FeedItem[][],
+  },
+};
 
-type Agent = { name: string; role: string; color: string };
-const CTO: Agent = { name: "CTO", role: "Điều phối", color: "#3B82F6" };
+type FeedItem = { who: string; text: string; tag?: string };
+
+type Agent = { name: string; role: L10n; color: string };
+const CTO: Agent = { name: "CTO", role: { en: "Orchestrates", vi: "Điều phối" }, color: "#3B82F6" };
 const ROW1: Agent[] = [
-  { name: "BA", role: "Yêu cầu", color: "#EC4899" },
-  { name: "Designer", role: "UI/UX", color: "#F97316" },
-  { name: "Backend", role: "API", color: "#E11D48" },
-  { name: "Frontend", role: "Web", color: "#10B981" },
+  { name: "BA", role: { en: "Requirements", vi: "Yêu cầu" }, color: "#EC4899" },
+  { name: "Designer", role: { en: "UI/UX", vi: "UI/UX" }, color: "#F97316" },
+  { name: "Backend", role: { en: "API", vi: "API" }, color: "#E11D48" },
+  { name: "Frontend", role: { en: "Web", vi: "Web" }, color: "#10B981" },
 ];
 const ROW2: Agent[] = [
-  { name: "Reviewer", role: "Code & bảo mật", color: "#8B5CF6" },
-  { name: "QA", role: "Kiểm thử", color: "#A855F7" },
-  { name: "DevOps", role: "Hạ tầng", color: "#14B8A6" },
+  { name: "Reviewer", role: { en: "Code & security", vi: "Code & bảo mật" }, color: "#8B5CF6" },
+  { name: "QA", role: { en: "Testing", vi: "Kiểm thử" }, color: "#A855F7" },
+  { name: "DevOps", role: { en: "Infrastructure", vi: "Hạ tầng" }, color: "#14B8A6" },
 ];
 
 const ACTIVE = [["CTO"], ["BA", "Designer"], ["Backend", "Frontend"], ["Reviewer", "QA"], ["DevOps"]];
-
-const FEED: { who: string; text: string; tag?: string }[][] = [
-  [{ who: "CTO", text: "Tách “Trang đặt lịch online” thành 5 task", tag: "SF-120" }],
-  [
-    { who: "BA", text: "Đính kèm spec.md · 12 tiêu chí nghiệm thu", tag: "SF-121" },
-    { who: "Designer", text: "Đính kèm 3 mockup + DESIGN.md", tag: "SF-122" },
-  ],
-  [
-    { who: "Backend", text: "Mở PR #48 · API đặt lịch & nhắc hẹn", tag: "SF-123" },
-    { who: "Frontend", text: "Mở PR #49 · màn hình đặt lịch", tag: "SF-124" },
-  ],
-  [
-    { who: "Reviewer", text: "2 góp ý bảo mật → đã sửa, approve", tag: "PR #48" },
-    { who: "QA", text: "24/24 test e2e đạt · 6 ảnh chụp", tag: "SF-125" },
-  ],
-  [{ who: "DevOps", text: "Deploy staging thành công · 1m42s", tag: "SF-126" }],
-];
 
 const ALL = [CTO, ...ROW1, ...ROW2];
 const colorOf = (n: string) => ALL.find((a) => a.name === n)?.color ?? "#888";
@@ -56,6 +96,7 @@ function statusOf(name: string, phase: number) {
 }
 
 function AgentChip({ a, phase }: { a: Agent; phase: number }) {
+  const lang = useLang();
   const s = statusOf(a.name, phase);
   return (
     <motion.div
@@ -74,7 +115,7 @@ function AgentChip({ a, phase }: { a: Agent; phase: number }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-xs font-medium text-fg">{a.name}</span>
-        <span className="hidden truncate text-[10px] text-subtle sm:block">{a.role}</span>
+        <span className="hidden truncate text-[10px] text-subtle sm:block">{a.role[lang]}</span>
       </span>
       {s === "working" ? (
         <LoaderCircle className="size-3.5 shrink-0 animate-spin" style={{ color: a.color }} />
@@ -88,15 +129,16 @@ function AgentChip({ a, phase }: { a: Agent; phase: number }) {
 }
 
 export function FactoryScene({ tint }: { tint: string }) {
+  const t = T[useLang()];
   return (
-    <SceneFrame title="software factory · live" steps={STEPS} tint={tint}>
+    <SceneFrame title={t.title} steps={t.steps} tint={tint}>
       {(phase) => {
-        const feed = FEED.slice(0, phase + 1).flat().reverse().slice(0, 5);
+        const feed = t.items.slice(0, phase + 1).flat().reverse().slice(0, 5);
         return (
           <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
             {/* org chart */}
             <div className="rounded-xl border border-line bg-bg/40 p-3 sm:p-4">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-wider text-subtle">Sơ đồ đội agent</p>
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-wider text-subtle">{t.chart}</p>
               <div className="mx-auto w-full max-w-[220px]">
                 <AgentChip a={CTO} phase={phase} />
               </div>
@@ -114,7 +156,7 @@ export function FactoryScene({ tint }: { tint: string }) {
               </div>
               <div className="mt-4 flex items-center gap-3 border-t border-line pt-3 font-mono text-[11px] text-subtle">
                 <span>
-                  Task xong <span className="text-fg">{[0, 1, 3, 5, 7][phase]}</span>/8
+                  {t.done} <span className="text-fg">{[0, 1, 3, 5, 7][phase]}</span>/8
                 </span>
                 <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink/10">
                   <motion.span
@@ -128,7 +170,7 @@ export function FactoryScene({ tint }: { tint: string }) {
             </div>
 
             {/* activity */}
-            <Panel label="Hoạt động gần đây" className="h-[340px] overflow-hidden sm:h-[316px]">
+            <Panel label={t.feed} className="h-[340px] overflow-hidden sm:h-[316px]">
               <ul className="space-y-2">
                 <AnimatePresence initial={false}>
                   {feed.map((f) => (

@@ -1,0 +1,80 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Geist_Mono } from "next/font/google";
+import { I18nProvider } from "@/components/I18nProvider";
+import { Navbar } from "@/components/Navbar";
+import { alternatesFor, locales, ogLocale } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
+import { siteConfig } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
+import "../globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return {
+    metadataBase: new URL(siteConfig.url),
+    alternates: alternatesFor(lang, "/"),
+    openGraph: { type: "website", siteName: siteConfig.name, locale: ogLocale[lang] },
+    title: {
+      default: `${siteConfig.name} — ${siteConfig.tagline}`,
+      template: `%s · ${siteConfig.name}`,
+    },
+    description: siteConfig.description[lang],
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#050507",
+};
+
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const lang = await getLang();
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/apple-icon.png`,
+    email: siteConfig.contactEmail,
+    foundingDate: String(siteConfig.foundedYear),
+    description: siteConfig.description.en,
+    sameAs: [siteConfig.saasUrl],
+    knowsAbout: ["AI agents", "Software engineering", "Penetration testing", "AI security", "SEO"],
+  };
+
+  return (
+    <html
+      lang={lang}
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${inter.variable} ${geistMono.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+      </head>
+      <body className="min-h-dvh bg-bg text-fg">
+        <I18nProvider lang={lang}>
+          <Navbar />
+          {children}
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}

@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { useLang } from "@/components/I18nProvider";
 import { cn } from "@/lib/utils";
 import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
@@ -15,6 +16,7 @@ const getTheme = (): Theme => (document.documentElement.dataset.theme === "light
 
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
+  const lang = useLang();
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -30,7 +32,15 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+      aria-label={
+        lang === "vi"
+          ? theme === "dark"
+            ? "Chuyển sang giao diện sáng"
+            : "Chuyển sang giao diện tối"
+          : theme === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+      }
       title={theme === "dark" ? "Light mode" : "Dark mode"}
       className={cn(
         "flex size-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useState, type CSSProperties } from "react";
+import { useHref } from "@/components/I18nProvider";
 import { products } from "@/lib/site";
 import { useElementSize, useMediaQuery } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export function ArchitectureDiagram() {
   const [ref, { width, height }] = useElementSize<HTMLDivElement>();
   const isDesktop = useMediaQuery("(min-width: 640px)");
   const [active, setActive] = useState<number | null>(null);
+  const href = useHref();
 
   const layout = isDesktop ? DESKTOP : MOBILE;
   const cx = width / 2;
@@ -122,7 +124,7 @@ export function ArchitectureDiagram() {
             transition={{ duration: 0.6, delay: 0.5 + i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
             <Link
-              href={p.href}
+              href={href(p.href)}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(i)}

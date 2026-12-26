@@ -4,45 +4,86 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Lead, PageShell } from "@/components/PageShell";
 import { BookingLink, Reveal } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
-import { engagements, fitCases, processSteps } from "@/lib/company";
-import { problemSolutions } from "@/lib/services";
+import { getCompany, getProblemSolutions } from "@/lib/content";
+import { alternatesFor, localizePath } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
 import { getProduct, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Cách làm việc với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng — báo giá theo phạm vi, quy trình hợp tác rõ ràng từ buổi đầu 60 phút đến bàn giao.",
+const T = {
+  en: {
+    metaDesc:
+      "How to work with AISys: Discovery & Proposal, a fixed-scope project or monthly engineers — quoted by scope, with a clear process from the first 60-minute call to handover.",
+    title: "Working with AISys",
+    description:
+      "Start small and pay for a clearly defined scope. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
+    book: "Book a 60-minute call",
+    seeSolutions: "See the 4 solutions",
+    modelsTitle: "Three ways to work together",
+    modelsLead: "No fixed packages; we quote by scope. You can start with discovery and decide later between a full project or adding engineers to your team.",
+    popular: "Most popular",
+    startTitle: "Not sure where to start?",
+    startLead: "Pick the problem that sounds most like yours. Each one leads to the right solution, with a detailed description and a walkthrough of how it works.",
+    fitTitle: "15 minutes to know if we're a fit",
+    processTitle: "How we work together",
+    processLead: "From the first 60-minute call to handover. This applies to every solution; the technical steps for each one are on its own page.",
+  },
+  vi: {
+    metaDesc:
+      "Cách làm việc với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng — báo giá theo phạm vi, quy trình hợp tác rõ ràng từ buổi đầu 60 phút đến bàn giao.",
+    title: "Làm việc với AISys",
+    description:
+      "Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
+    book: "Liên hệ đặt buổi 60 phút",
+    seeSolutions: "Xem 4 giải pháp",
+    modelsTitle: "Ba cách hợp tác",
+    modelsLead: "Không có gói cố định, báo giá theo phạm vi. Bạn có thể bắt đầu bằng khảo sát rồi mới quyết định làm trọn gói hay ghép kỹ sư vào đội.",
+    popular: "Phổ biến nhất",
+    startTitle: "Chưa biết bắt đầu từ đâu?",
+    startLead: "Chọn vấn đề giống bạn nhất. Mỗi vấn đề dẫn tới đúng giải pháp, nơi có mô tả chi tiết và mô phỏng cách nó vận hành.",
+    fitTitle: "15 phút là biết có hợp nhau không",
+    processTitle: "Quy trình hợp tác",
+    processLead: "Từ buổi đầu 60 phút đến bàn giao. Áp dụng chung cho mọi giải pháp; các bước kỹ thuật riêng của từng giải pháp nằm trên trang chi tiết của nó.",
+  },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return { title: "Services", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.services) };
+}
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{children}</h2>;
 }
 
 /** Services = "làm việc với AISys thế nào". Nội dung "làm được gì" nằm ở /solutions. */
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const lang = await getLang();
+  const t = T[lang];
+  const { engagements, fitCases, processSteps } = getCompany(lang);
+  const problemSolutions = getProblemSolutions(lang);
   return (
     <PageShell
       eyebrow="Services"
-      title="Làm việc với AISys"
-      description="Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn."
+      title={t.title}
+      description={t.description}
       align="center"
     >
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>
-          Liên hệ đặt buổi 60 phút <ArrowRight className="size-4" />
+          {t.book} <ArrowRight className="size-4" />
         </BookingLink>
-        <Link href={routes.solutions} className={buttonStyles.ghost}>
-          Xem 4 giải pháp
+        <Link href={localizePath(lang, routes.solutions)} className={buttonStyles.ghost}>
+          {t.seeSolutions}
         </Link>
       </Reveal>
 
       {/* ───────── Engagement models ───────── */}
       <section className="mt-24">
         <Reveal className="max-w-2xl">
-          <H2>Ba cách hợp tác</H2>
+          <H2>{t.modelsTitle}</H2>
           <Lead
-            text="Không có gói cố định, báo giá theo phạm vi. Bạn có thể bắt đầu bằng khảo sát rồi mới quyết định làm trọn gói hay ghép kỹ sư vào đội."
+            text={t.modelsLead}
             className="mt-4 text-[15px] leading-relaxed"
           />
         </Reveal>
@@ -57,7 +98,7 @@ export default function ServicesPage() {
               >
                 {e.featured && (
                   <span className="absolute right-5 top-5 rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-                    Phổ biến nhất
+                    {t.popular}
                   </span>
                 )}
                 <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">{e.meta}</p>
@@ -82,9 +123,9 @@ export default function ServicesPage() {
       {/* ───────── Start from the problem → route to a pillar ───────── */}
       <section className="mt-32 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <Reveal>
-          <H2>Chưa biết bắt đầu từ đâu?</H2>
+          <H2>{t.startTitle}</H2>
           <Lead
-            text="Chọn vấn đề giống bạn nhất. Mỗi vấn đề dẫn tới đúng giải pháp, nơi có mô tả chi tiết và mô phỏng cách nó vận hành."
+            text={t.startLead}
             className="mt-4 text-[15px] leading-relaxed"
           />
         </Reveal>
@@ -102,7 +143,7 @@ export default function ServicesPage() {
                   return (
                     <Link
                       key={slug}
-                      href={prod.href}
+                      href={localizePath(lang, prod.href)}
                       className="group inline-flex items-center gap-1.5 rounded-md border border-line px-2 py-1 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg"
                     >
                       <prod.icon className="size-3" style={{ color: prod.tint }} />
@@ -120,7 +161,7 @@ export default function ServicesPage() {
       {/* ───────── Who we fit ───────── */}
       <section className="mt-32">
         <Reveal className="max-w-2xl">
-          <H2>15 phút là biết có hợp nhau không</H2>
+          <H2>{t.fitTitle}</H2>
         </Reveal>
         <div className="mt-10 grid gap-x-10 sm:grid-cols-2">
           {fitCases.map((f, i) => (
@@ -140,9 +181,9 @@ export default function ServicesPage() {
       {/* ───────── Process ───────── */}
       <section className="mt-28">
         <Reveal className="max-w-2xl">
-          <H2>Quy trình hợp tác</H2>
+          <H2>{t.processTitle}</H2>
           <Lead
-            text="Từ buổi đầu 60 phút đến bàn giao. Áp dụng chung cho mọi giải pháp; các bước kỹ thuật riêng của từng giải pháp nằm trên trang chi tiết của nó."
+            text={t.processLead}
             className="mt-4 text-[15px] leading-relaxed"
           />
         </Reveal>
@@ -160,7 +201,7 @@ export default function ServicesPage() {
       {/* ───────── Pillar strip ───────── */}
       <Reveal className="mt-24 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {products.map((prod) => (
-          <Link key={prod.slug} href={prod.href} className="group flex items-center gap-3 bg-surface px-5 py-4 transition-colors hover:bg-surface-2">
+          <Link key={prod.slug} href={localizePath(lang, prod.href)} className="group flex items-center gap-3 bg-surface px-5 py-4 transition-colors hover:bg-surface-2">
             <prod.icon className="size-4 shrink-0" style={{ color: prod.tint }} />
             <span className="text-sm font-medium text-fg">{prod.name}</span>
             <ArrowRight className="ml-auto size-3.5 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg" />

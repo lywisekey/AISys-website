@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/I18nProvider";
 import { WindowChrome } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +29,7 @@ export function SceneFrame({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-120px" });
   const reduce = useReducedMotion();
+  const lang = useLang();
   const [phase, setPhase] = useState(0);
   const [hover, setHover] = useState(false);
   const running = inView && !reduce && !hover;
@@ -65,7 +67,7 @@ export function SceneFrame({
           </span>
           {steps[phase].label}
         </p>
-        <ol className="grid grid-cols-5 gap-px bg-line md:gap-px" aria-label="Các bước mô phỏng">
+        <ol className="grid grid-cols-5 gap-px bg-line md:gap-px" aria-label={lang === "vi" ? "Các bước mô phỏng" : "Simulation steps"}>
           {steps.map((s, i) => {
             const st = stateOf(i, phase);
             return (

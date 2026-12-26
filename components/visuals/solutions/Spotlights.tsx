@@ -4,9 +4,91 @@ import { motion } from "framer-motion";
 import { Bot, Check, LoaderCircle, MessageSquare, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProductSlug } from "@/lib/site";
+import { useLang } from "@/components/I18nProvider";
 import { cn } from "@/lib/utils";
 
 /* Các mảnh giao diện nhỏ minh hoạ 2 năng lực nổi bật của mỗi trụ cột (dữ liệu minh hoạ). */
+
+const T = {
+  en: {
+    versions: {
+      handle: "@hr-helper",
+      synced: "In sync with v23",
+      rows: [
+        ["v24", "Draft · new fallback model", true],
+        ["v23", "Live · Dec 18", false],
+        ["v22", "Restorable", false],
+      ] as [string, string, boolean][],
+      q: "Do employees on probation get paid leave?",
+      a: "Yes, 1 day/month · HR policy, section 4.2",
+    },
+    builder: {
+      chips: ["Model: Claude", "Knowledge base: HR policy", "21 tools", "Budget $50/month", "Channel: Teams"],
+      prompt: "Create an agent that answers HR policy questions using internal documents only.",
+      working: "Agent Builder is configuring the draft…",
+    },
+    org: { note: "Work flows down · reports flow up" },
+    thread: {
+      task: "Online booking screen",
+      status: "In review",
+      comments: [
+        ["Frontend", "Booking screen done, ready for review"],
+        ["Reviewer", "Missing permission check in the API, commented on the PR"],
+        ["Backend", "Fixed, added authorization tests"],
+      ],
+    },
+    roles: {
+      label: "Testing role",
+      items: ["Reconnaissance", "Penetration Testing", "API Security Testing", "Cloud Security Audit", "Container Security"],
+    },
+    graph: { target: "Target" },
+    scatter: { chips: ["Striking distance", "Low CTR", "Content decay", "Cannibalization"], band: "position 8–15" },
+    calendar: {
+      kinds: { new: "New", refresh: "Refresh", onpage: "On-page" },
+      cycle: "14-day cycle · max 3 posts/week",
+      pending: "Plan awaiting your approval",
+    },
+  },
+  vi: {
+    versions: {
+      handle: "@ho-tro-nhan-su",
+      synced: "Đồng bộ với v23",
+      rows: [
+        ["v24", "Bản nháp · đổi model dự phòng", true],
+        ["v23", "Đang dùng · 18/12", false],
+        ["v22", "Khôi phục được", false],
+      ] as [string, string, boolean][],
+      q: "Nhân viên thử việc được nghỉ phép không?",
+      a: "Có, 1 ngày/tháng · Quy chế NS, mục 4.2",
+    },
+    builder: {
+      chips: ["Model: Claude", "Knowledge base: Quy chế", "21 công cụ", "Ngân sách $50/tháng", "Kênh: Teams"],
+      prompt: "Tạo agent trả lời câu hỏi về chính sách nhân sự, chỉ dùng tài liệu nội bộ.",
+      working: "Agent Builder đang cấu hình bản nháp…",
+    },
+    org: { note: "Giao việc xuống · báo cáo ngược lên" },
+    thread: {
+      task: "Màn hình đặt lịch online",
+      status: "In review",
+      comments: [
+        ["Frontend", "Xong màn hình đặt lịch, chờ review"],
+        ["Reviewer", "Thiếu kiểm tra quyền ở API, đã comment PR"],
+        ["Backend", "Đã sửa, thêm test phân quyền"],
+      ],
+    },
+    roles: {
+      label: "Vai trò kiểm thử",
+      items: ["Thu thập thông tin", "Penetration Testing", "API Security Testing", "Cloud Security Audit", "Container Security"],
+    },
+    graph: { target: "Mục tiêu" },
+    scatter: { chips: ["Striking distance", "CTR thấp", "Nội dung giảm", "Ăn thịt từ khoá"], band: "vị trí 8–15" },
+    calendar: {
+      kinds: { new: "Mới", refresh: "Làm mới", onpage: "On-page" },
+      cycle: "Chu kỳ 14 ngày · tối đa 3 bài/tuần",
+      pending: "Kế hoạch chờ bạn duyệt",
+    },
+  },
+};
 
 const loop = (duration: number, delay = 0) => ({ duration, delay, repeat: Infinity, repeatDelay: 1.2, ease: "easeInOut" as const });
 
@@ -20,21 +102,18 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 
 /* ───────── AI Agents ───────── */
 function AgentVersions({ tint }: { tint: string }) {
+  const t = T[useLang()].versions;
   return (
     <Frame>
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-fg">@ho-tro-nhan-su</span>
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-subtle">Đồng bộ với v23</span>
+        <span className="font-medium text-fg">{t.handle}</span>
+        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-subtle">{t.synced}</span>
       </div>
       <ul className="mt-3 space-y-1.5 font-mono text-[11px]">
-        {[
-          ["v24", "Bản nháp · đổi model dự phòng", true],
-          ["v23", "Đang dùng · 18/12", false],
-          ["v22", "Khôi phục được", false],
-        ].map(([v, t, draft]) => (
+        {t.rows.map(([v, label, draft]) => (
           <li key={v as string} className="flex items-center gap-2 rounded-md border border-line px-2.5 py-1.5">
             <span className={draft ? "text-fg" : "text-subtle"}>{v}</span>
-            <span className="truncate text-subtle">{t}</span>
+            <span className="truncate text-subtle">{label}</span>
             {draft && <span className="ml-auto size-1.5 rounded-full" style={{ backgroundColor: tint }} />}
           </li>
         ))}
@@ -46,7 +125,7 @@ function AgentVersions({ tint }: { tint: string }) {
           animate={{ opacity: [0, 1, 1, 0] }}
           transition={loop(4)}
         >
-          Nhân viên thử việc được nghỉ phép không?
+          {t.q}
         </motion.p>
         <motion.p
           className="mt-1.5 flex w-fit gap-1.5 rounded-md px-2 py-1 text-[11px] text-white"
@@ -54,7 +133,7 @@ function AgentVersions({ tint }: { tint: string }) {
           animate={{ opacity: [0, 0, 1, 1, 0] }}
           transition={{ ...loop(4), times: [0, 0.3, 0.4, 0.9, 1] }}
         >
-          <Bot className="size-3 shrink-0" /> Có, 1 ngày/tháng · Quy chế NS, mục 4.2
+          <Bot className="size-3 shrink-0" /> {t.a}
         </motion.p>
       </div>
     </Frame>
@@ -62,12 +141,13 @@ function AgentVersions({ tint }: { tint: string }) {
 }
 
 function AgentBuilder({ tint }: { tint: string }) {
-  const chips = ["Model: Claude", "Knowledge base: Quy chế", "21 công cụ", "Ngân sách $50/tháng", "Kênh: Teams"];
+  const t = T[useLang()].builder;
+  const chips = t.chips;
   return (
     <Frame>
       <div className="flex items-start gap-2 rounded-lg border border-line px-3 py-2.5 text-[12px] text-fg">
         <Sparkles className="mt-0.5 size-3.5 shrink-0" style={{ color: tint }} />
-        Tạo agent trả lời câu hỏi về chính sách nhân sự, chỉ dùng tài liệu nội bộ.
+        {t.prompt}
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {chips.map((c, i) => (
@@ -82,7 +162,7 @@ function AgentBuilder({ tint }: { tint: string }) {
         ))}
       </div>
       <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] text-subtle">
-        <LoaderCircle className="size-3 animate-spin" style={{ color: tint }} /> Agent Builder đang cấu hình bản nháp…
+        <LoaderCircle className="size-3 animate-spin" style={{ color: tint }} /> {t.working}
       </p>
     </Frame>
   );
@@ -90,6 +170,7 @@ function AgentBuilder({ tint }: { tint: string }) {
 
 /* ───────── Software Factory ───────── */
 function OrgTree({ tint }: { tint: string }) {
+  const t = T[useLang()].org;
   const kids = ["BA", "Dev", "QA", "Ops"];
   return (
     <Frame className="flex flex-col items-center">
@@ -117,28 +198,25 @@ function OrgTree({ tint }: { tint: string }) {
           </motion.span>
         ))}
       </div>
-      <p className="mt-4 font-mono text-[10px] text-subtle">Giao việc xuống · báo cáo ngược lên</p>
+      <p className="mt-4 font-mono text-[10px] text-subtle">{t.note}</p>
     </Frame>
   );
 }
 
 function TaskThread({ tint }: { tint: string }) {
-  const comments = [
-    ["Frontend", "Xong màn hình đặt lịch, chờ review"],
-    ["Reviewer", "Thiếu kiểm tra quyền ở API, đã comment PR"],
-    ["Backend", "Đã sửa, thêm test phân quyền"],
-  ];
+  const t = T[useLang()].thread;
+  const comments = t.comments;
   return (
     <Frame>
       <div className="flex items-center gap-2 text-xs">
         <span className="font-mono text-subtle">SF-124</span>
-        <span className="truncate font-medium text-fg">Màn hình đặt lịch online</span>
+        <span className="truncate font-medium text-fg">{t.task}</span>
         <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] text-white" style={{ backgroundColor: tint }}>
-          In review
+          {t.status}
         </span>
       </div>
       <ul className="mt-3 space-y-2">
-        {comments.map(([who, t], i) => (
+        {comments.map(([who, text], i) => (
           <motion.li
             key={who}
             className="flex gap-2 rounded-lg border border-line px-2.5 py-2 text-[11px]"
@@ -147,7 +225,7 @@ function TaskThread({ tint }: { tint: string }) {
           >
             <MessageSquare className="mt-0.5 size-3 shrink-0 text-subtle" />
             <span>
-              <span className="font-medium text-fg">{who}</span> <span className="text-muted">{t}</span>
+              <span className="font-medium text-fg">{who}</span> <span className="text-muted">{text}</span>
             </span>
           </motion.li>
         ))}
@@ -158,10 +236,11 @@ function TaskThread({ tint }: { tint: string }) {
 
 /* ───────── AI Security ───────── */
 function RolePicker({ tint }: { tint: string }) {
-  const roles = ["Thu thập thông tin", "Penetration Testing", "API Security Testing", "Cloud Security Audit", "Container Security"];
+  const t = T[useLang()].roles;
+  const roles = t.items;
   return (
     <Frame>
-      <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Vai trò kiểm thử</p>
+      <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">{t.label}</p>
       <ul className="relative mt-2.5 space-y-1">
         <motion.span
           className="absolute inset-x-0 h-8 rounded-md border"
@@ -180,6 +259,7 @@ function RolePicker({ tint }: { tint: string }) {
 }
 
 function ExplorationGraph({ tint }: { tint: string }) {
+  const t = T[useLang()].graph;
   const intents = [
     [40, 70],
     [120, 60],
@@ -204,7 +284,9 @@ function ExplorationGraph({ tint }: { tint: string }) {
           return <line key={i} x1={ix} y1={iy} x2={x} y2={y} strokeWidth="1" style={{ stroke: "color-mix(in srgb, var(--ink) 12%, transparent)" }} />;
         })}
         <rect x="95" y="6" width="60" height="20" rx="5" fill={tint} />
-        <text x="125" y="19.5" textAnchor="middle" fontSize="9" fill="#fff">Mục tiêu</text>
+        <text x="125" y="19.5" textAnchor="middle" fontSize="9" fill="#fff">
+          {t.target}
+        </text>
         {intents.map(([x, y], i) => (
           <g key={i}>
             <circle cx={x} cy={y} r="7" fill="var(--surface)" stroke={tint} strokeWidth="1.5" />
@@ -228,6 +310,7 @@ function ExplorationGraph({ tint }: { tint: string }) {
 
 /* ───────── AI SEO ───────── */
 function OpportunityScatter({ tint }: { tint: string }) {
+  const t = T[useLang()].scatter;
   const dots = Array.from({ length: 34 }, (_, i) => {
     const x = 12 + ((i * 37) % 220);
     const y = 18 + ((i * 53) % 130);
@@ -236,9 +319,9 @@ function OpportunityScatter({ tint }: { tint: string }) {
   return (
     <Frame>
       <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
-        {["Striking distance", "CTR thấp", "Nội dung giảm", "Ăn thịt từ khoá"].map((t, i) => (
-          <span key={t} className={cn("rounded border px-1.5 py-0.5", i === 0 ? "text-white" : "border-line text-subtle")} style={i === 0 ? { backgroundColor: tint, borderColor: tint } : undefined}>
-            {t}
+        {t.chips.map((c, i) => (
+          <span key={c} className={cn("rounded border px-1.5 py-0.5", i === 0 ? "text-white" : "border-line text-subtle")} style={i === 0 ? { backgroundColor: tint, borderColor: tint } : undefined}>
+            {c}
           </span>
         ))}
       </div>
@@ -255,25 +338,28 @@ function OpportunityScatter({ tint }: { tint: string }) {
             transition={d.hot ? loop(1.4, i * 0.1) : undefined}
           />
         ))}
-        <text x="158" y="22" fontSize="8.5" className="fill-muted">vị trí 8–15</text>
+        <text x="158" y="22" fontSize="8.5" className="fill-muted">
+          {t.band}
+        </text>
       </svg>
     </Frame>
   );
 }
 
 function ContentCalendar({ tint }: { tint: string }) {
+  const t = T[useLang()].calendar;
   const days = Array.from({ length: 14 }, (_, i) => i + 1);
   const posts = new Map([
-    [2, "Mới"],
-    [4, "Làm mới"],
-    [7, "Mới"],
-    [9, "On-page"],
-    [11, "Mới"],
-    [13, "Làm mới"],
+    [2, t.kinds.new],
+    [4, t.kinds.refresh],
+    [7, t.kinds.new],
+    [9, t.kinds.onpage],
+    [11, t.kinds.new],
+    [13, t.kinds.refresh],
   ]);
   return (
     <Frame>
-      <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Chu kỳ 14 ngày · tối đa 3 bài/tuần</p>
+      <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">{t.cycle}</p>
       <div className="mt-2.5 grid grid-cols-7 gap-1.5">
         {days.map((d, i) => {
           const post = posts.get(d);
@@ -295,7 +381,7 @@ function ContentCalendar({ tint }: { tint: string }) {
         })}
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted">
-        <Check className="size-3 text-success" /> Kế hoạch chờ bạn duyệt
+        <Check className="size-3 text-success" /> {t.pending}
       </p>
     </Frame>
   );

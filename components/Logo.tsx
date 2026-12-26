@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useHref, useLang } from "@/components/I18nProvider";
 import { routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -23,9 +26,15 @@ export function Logo({
 }) {
   const v = VARIANTS[variant];
   const alt = `${siteConfig.name} — Intelligent Systems`;
+  const lang = useLang();
+  const href = useHref();
 
   return (
-    <Link href={routes.home} className={cn("inline-flex shrink-0 items-center", className)} aria-label={`${siteConfig.name} — Trang chủ`}>
+    <Link
+      href={href(routes.home)}
+      className={cn("inline-flex shrink-0 items-center", className)}
+      aria-label={`${siteConfig.name} — ${lang === "vi" ? "Trang chủ" : "Home"}`}
+    >
       <Image
         src={`/brand/${v.file}-dark.png`}
         alt={alt}

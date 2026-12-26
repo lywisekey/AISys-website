@@ -3,23 +3,44 @@
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { Check, LoaderCircle, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/I18nProvider";
 import { WindowChrome } from "@/components/ui/primitives";
+import type { L10n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const COMMAND = "Tổng hợp doanh số Q4 từ CRM & gửi Slack";
+type Copy = { command: string; steps: { label: string; meta: string }[]; replay: string };
 
-const STEPS = [
-  { label: "Kết nối CRM · scope: sales.read", meta: "0.2s" },
-  { label: "Truy vấn 1.284 giao dịch Q4", meta: "0.7s" },
-  { label: "Tạo báo cáo tóm tắt theo khu vực", meta: "0.6s" },
-  { label: "Gửi tới #sales-leadership", meta: "0.3s" },
-];
+const T: L10n<Copy> = {
+  en: {
+    command: "Summarize Q4 sales from the CRM & post to Slack",
+    steps: [
+      { label: "Connect to CRM · scope: sales.read", meta: "0.2s" },
+      { label: "Query 1,284 Q4 deals", meta: "0.7s" },
+      { label: "Build a summary by region", meta: "0.6s" },
+      { label: "Post to #sales-leadership", meta: "0.3s" },
+    ],
+    replay: "Replay the simulation",
+  },
+  vi: {
+    command: "Tổng hợp doanh số Q4 từ CRM & gửi Slack",
+    steps: [
+      { label: "Kết nối CRM · scope: sales.read", meta: "0.2s" },
+      { label: "Truy vấn 1.284 giao dịch Q4", meta: "0.7s" },
+      { label: "Tạo báo cáo tóm tắt theo khu vực", meta: "0.6s" },
+      { label: "Gửi tới #sales-leadership", meta: "0.3s" },
+    ],
+    replay: "Chạy lại mô phỏng",
+  },
+};
 
 const SOURCES = ["CRM", "ERP", "Docs", "Slack"];
 
 type Phase = "idle" | "typing" | "running" | "done";
 
 export function AgentConsole() {
+  const t = T[useLang()];
+  const COMMAND = t.command;
+  const STEPS = t.steps;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const timers = useRef<number[]>([]);
@@ -59,7 +80,7 @@ export function AgentConsole() {
         setStep(i);
       });
     }
-  }, []);
+  }, [COMMAND, STEPS]);
 
   useEffect(() => {
     if (!inView) return;
@@ -80,7 +101,7 @@ export function AgentConsole() {
             onClick={play}
             disabled={phase === "typing" || phase === "running"}
             className="flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] text-subtle transition-colors hover:bg-ink/5 hover:text-fg disabled:opacity-40"
-            aria-label="Chạy lại mô phỏng"
+            aria-label={t.replay}
           >
             <RotateCcw className="size-3" /> replay
           </button>

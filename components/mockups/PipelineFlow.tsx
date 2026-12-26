@@ -3,17 +3,41 @@
 import { motion, useInView } from "framer-motion";
 import { Check, FileText, FlaskConical, Rocket, Sparkles, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/I18nProvider";
 import { WindowChrome } from "@/components/ui/primitives";
+import type { L10n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const STAGES: { key: string; icon: LucideIcon; log: string }[] = [
-  { key: "Spec", icon: FileText, log: "12 user stories · acceptance criteria chuẩn hóa" },
-  { key: "AI Build", icon: Sparkles, log: "3.420 dòng mã · 100% được review" },
-  { key: "Auto Test", icon: FlaskConical, log: "486/486 test passed · coverage 92%" },
-  { key: "Deploy", icon: Rocket, log: "v2.14.0 → production · zero downtime" },
+const STAGES: { key: string; icon: LucideIcon }[] = [
+  { key: "Spec", icon: FileText },
+  { key: "AI Build", icon: Sparkles },
+  { key: "Auto Test", icon: FlaskConical },
+  { key: "Deploy", icon: Rocket },
 ];
 
+const T: L10n<{ logs: string[]; stage: string }> = {
+  en: {
+    logs: [
+      "12 user stories · standardized acceptance criteria",
+      "3,420 lines of code · 100% reviewed",
+      "486/486 tests passed · 92% coverage",
+      "v2.14.0 → production · zero downtime",
+    ],
+    stage: "Stage",
+  },
+  vi: {
+    logs: [
+      "12 user stories · acceptance criteria chuẩn hóa",
+      "3.420 dòng mã · 100% được review",
+      "486/486 test passed · coverage 92%",
+      "v2.14.0 → production · zero downtime",
+    ],
+    stage: "Giai đoạn",
+  },
+};
+
 export function PipelineFlow() {
+  const t = T[useLang()];
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-80px" });
   const [active, setActive] = useState(0);
@@ -50,7 +74,7 @@ export function PipelineFlow() {
                   }}
                   onClick={() => setActive(i)}
                   className="group flex w-14 shrink-0 flex-col items-center gap-2 sm:w-16"
-                  aria-label={`Giai đoạn ${s.key}`}
+                  aria-label={`${t.stage} ${s.key}`}
                 >
                   <span
                     className={cn(
@@ -95,7 +119,7 @@ export function PipelineFlow() {
           <div className="flex items-center gap-2">
             <span className="text-violet">●</span>
             <motion.span key={current.key} initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} className="truncate text-muted">
-              <span className="text-fg">{current.key}</span> — {current.log}
+              <span className="text-fg">{current.key}</span> — {t.logs[active]}
             </motion.span>
           </div>
           <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-ink/5">

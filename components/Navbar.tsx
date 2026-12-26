@@ -5,14 +5,68 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useHref, useLang } from "@/components/I18nProvider";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BookingLink, buttonStyles } from "@/components/ui/primitives";
+import { localizePath, locales, stripLocale } from "@/lib/i18n";
 import { navItems, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const T = {
+  en: {
+    nav: "Main navigation",
+    tagline: "4 modules running on one engineering platform",
+    all: "All solutions",
+    contact: "Contact",
+    open: "Open menu",
+    close: "Close menu",
+    lang: "Language",
+  },
+  vi: {
+    nav: "Điều hướng chính",
+    tagline: "4 module vận hành trên cùng một nền tảng kỹ thuật",
+    all: "Tất cả giải pháp",
+    contact: "Liên hệ",
+    open: "Mở menu",
+    close: "Đóng menu",
+    lang: "Ngôn ngữ",
+  },
+};
+
+/** Chuyển EN/VI, giữ nguyên trang đang xem. */
+function LangSwitch({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+  const lang = useLang();
+  const base = stripLocale(usePathname() || "/");
+  return (
+    <div role="group" aria-label={T[lang].lang} className={cn("flex h-9 items-center rounded-lg border border-line p-0.5", className)}>
+      {locales.map((l) => (
+        // Thẻ <a> thường (tải lại trang): đổi ngôn ngữ thay cả root layout (<html lang>),
+        // và tránh router prefetch nhầm route giữa hai cây /vi và /(en).
+        <a
+          key={l}
+          href={localizePath(l, base)}
+          hrefLang={l}
+          lang={l}
+          onClick={onNavigate}
+          aria-current={l === lang ? "true" : undefined}
+          className={cn(
+            "flex h-full items-center rounded-md px-2 font-mono text-[11px] uppercase tracking-wider transition-colors",
+            l === lang ? "bg-ink/[0.08] text-fg" : "text-subtle hover:text-fg",
+          )}
+        >
+          {l}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function Navbar() {
-  const pathname = usePathname();
+  const lang = useLang();
+  const t = T[lang];
+  const href = useHref();
+  const pathname = stripLocale(usePathname() || "/");
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -62,14 +116,14 @@ export function Navbar() {
           : "border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-16" aria-label="Điều hướng chính">
+      <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-16" aria-label={t.nav}>
         <Logo priority />
 
         {/* Desktop menu */}
         <ul className="hidden items-center gap-1 md:flex">
           {navItems.map((item) =>
             item.dropdown ? (
-              <li key={item.label} className="relative" onMouseEnter={openDropdown} onMouseLeave={scheduleClose}>
+              <li key={item.href} className="relative" onMouseEnter={openDropdown} onMouseLeave={scheduleClose}>
                 <button
                   type="button"
                   aria-expanded={dropdownOpen}
@@ -80,7 +134,7 @@ export function Navbar() {
                     dropdownOpen || isActive(item.href) ? "text-fg" : "text-muted",
                   )}
                 >
-                  {item.label}
+                  {item.label[lang]}
                   <ChevronDown className={cn("size-3.5 transition-transform duration-200", dropdownOpen && "rotate-180")} />
                 </button>
 
@@ -98,7 +152,7 @@ export function Navbar() {
                           {products.map((p) => (
                             <Link
                               key={p.slug}
-                              href={p.href}
+                              href={href(p.href)}
                               onClick={closeAll}
                               className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-ink/[0.04]"
                             >
@@ -113,15 +167,15 @@ export function Navbar() {
                                   {p.name}
                                   <ArrowRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                                 </span>
-                                <span className="mt-0.5 block text-xs leading-relaxed text-muted">{p.short}</span>
+                                <span className="mt-0.5 block text-xs leading-relaxed text-muted">{p.short[lang]}</span>
                               </span>
                             </Link>
                           ))}
                         </div>
                         <div className="flex items-center justify-between border-t border-line bg-ink/[0.015] px-5 py-3">
-                          <span className="text-xs text-subtle">4 module vận hành trên cùng một nền tảng kỹ thuật</span>
-                          <Link href={routes.solutions} onClick={closeAll} className="flex items-center gap-1 text-xs font-medium text-fg hover:text-accent-soft">
-                            Tất cả giải pháp <ArrowRight className="size-3" />
+                          <span className="text-xs text-subtle">{t.tagline}</span>
+                          <Link href={href(routes.solutions)} onClick={closeAll} className="flex items-center gap-1 text-xs font-medium text-fg hover:text-accent-soft">
+                            {t.all} <ArrowRight className="size-3" />
                           </Link>
                         </div>
                       </motion.div>
@@ -130,15 +184,15 @@ export function Navbar() {
                 </AnimatePresence>
               </li>
             ) : (
-              <li key={item.label}>
+              <li key={item.href}>
                 <Link
-                  href={item.href}
+                  href={href(item.href)}
                   className={cn(
                     "rounded-md px-3 py-2 text-sm transition-colors hover:text-fg",
                     isActive(item.href) ? "text-fg" : "text-muted",
                   )}
                 >
-                  {item.label}
+                  {item.label[lang]}
                 </Link>
               </li>
             ),
@@ -146,12 +200,13 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <LangSwitch className="hidden sm:flex" />
           <ThemeToggle />
-          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>Liên hệ</BookingLink>
+          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>{t.contact}</BookingLink>
           <button
             type="button"
             className="flex size-9 items-center justify-center rounded-lg border border-line text-fg md:hidden"
-            aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
+            aria-label={mobileOpen ? t.close : t.open}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
           >
@@ -173,24 +228,24 @@ export function Navbar() {
             <div className="max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto px-4 py-4">
               {navItems.map((item) =>
                 item.dropdown ? (
-                  <div key={item.label}>
+                  <div key={item.href}>
                     <button
                       type="button"
                       onClick={() => setMobileSolutionsOpen((v) => !v)}
                       aria-expanded={mobileSolutionsOpen}
                       className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm text-fg hover:bg-ink/[0.04]"
                     >
-                      {item.label}
+                      {item.label[lang]}
                       <ChevronDown className={cn("size-4 text-muted transition-transform", mobileSolutionsOpen && "rotate-180")} />
                     </button>
                     {mobileSolutionsOpen && (
                       <div className="grid gap-1 pb-2 pl-2">
                         {products.map((p) => (
-                          <Link key={p.slug} href={p.href} onClick={closeAll} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-ink/[0.04]">
+                          <Link key={p.slug} href={href(p.href)} onClick={closeAll} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-ink/[0.04]">
                             <p.icon className="size-4 shrink-0" style={{ color: p.tint }} />
                             <span>
                               <span className="block text-sm text-fg">{p.name}</span>
-                              <span className="block text-xs text-muted">{p.short}</span>
+                              <span className="block text-xs text-muted">{p.short[lang]}</span>
                             </span>
                           </Link>
                         ))}
@@ -198,14 +253,15 @@ export function Navbar() {
                     )}
                   </div>
                 ) : (
-                  <Link key={item.label} href={item.href} onClick={closeAll} className="block rounded-lg px-3 py-3 text-sm text-fg hover:bg-ink/[0.04]">
-                    {item.label}
+                  <Link key={item.href} href={href(item.href)} onClick={closeAll} className="block rounded-lg px-3 py-3 text-sm text-fg hover:bg-ink/[0.04]">
+                    {item.label[lang]}
                   </Link>
                 ),
               )}
-              <div className="pt-3">
-                <BookingLink onNavigate={closeAll} className={cn(buttonStyles.primary, "w-full")}>
-                  Liên hệ
+              <div className="flex items-center gap-2 pt-3">
+                <LangSwitch onNavigate={closeAll} className="sm:hidden" />
+                <BookingLink onNavigate={closeAll} className={cn(buttonStyles.primary, "flex-1")}>
+                  {t.contact}
                 </BookingLink>
               </div>
             </div>

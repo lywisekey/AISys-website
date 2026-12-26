@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { FeedItem } from "@/lib/feeds";
+import { useLang } from "@/components/I18nProvider";
 import { getProduct } from "@/lib/site";
+import { formatFeedDate } from "./date";
 import { TopicVisual } from "./TopicVisual";
 
 export function TopicChip({ topic }: { topic: FeedItem["topic"] }) {
@@ -19,6 +21,7 @@ export function TopicChip({ topic }: { topic: FeedItem["topic"] }) {
 
 /** Thẻ bài viết lớn (có minh hoạ), mở bài gốc ở tab mới. */
 export function FeedCard({ item }: { item: FeedItem }) {
+  const lang = useLang();
   return (
     <motion.article
       whileHover={{ y: -4 }}
@@ -40,9 +43,9 @@ export function FeedCard({ item }: { item: FeedItem }) {
         </h3>
         {item.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{item.excerpt}</p>}
         <div className="mt-auto flex items-center justify-between pt-6 text-xs text-subtle">
-          <time dateTime={item.date}>{item.dateLabel}</time>
+          <time dateTime={item.date}>{formatFeedDate(item.date, lang)}</time>
           <span className="flex items-center gap-1 text-muted transition-colors group-hover:text-fg">
-            Đọc bài gốc <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
+            {lang === "vi" ? "Đọc bài gốc" : "Read original"} <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
           </span>
         </div>
       </div>

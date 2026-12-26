@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Compass, Factory, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
+import { useLang } from "@/components/I18nProvider";
 import { Container, Reveal, SectionHeading } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
@@ -14,46 +15,82 @@ type Step = {
   core?: boolean;
 };
 
-const STEPS: Step[] = [
-  {
-    no: "01",
-    title: "Khảo sát & Tư vấn",
-    description: "Đánh giá hiện trạng hệ thống, dữ liệu và quy trình; xác định use-case AI có ROI rõ ràng và kiến trúc mục tiêu.",
-    output: "Báo cáo kiến trúc & lộ trình",
-    icon: Compass,
-  },
-  {
-    no: "02",
-    title: "Xây dựng qua Software Factory",
-    description: "Spec chuẩn hóa → AI hỗ trợ lập trình → kiểm thử tự động → CI/CD. Bàn giao sản phẩm chạy được sau mỗi sprint 2 tuần.",
-    output: "Mã nguồn đồng nhất, có test",
-    icon: Factory,
-    core: true,
-  },
-  {
-    no: "03",
-    title: "Kiểm định bảo mật (AI Security)",
-    description: "Red-teaming, kiểm thử Prompt Injection, rà soát rò rỉ dữ liệu và tiêu chuẩn tuân thủ trước khi go-live.",
-    output: "Báo cáo kiểm định & khắc phục",
-    icon: ShieldCheck,
-  },
-  {
-    no: "04",
-    title: "Vận hành & Tăng trưởng (Agents / SEO)",
-    description: "Đưa AI Agents vào nghiệp vụ hằng ngày, giám sát hiệu năng và mở rộng kênh tăng trưởng tự nhiên qua AI SEO.",
-    output: "SLA vận hành & dashboard KPI",
-    icon: Rocket,
-  },
+type StepCopy = Pick<Step, "title" | "description" | "output">;
+
+const BASE: Omit<Step, keyof StepCopy>[] = [
+  { no: "01", icon: Compass },
+  { no: "02", icon: Factory, core: true },
+  { no: "03", icon: ShieldCheck },
+  { no: "04", icon: Rocket },
 ];
 
+const T = {
+  en: {
+    title: "A 4-step delivery process",
+    description:
+      "Software Factory is the production core: every solution is built, tested and handed over on the same standardized line.",
+    steps: [
+      {
+        title: "Discovery & advice",
+        description: "Assess your current systems, data and processes; pin down AI use cases with clear ROI and the target architecture.",
+        output: "Architecture & roadmap report",
+      },
+      {
+        title: "Build in the Software Factory",
+        description: "Standardized spec → AI-assisted coding → automated testing → CI/CD. Working software delivered every 2-week sprint.",
+        output: "Consistent, tested code",
+      },
+      {
+        title: "Security testing (AI Security)",
+        description: "Red-teaming, prompt-injection testing, data-leak review and compliance checks before go-live.",
+        output: "Test report & remediation",
+      },
+      {
+        title: "Operate & grow (Agents / SEO)",
+        description: "Put AI agents into daily operations, monitor performance and grow organic channels with AI SEO.",
+        output: "Operations SLA & KPI dashboard",
+      },
+    ] as StepCopy[],
+  },
+  vi: {
+    title: "Quy trình triển khai 4 bước",
+    description:
+      "Software Factory là lõi sản xuất xuyên suốt: mọi giải pháp đều được xây dựng, kiểm thử và bàn giao trên cùng một dây chuyền chuẩn hóa.",
+    steps: [
+      {
+        title: "Khảo sát & Tư vấn",
+        description: "Đánh giá hiện trạng hệ thống, dữ liệu và quy trình; xác định use-case AI có ROI rõ ràng và kiến trúc mục tiêu.",
+        output: "Báo cáo kiến trúc & lộ trình",
+      },
+      {
+        title: "Xây dựng qua Software Factory",
+        description: "Spec chuẩn hóa → AI hỗ trợ lập trình → kiểm thử tự động → CI/CD. Bàn giao sản phẩm chạy được sau mỗi sprint 2 tuần.",
+        output: "Mã nguồn đồng nhất, có test",
+      },
+      {
+        title: "Kiểm định bảo mật (AI Security)",
+        description: "Red-teaming, kiểm thử Prompt Injection, rà soát rò rỉ dữ liệu và tiêu chuẩn tuân thủ trước khi go-live.",
+        output: "Báo cáo kiểm định & khắc phục",
+      },
+      {
+        title: "Vận hành & Tăng trưởng (Agents / SEO)",
+        description: "Đưa AI Agents vào nghiệp vụ hằng ngày, giám sát hiệu năng và mở rộng kênh tăng trưởng tự nhiên qua AI SEO.",
+        output: "SLA vận hành & dashboard KPI",
+      },
+    ] as StepCopy[],
+  },
+};
+
 export function HowItWorks() {
+  const t = T[useLang()];
+  const STEPS: Step[] = BASE.map((b, i) => ({ ...b, ...t.steps[i] }) as Step);
   return (
     <section id="process" className="relative border-y border-line bg-ink/[0.015] py-24 sm:py-32">
       <Container>
         <SectionHeading
           eyebrow="How it works"
-          title="Quy trình triển khai 4 bước"
-          description="Software Factory là lõi sản xuất xuyên suốt: mọi giải pháp đều được xây dựng, kiểm thử và bàn giao trên cùng một dây chuyền chuẩn hóa."
+          title={t.title}
+          description={t.description}
         />
 
         <div className="relative mt-16">

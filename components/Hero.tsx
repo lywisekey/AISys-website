@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, MessageSquare } from "lucide-react";
+import { useLang } from "@/components/I18nProvider";
 import { ArchitectureDiagram } from "@/components/visuals/ArchitectureDiagram";
 import { BookingLink, Container, buttonStyles } from "@/components/ui/primitives";
 import { siteConfig } from "@/lib/site";
@@ -15,7 +16,25 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.7, ease: EASE, delay },
 });
 
+const T = {
+  en: {
+    h1a: "Build, run and secure",
+    h1b: "AI systems for your business.",
+    sub: "From a high-speed Software Factory and AI agents that automate your workflows to security testing and lasting SEO growth.",
+    explore: "Explore solutions",
+    contact: "Contact",
+  },
+  vi: {
+    h1a: "Xây dựng, vận hành và bảo mật",
+    h1b: "hệ sinh thái AI cho doanh nghiệp.",
+    sub: "Từ nền tảng sản xuất phần mềm tốc độ cao (Software Factory), triển khai AI Agent tự động hóa quy trình, đến kiểm định bảo mật và tăng trưởng SEO bền vững.",
+    explore: "Khám phá giải pháp",
+    contact: "Liên hệ",
+  },
+};
+
 export function Hero() {
+  const t = T[useLang()];
   return (
     <section className="relative -mt-16 overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
 
@@ -35,25 +54,21 @@ export function Hero() {
             {...fadeUp(0.08)}
             className="mt-7 text-balance text-[40px] font-semibold leading-[1.05] tracking-heading text-fg sm:text-6xl lg:text-[76px]"
           >
-            Xây dựng, vận hành và bảo mật{" "}
-            <span className="text-muted">
-              hệ sinh thái AI cho doanh nghiệp.
-            </span>
+            {t.h1a} <span className="text-muted">{t.h1b}</span>
           </motion.h1>
 
           <motion.p {...fadeUp(0.16)} className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted sm:text-lg">
-            Từ nền tảng sản xuất phần mềm tốc độ cao (Software Factory), triển khai AI Agent tự động hóa quy trình, đến
-            kiểm định bảo mật và tăng trưởng SEO bền vững.
+            {t.sub}
           </motion.p>
 
           <motion.div {...fadeUp(0.24)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="#solutions" className={cn(buttonStyles.primary, "group h-11 w-full px-5 sm:w-auto")}>
-              Khám phá giải pháp
+              {t.explore}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <BookingLink className={cn(buttonStyles.secondary, "h-11 w-full px-5 sm:w-auto")}>
               <MessageSquare className="size-4 text-muted" />
-              Liên hệ
+              {t.contact}
             </BookingLink>
           </motion.div>
         </div>

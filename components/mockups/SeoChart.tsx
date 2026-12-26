@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { useId, useMemo, useState, type MouseEvent } from "react";
+import { useLang } from "@/components/I18nProvider";
+import type { L10n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const W = 480;
@@ -10,18 +12,29 @@ const H = 180;
 const PAD_T = 18;
 const PAD_B = 8;
 
-const MONTHS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"];
+const T: L10n<{ months: string[]; units: Record<"organic" | "ai", string>; tabs: string; num: string }> = {
+  en: {
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    units: { organic: "visits", ai: "AI citations" },
+    tabs: "Choose growth channel",
+    num: "en-US",
+  },
+  vi: {
+    months: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"],
+    units: { organic: "lượt truy cập", ai: "trích dẫn AI" },
+    tabs: "Chọn kênh tăng trưởng",
+    num: "vi-VN",
+  },
+};
 
 const SERIES = {
   organic: {
     label: "Google Organic",
-    unit: "lượt truy cập",
     badge: "+240% Organic Traffic",
     data: [12000, 13400, 14800, 18900, 21500, 24200, 28700, 31000, 33800, 36400, 39200, 40800],
   },
   ai: {
     label: "AI Search (GEO/AEO)",
-    unit: "trích dẫn AI",
     badge: "+18× AI Citations",
     data: [120, 160, 210, 320, 460, 610, 820, 1010, 1290, 1530, 1820, 2180],
   },
@@ -57,6 +70,8 @@ function smoothPath(pts: Pt[]) {
 }
 
 export function SeoChart() {
+  const t = T[useLang()];
+  const MONTHS = t.months;
   const uid = useId().replace(/:/g, "");
   const [series, setSeries] = useState<SeriesKey>("organic");
   const [hover, setHover] = useState<number | null>(null);
@@ -77,7 +92,7 @@ export function SeoChart() {
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-bg/70">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div role="tablist" aria-label="Chọn kênh tăng trưởng" className="flex rounded-lg border border-line bg-ink/[0.02] p-0.5">
+        <div role="tablist" aria-label={t.tabs} className="flex rounded-lg border border-line bg-ink/[0.02] p-0.5">
           {(Object.keys(SERIES) as SeriesKey[]).map((k) => (
             <button
               key={k}
@@ -166,8 +181,8 @@ export function SeoChart() {
                 style={{ left: `${(hp.x / W) * 100}%`, top: `${(hp.y / H) * 100}%` }}
               >
                 <span className="text-subtle">{MONTHS[hover]} · </span>
-                <span className="text-fg">{s.data[hover].toLocaleString("vi-VN")}</span>
-                <span className="text-subtle"> {s.unit}</span>
+                <span className="text-fg">{s.data[hover].toLocaleString(t.num)}</span>
+                <span className="text-subtle"> {t.units[series]}</span>
               </div>
             </>
           )}

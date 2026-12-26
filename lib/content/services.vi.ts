@@ -494,7 +494,6 @@ export const pillars: Pillar[] = [
   },
 ];
 
-export const getPillar = (slug: string) => pillars.find((p) => p.slug === slug);
 
 /* ───────────── Bắt đầu từ vấn đề ───────────── */
 export const problemSolutions: { title: string; description: string; pillars: ProductSlug[] }[] = [
