@@ -1,0 +1,72 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArchitectureDiagram } from "@/components/visuals/ArchitectureDiagram";
+import { BookingLink, Container, buttonStyles } from "@/components/ui/primitives";
+import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: EASE, delay },
+});
+
+export function Hero() {
+  return (
+    <section className="relative -mt-16 overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+
+      <Container className="relative">
+        <div className="mx-auto max-w-4xl text-center">
+          <motion.div {...fadeUp(0)} className="flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink/[0.03] py-1 pl-2.5 pr-3 text-xs text-muted backdrop-blur">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              </span>
+              {siteConfig.tagline}
+            </span>
+          </motion.div>
+
+          <motion.h1
+            {...fadeUp(0.08)}
+            className="mt-7 text-balance text-[40px] font-semibold leading-[1.05] tracking-heading text-fg sm:text-6xl lg:text-[76px]"
+          >
+            Xây dựng, vận hành và bảo mật{" "}
+            <span className="text-muted">
+              hệ sinh thái AI cho doanh nghiệp.
+            </span>
+          </motion.h1>
+
+          <motion.p {...fadeUp(0.16)} className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted sm:text-lg">
+            Từ nền tảng sản xuất phần mềm tốc độ cao (Software Factory), triển khai AI Agent tự động hóa quy trình, đến
+            kiểm định bảo mật và tăng trưởng SEO bền vững.
+          </motion.p>
+
+          <motion.div {...fadeUp(0.24)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#solutions" className={cn(buttonStyles.primary, "group h-11 w-full px-5 sm:w-auto")}>
+              Khám phá giải pháp
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <BookingLink className={cn(buttonStyles.secondary, "h-11 w-full px-5 sm:w-auto")}>
+              <CalendarDays className="size-4 text-muted" />
+              Đặt lịch tư vấn
+            </BookingLink>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.35 }}
+          className="relative mt-16 sm:mt-20"
+        >
+          <ArchitectureDiagram />
+        </motion.div>
+      </Container>
+    </section>
+  );
+}

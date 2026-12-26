@@ -1,0 +1,217 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { BookingLink, buttonStyles } from "@/components/ui/primitives";
+import { navItems, products, routes } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const closeTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDropdownOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const openDropdown = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setDropdownOpen(true);
+  };
+  const scheduleClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setDropdownOpen(false), 120);
+  };
+
+  const closeAll = () => {
+    setDropdownOpen(false);
+    setMobileOpen(false);
+  };
+
+  const isActive = (href: string) => href !== "/" && pathname.startsWith(href);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b transition-colors duration-300",
+        scrolled || mobileOpen
+          ? "border-line bg-bg/70 backdrop-blur-xl backdrop-saturate-150"
+          : "border-transparent bg-transparent",
+      )}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Điều hướng chính">
+        <Logo priority />
+
+        {/* Desktop menu */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) =>
+            item.dropdown ? (
+              <li key={item.label} className="relative" onMouseEnter={openDropdown} onMouseLeave={scheduleClose}>
+                <button
+                  type="button"
+                  aria-expanded={dropdownOpen}
+                  aria-haspopup="true"
+                  onClick={() => setDropdownOpen((v) => !v)}
+                  className={cn(
+                    "flex items-center gap-1 rounded-md px-3 py-2 text-sm transition-colors hover:text-fg",
+                    dropdownOpen || isActive(item.href) ? "text-fg" : "text-muted",
+                  )}
+                >
+                  {item.label}
+                  <ChevronDown className={cn("size-3.5 transition-transform duration-200", dropdownOpen && "rotate-180")} />
+                </button>
+
+                <AnimatePresence>
+                  {dropdownOpen && (
+                    <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+                      <motion.div
+                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        className="w-[600px] origin-top overflow-hidden rounded-2xl border border-line bg-surface/95 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.8)] light:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+                      >
+                        <div className="grid grid-cols-2 gap-1 p-2">
+                          {products.map((p) => (
+                            <Link
+                              key={p.slug}
+                              href={p.href}
+                              onClick={closeAll}
+                              className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-ink/[0.04]"
+                            >
+                              <span
+                                className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-ink/[0.03] transition-colors group-hover:border-ink/15"
+                                style={{ color: p.tint }}
+                              >
+                                <p.icon className="size-4" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="flex items-center gap-1.5 text-sm font-medium text-fg">
+                                  {p.name}
+                                  <ArrowRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                                </span>
+                                <span className="mt-0.5 block text-xs leading-relaxed text-muted">{p.short}</span>
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between border-t border-line bg-ink/[0.015] px-5 py-3">
+                          <span className="text-xs text-subtle">4 module vận hành trên cùng một nền tảng kỹ thuật</span>
+                          <Link href={routes.solutions} onClick={closeAll} className="flex items-center gap-1 text-xs font-medium text-fg hover:text-accent-soft">
+                            Tất cả giải pháp <ArrowRight className="size-3" />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    </div>
+                  )}
+                </AnimatePresence>
+              </li>
+            ) : (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm transition-colors hover:text-fg",
+                    isActive(item.href) ? "text-fg" : "text-muted",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ),
+          )}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>Đặt lịch tư vấn</BookingLink>
+          <button
+            type="button"
+            className="flex size-9 items-center justify-center rounded-lg border border-line text-fg md:hidden"
+            aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden border-t border-line md:hidden"
+          >
+            <div className="max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto px-4 py-4">
+              {navItems.map((item) =>
+                item.dropdown ? (
+                  <div key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileSolutionsOpen((v) => !v)}
+                      aria-expanded={mobileSolutionsOpen}
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm text-fg hover:bg-ink/[0.04]"
+                    >
+                      {item.label}
+                      <ChevronDown className={cn("size-4 text-muted transition-transform", mobileSolutionsOpen && "rotate-180")} />
+                    </button>
+                    {mobileSolutionsOpen && (
+                      <div className="grid gap-1 pb-2 pl-2">
+                        {products.map((p) => (
+                          <Link key={p.slug} href={p.href} onClick={closeAll} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-ink/[0.04]">
+                            <p.icon className="size-4 shrink-0" style={{ color: p.tint }} />
+                            <span>
+                              <span className="block text-sm text-fg">{p.name}</span>
+                              <span className="block text-xs text-muted">{p.short}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link key={item.label} href={item.href} onClick={closeAll} className="block rounded-lg px-3 py-3 text-sm text-fg hover:bg-ink/[0.04]">
+                    {item.label}
+                  </Link>
+                ),
+              )}
+              <div className="pt-3">
+                <BookingLink onNavigate={closeAll} className={cn(buttonStyles.primary, "w-full")}>
+                  Đặt lịch tư vấn
+                </BookingLink>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

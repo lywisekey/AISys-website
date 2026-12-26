@@ -1,0 +1,143 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+export { buttonStyles } from "@/components/ui/styles";
+import { scrollToContact } from "@/lib/hooks";
+import { routes, siteConfig } from "@/lib/site";
+
+const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+
+/* ───────────────────────── Reveal (fade-up on scroll) ───────────────────────── */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 18,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.65, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ───────────────────────── Container ───────────────────────── */
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
+}
+
+/* ───────────────────────── Section heading ───────────────────────── */
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  className,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  description?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Reveal className={cn("mx-auto max-w-2xl text-center", className)}>
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-soft">{eyebrow}</p>
+      <h2 className="mt-4 text-balance text-3xl font-semibold tracking-heading text-fg sm:text-4xl md:text-[44px] md:leading-[1.1]">
+        {title}
+      </h2>
+      {description && <p className="mt-4 text-balance text-base leading-relaxed text-muted">{description}</p>}
+    </Reveal>
+  );
+}
+
+/* ───────────────────────── Card (flat) ───────────────────────── */
+/** Card phẳng: viền 1px, hover đậm viền. (Giữ tên SpotlightCard để không phải đổi chỗ dùng.) */
+export function SpotlightCard({
+  children,
+  className,
+  ...rest
+}: ComponentProps<"div"> & { children: ReactNode }) {
+  return (
+    <div
+      className={cn(
+        "group/spot relative overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-200 hover:border-line-strong",
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ───────────────────────── Buttons ───────────────────────── */
+/**
+ * Link tới form tư vấn. Nếu trang hiện tại có form: cuộn mượt + focus ô email.
+ * Nếu không: điều hướng về `/#contact`.
+ */
+export function BookingLink({
+  children,
+  className,
+  onNavigate,
+}: {
+  children: ReactNode;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link
+      href={routes.contact}
+      className={className}
+      onClick={(e) => {
+        onNavigate?.();
+        if (scrollToContact(siteConfig.contactAnchor)) {
+          e.preventDefault();
+          history.replaceState(null, "", `#${siteConfig.contactAnchor}`);
+        }
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* ───────────────────────── Small pieces ───────────────────────── */
+export function Pill({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/[0.03] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function WindowChrome({ title, right }: { title: string; right?: ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-line px-3.5 py-2.5">
+      <div className="flex gap-1.5" aria-hidden>
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+      </div>
+      <span className="truncate font-mono text-[11px] text-subtle">{title}</span>
+      <div className="ml-auto">{right}</div>
+    </div>
+  );
+}
