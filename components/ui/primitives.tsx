@@ -102,6 +102,9 @@ export function BookingLink({
       href={href(topic ? `${routes.contact}?topic=${encodeURIComponent(topic)}` : routes.contact)}
       className={className}
       onClick={onNavigate}
+      // Biến thể ?topic= chỉ để điền sẵn form; canonical của /contact đã gom về một URL,
+      // nofollow giảm việc crawler đi theo từng biến thể (nhóm trùng title).
+      rel={topic ? "nofollow" : undefined}
     >
       {children}
     </Link>
