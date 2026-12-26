@@ -1,0 +1,7 @@
+# TO CONFIRM: a dedicated security contact on the aisys.vn domain (e.g. security@aisys.vn).
+# The address below is the general contact currently published on the site.
+Contact: mailto:greenlabs80@gmail.com
+# TO CONFIRM: renew this date at least once a year (RFC 9116 requires Expires).
+Expires: 2027-12-26T00:00:00.000Z
+Preferred-Languages: en, vi
+Canonical: https://aisys.vn/.well-known/security.txt
