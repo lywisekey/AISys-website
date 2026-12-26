@@ -272,9 +272,9 @@ export const pillars: Pillar[] = [
     summary:
       "AI runs the tools, engineers approve every risky command. Each vulnerability comes with real evidence and reproduction steps, strictly within the scope you authorise.",
     sceneTitle: "One assessment: block the wrong commands, approve the risky ones, produce evidence",
-    headline: "AI-driven security testing with a human overseeing every step",
+    headline: "Security testing for AI systems, with a human overseeing every step",
     intro:
-      "AISys runs security testing on the Hydra platform. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
+      "AISys runs security testing for AI systems on the Hydra platform, using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
     includes: ["Hydra platform", "Web & API pentesting", "Deep Assessment", "Scheduled scans", "AI red-teaming", "Reports & retesting"],

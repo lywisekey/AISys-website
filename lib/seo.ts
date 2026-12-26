@@ -105,11 +105,11 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   "ai-security": {
     title: {
       en: "AI Security Services: AI-Driven Pentesting & Red-Teaming",
-      vi: "Dịch vụ Bảo mật AI: Pentest bằng AI và red-teaming | AISys",
+      vi: "Kiểm thử bảo mật hệ thống AI: Pentest & red-teaming | AISys",
     },
     description: {
       en: "AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command, plus red-teaming of chatbots and agents.",
-      vi: "Pentest web, API và hạ tầng bằng AI có người duyệt từng lệnh rủi ro, kèm red-teaming chatbot và agent trước khi đưa vào chạy thật (go-live).",
+      vi: "Kiểm thử bảo mật hệ thống AI: red-teaming chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
   "ai-seo": {
