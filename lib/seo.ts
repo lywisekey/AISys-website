@@ -84,12 +84,12 @@ export const pageMeta = {
 export const solutionMeta: Record<ProductSlug, Meta> = {
   "ai-agents": {
     title: {
-      en: "Enterprise AI Agents: Automate Business Tasks 24/7 | AISys",
-      vi: "Dịch vụ AI Agent cho doanh nghiệp: Tự động hoá 24/7 | AISys",
+      en: "Enterprise AI Agents Development: Automate Tasks 24/7 | AISys",
+      vi: "Phát triển AI Agent doanh nghiệp: Tự động hoá 24/7 | AISys",
     },
     description: {
-      en: "The Nexa platform: AI agents, workflows and routines that run business tasks around the clock, wired into your CRM, ERP and docs, with approvals.",
-      vi: "Dịch vụ AI agent cho doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
+      en: "Enterprise AI agents development on the Nexa platform: AI agents, workflows and routines that run business tasks around the clock, wired into your CRM, ERP and docs, with approvals.",
+      vi: "Phát triển AI agent doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
     },
   },
   "software-factory": {

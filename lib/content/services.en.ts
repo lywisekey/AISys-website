@@ -13,9 +13,9 @@ export const pillars: Pillar[] = [
     summary:
       "Hand off work in plain words, approve what matters. Agents run on a schedule or on events, plug into the systems you already use and log every run.",
     sceneTitle: "An invoice goes from the inbox to the expense ledger, with a human sign-off",
-    headline: "AI agent services for business: a team of agents working inside your systems",
+    headline: "Enterprise AI agents development: a team of agents working inside your systems",
     intro:
-      "AISys provides AI agent services for business, deployed on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
+      "AISys handles enterprise AI agents development, building and deploying agents on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
     cta: "Discuss a process to automate",
     ctaNote: "Describe the process that takes the most effort today. We build a trial agent on your real data so you can judge it before deciding.",
     includes: ["Nexa platform", "Agents & Agent Builder", "Workflows & Routines", "Knowledge base (RAG)", "Document & Vision Agents", "Chat channels: Slack, Teams, Zalo…"],

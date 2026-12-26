@@ -33,7 +33,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một hoá đơn đi từ hộp thư vào sổ chi phí, có người duyệt",
     headline: "Dịch vụ AI Agent cho doanh nghiệp: đội agent làm việc trong hệ thống của bạn",
     intro:
-      "AISys cung cấp dịch vụ AI agent cho doanh nghiệp, triển khai trên nền tảng Nexa. Mỗi agent có chỉ dẫn, model, công cụ và ngân sách riêng. Nhân viên giao việc bằng ngôn ngữ tự nhiên, duyệt những thao tác quan trọng và để agent tự chạy theo lịch hoặc theo sự kiện. Agent được nối vào chính các hệ thống bạn đang dùng, quyền truy cập được giới hạn rõ, và mọi lần chạy đều ghi lại người yêu cầu, model, chi phí và kết quả.",
+      "AISys phát triển AI agent doanh nghiệp (enterprise AI agents), xây dựng và triển khai trên nền tảng Nexa. Mỗi agent có chỉ dẫn, model, công cụ và ngân sách riêng. Nhân viên giao việc bằng ngôn ngữ tự nhiên, duyệt những thao tác quan trọng và để agent tự chạy theo lịch hoặc theo sự kiện. Agent được nối vào chính các hệ thống bạn đang dùng, quyền truy cập được giới hạn rõ, và mọi lần chạy đều ghi lại người yêu cầu, model, chi phí và kết quả.",
     cta: "Trao đổi quy trình cần tự động hoá",
     ctaNote: "Mô tả quy trình đang tốn nhiều công nhất. Chúng tôi dựng thử agent trên dữ liệu thật để bạn đánh giá trước khi quyết định.",
     includes: ["Nền tảng Nexa", "Agent & Agent Builder", "Workflow & Routine", "Knowledge base (RAG)", "Document & Vision Agent", "Kênh chat: Slack, Teams, Zalo…"],
