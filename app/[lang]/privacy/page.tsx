@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
 const UPDATED = "26/12/2026";
@@ -9,14 +10,12 @@ const UPDATED = "26/12/2026";
 const T = {
   en: {
     title: "Privacy policy",
-    metaDesc: "What aisys.vn collects, what it's used for, who else sees it, and what rights you have over your data.",
     updated: "Updated",
     description:
       "This page describes exactly what aisys.vn does with your data — no more, no less. If anything is unclear, write to us at the address at the bottom of the page.",
   },
   vi: {
     title: "Chính sách bảo mật",
-    metaDesc: "Website aisys.vn thu thập gì, dùng vào việc gì, ai khác nhìn thấy và bạn có quyền gì với dữ liệu của mình.",
     updated: "Cập nhật",
     description:
       "Trang này mô tả đúng những gì website aisys.vn làm với dữ liệu của bạn, không nhiều hơn, không ít hơn. Chỗ nào chưa rõ, bạn viết cho chúng tôi theo địa chỉ ở cuối trang.",
@@ -25,7 +24,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: T[lang].title, description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.privacy) };
+  return { title: { absolute: pageMeta.privacy.title[lang] }, description: pageMeta.privacy.description[lang], alternates: alternatesFor(lang, routes.privacy) };
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

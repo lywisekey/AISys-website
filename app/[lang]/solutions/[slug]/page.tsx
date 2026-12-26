@@ -12,6 +12,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getPillar } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { solutionMeta } from "@/lib/seo";
 import { getProduct, products, routes } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -69,7 +70,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/solutions/
   const product = getProduct(slug);
   const pillar = getPillar(lang, slug);
   return product && pillar
-    ? { title: lang === "vi" ? `${product.name} · ${product.subtitle.vi}` : product.name, description: pillar.summary, alternates: alternatesFor(lang, routes.solution(slug)) }
+    ? { title: { absolute: solutionMeta[product.slug].title[lang] }, description: solutionMeta[product.slug].description[lang], alternates: alternatesFor(lang, routes.solution(slug)) }
     : { title: "Solutions" };
 }
 

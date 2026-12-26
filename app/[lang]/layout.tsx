@@ -4,7 +4,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { Navbar } from "@/components/Navbar";
 import { alternatesFor, locales, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { pageTitles } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", siteName: siteConfig.name, locale: ogLocale[lang] },
     twitter: { card: "summary_large_image" },
     title: {
-      default: pageTitles.home[lang],
+      default: pageMeta.home.title[lang],
       template: `%s · ${siteConfig.name}`,
     },
     description: siteConfig.description[lang],

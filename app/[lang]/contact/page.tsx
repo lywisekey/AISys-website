@@ -6,12 +6,11 @@ import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/ui/primitives";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
 const T = {
   en: {
-    metaTitle: "Contact",
-    metaDesc: "Tell AISys about your problem. Engineers read it themselves and reply within 24 business hours.",
     eyebrow: "Contact",
     title: "Tell us about your problem",
     description: "A few lines are enough to start. AISys engineers read every request and reply within 24 business hours.",
@@ -26,8 +25,6 @@ const T = {
     languages: "We work in English or Vietnamese",
   },
   vi: {
-    metaTitle: "Liên hệ",
-    metaDesc: "Kể cho AISys nghe bài toán của bạn. Kỹ sư đọc trực tiếp và trả lời trong 24 giờ làm việc.",
     eyebrow: "Liên hệ",
     title: "Kể cho chúng tôi nghe bài toán của bạn",
     description: "Vài dòng là đủ để bắt đầu. Kỹ sư AISys đọc trực tiếp và trả lời trong 24 giờ làm việc.",
@@ -45,7 +42,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: T[lang].metaTitle, description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.contact) };
+  return { title: { absolute: pageMeta.contact.title[lang] }, description: pageMeta.contact.description[lang], alternates: alternatesFor(lang, routes.contact) };
 }
 
 export default async function ContactPage() {

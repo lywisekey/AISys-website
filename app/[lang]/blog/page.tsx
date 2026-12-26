@@ -4,13 +4,11 @@ import { PageShell } from "@/components/PageShell";
 import { FEED_SOURCES, getFeedItems } from "@/lib/feeds";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { pageTitles } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { routes } from "@/lib/site";
 
 const T = {
   en: {
-    metaDesc:
-      "Fresh posts on AI agents, software development, AI security and SEO, collected hourly from OpenAI, Google, Hugging Face, GitHub, OWASP and other trusted sources.",
     title: "What to read about AI today",
     description:
       "We collect new posts from sources we trust, once an hour, and sort them into the four areas AISys works in every day: agents, software, security and SEO.",
@@ -18,8 +16,6 @@ const T = {
     note: "Posts belong to their authors and original sites. AISys only shows the title, a short excerpt and a link to the original, updated automatically every hour.",
   },
   vi: {
-    metaDesc:
-      "Bài mới về AI agent, phát triển phần mềm, bảo mật AI và SEO, tổng hợp mỗi giờ từ OpenAI, Google, Hugging Face, GitHub, OWASP và các nguồn uy tín khác.",
     title: "Đọc gì về AI hôm nay",
     description:
       "Chúng tôi gom bài mới từ những nguồn đáng tin, mỗi giờ một lần. Xếp theo bốn mảng AISys làm hằng ngày: agent, phần mềm, bảo mật và SEO.",
@@ -30,7 +26,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: pageTitles.blog[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.blog) };
+  return { title: { absolute: pageMeta.blog.title[lang] }, description: pageMeta.blog.description[lang], alternates: alternatesFor(lang, routes.blog) };
 }
 
 export default async function BlogPage() {

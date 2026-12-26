@@ -7,14 +7,12 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany, getProblemSolutions } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { pageTitles } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { getProduct, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const T = {
   en: {
-    metaDesc:
-      "How to work with AISys: Discovery & Proposal, a fixed-scope project or monthly engineers — quoted by scope, with a clear process from the first 60-minute call to handover.",
     title: "Working with AISys",
     description:
       "Start small and pay for a clearly defined scope. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
@@ -30,8 +28,6 @@ const T = {
     processLead: "From the first 60-minute call to handover. This applies to every solution; the technical steps for each one are on its own page.",
   },
   vi: {
-    metaDesc:
-      "Cách làm việc với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng — báo giá theo phạm vi, quy trình hợp tác rõ ràng từ buổi đầu 60 phút đến bàn giao.",
     title: "Làm việc với AISys",
     description:
       "Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
@@ -50,7 +46,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: pageTitles.services[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.services) };
+  return { title: { absolute: pageMeta.services.title[lang] }, description: pageMeta.services.description[lang], alternates: alternatesFor(lang, routes.services) };
 }
 
 function H2({ children }: { children: React.ReactNode }) {

@@ -9,14 +9,12 @@ import { Spotlight } from "@/components/visuals/solutions/Spotlights";
 import { getPillar } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { pageTitles } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const T = {
   en: {
-    metaDesc:
-      "AISys's four solutions: Enterprise AI Agents, Software Factory, AI Security and AI SEO — each one a system running in production every day.",
     title: "Four solutions, one platform",
     description:
       "Each solution is a system we use ourselves every day. Software Factory builds the software, AI Agents take on repetitive work, AI Security tests before launch, AI SEO brings customers in.",
@@ -28,8 +26,6 @@ const T = {
     knowCta: "How to work with AISys",
   },
   vi: {
-    metaDesc:
-      "Bốn giải pháp của AISys: Enterprise AI Agents, Software Factory, AI Security và AI SEO — mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày.",
     title: "Bốn giải pháp, một nền tảng",
     description:
       "Mỗi giải pháp là một hệ thống chúng tôi đang tự dùng mỗi ngày. Software Factory làm ra phần mềm, AI Agents gánh việc lặp lại, AI Security kiểm tra trước khi ra thực tế, AI SEO mang khách hàng tới.",
@@ -44,7 +40,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: pageTitles.solutions[lang], description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.solutions) };
+  return { title: { absolute: pageMeta.solutions.title[lang] }, description: pageMeta.solutions.description[lang], alternates: alternatesFor(lang, routes.solutions) };
 }
 
 /** Solutions = "AISys làm được gì". Cách hợp tác & quy trình nằm ở /services. */

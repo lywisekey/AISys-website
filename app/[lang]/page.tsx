@@ -6,14 +6,13 @@ import { BlogPreview } from "@/components/BlogPreview";
 import { SiteFooter } from "@/components/FooterCTA";
 import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { pageTitles } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return {
-    title: { absolute: pageTitles.home[lang] },
-    description: siteConfig.description[lang],
+    title: { absolute: pageMeta.home.title[lang] },
+    description: pageMeta.home.description[lang],
     alternates: alternatesFor(lang, "/"),
   };
 }
