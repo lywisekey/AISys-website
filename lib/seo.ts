@@ -112,14 +112,15 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Kiểm thử bảo mật hệ thống AI: red-teaming chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
+  // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
   "ai-seo": {
     title: {
-      en: "AI SEO Services: An SEO Agent That Works Every Day | AISys",
-      vi: "Dịch vụ AI SEO: SEO Agent làm việc mỗi ngày | AISys",
+      en: "AI SEO Agent: AI SEO Services That Work Every Day | AISys",
+      vi: "AI SEO agent: Dịch vụ AI SEO làm việc mỗi ngày | AISys",
     },
     description: {
-      en: "An SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "Dịch vụ AI SEO: SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
+      en: "An AI SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
+      vi: "Dịch vụ AI SEO agent: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };
