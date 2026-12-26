@@ -13,9 +13,9 @@ export const pillars: Pillar[] = [
     summary:
       "Hand off work in plain words, approve what matters. Agents run on a schedule or on events, plug into the systems you already use and log every run.",
     sceneTitle: "An invoice goes from the inbox to the expense ledger, with a human sign-off",
-    headline: "A team of AI agents working inside your systems",
+    headline: "AI agent services for business: a team of agents working inside your systems",
     intro:
-      "AISys deploys AI agents on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
+      "AISys provides AI agent services for business, deployed on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
     cta: "Discuss a process to automate",
     ctaNote: "Describe the process that takes the most effort today. We build a trial agent on your real data so you can judge it before deciding.",
     includes: ["Nexa platform", "Agents & Agent Builder", "Workflows & Routines", "Knowledge base (RAG)", "Document & Vision Agents", "Chat channels: Slack, Teams, Zalo…"],
@@ -272,9 +272,9 @@ export const pillars: Pillar[] = [
     summary:
       "AI runs the tools, engineers approve every risky command. Each vulnerability comes with real evidence and reproduction steps, strictly within the scope you authorise.",
     sceneTitle: "One assessment: block the wrong commands, approve the risky ones, produce evidence",
-    headline: "AI-driven security testing with a human overseeing every step",
+    headline: "Security testing for AI systems, with a human overseeing every step",
     intro:
-      "AISys runs security testing on the Hydra platform. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
+      "AISys runs security testing for AI systems on the Hydra platform, using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
     includes: ["Hydra platform", "Web & API pentesting", "Deep Assessment", "Scheduled scans", "AI red-teaming", "Reports & retesting"],
@@ -400,9 +400,9 @@ export const pillars: Pillar[] = [
     slug: "ai-seo",
     summary: "The agent finds opportunities, writes, publishes and tracks rankings. You choose the level of automation and approve what matters.",
     sceneTitle: "An article goes from opportunity to Google's top 5",
-    headline: "An SEO agent that works every day; you just approve",
+    headline: "AI SEO services: an SEO agent that works every day; you just approve",
     intro:
-      "SEO Autopilot is AISys's SEO agent. It connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
+      "AISys's AI SEO service runs on SEO Autopilot, an SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
     cta: "Discuss your growth goals",
     ctaNote: "Send us your website and target audience. The first audit runs in 2–24 hours and comes with a strategy and a 14-day plan.",
     includes: ["SEO Autopilot", "Search Console opportunities", "Planning & writing", "Quality Gate", "Rank protection", "Weekly reports"],

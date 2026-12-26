@@ -85,11 +85,11 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   "ai-agents": {
     title: {
       en: "Enterprise AI Agents: Automate Business Tasks 24/7 | AISys",
-      vi: "Enterprise AI Agents: Tự động hoá nghiệp vụ 24/7 | AISys",
+      vi: "Dịch vụ AI Agent cho doanh nghiệp: Tự động hoá 24/7 | AISys",
     },
     description: {
       en: "The Nexa platform: AI agents, workflows and routines that run business tasks around the clock, wired into your CRM, ERP and docs, with approvals.",
-      vi: "Nền tảng Nexa: agent, workflow và routine AI tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
+      vi: "Dịch vụ AI agent cho doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
     },
   },
   "software-factory": {
@@ -105,11 +105,11 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   "ai-security": {
     title: {
       en: "AI Security Services: AI-Driven Pentesting & Red-Teaming",
-      vi: "Dịch vụ Bảo mật AI: Pentest bằng AI và red-teaming | AISys",
+      vi: "Kiểm thử bảo mật hệ thống AI: Pentest & red-teaming | AISys",
     },
     description: {
       en: "AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command, plus red-teaming of chatbots and agents.",
-      vi: "Pentest web, API và hạ tầng bằng AI có người duyệt từng lệnh rủi ro, kèm red-teaming chatbot và agent trước khi đưa vào chạy thật (go-live).",
+      vi: "Kiểm thử bảo mật hệ thống AI: red-teaming chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
   "ai-seo": {
@@ -119,7 +119,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
     },
     description: {
       en: "An SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và theo dõi, bảo vệ thứ hạng từ khoá mỗi ngày.",
+      vi: "Dịch vụ AI SEO: SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };
