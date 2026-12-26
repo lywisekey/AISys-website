@@ -265,9 +265,9 @@ export const pillars: Pillar[] = [
     slug: "ai-security",
     summary: "AI chạy công cụ, kỹ sư duyệt từng lệnh rủi ro. Mỗi lỗ hổng có bằng chứng thật và cách tái hiện, trong đúng phạm vi bạn cho phép.",
     sceneTitle: "Một đợt kiểm thử: chặn lệnh sai, duyệt lệnh rủi ro, ra bằng chứng",
-    headline: "Kiểm thử bảo mật hệ thống AI, có người giám sát từng bước",
+    headline: "Red teaming AI và pentest LLM, có người giám sát từng bước",
     intro:
-      "AISys kiểm thử bảo mật hệ thống AI trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
+      "AISys cung cấp dịch vụ red teaming AI và pentest LLM cho chatbot, agent và hệ thống RAG, cùng kiểm thử bảo mật web, API và hạ tầng, tất cả trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
     cta: "Trao đổi phạm vi kiểm thử",
     ctaNote: "Cho chúng tôi biết hệ thống cần kiểm thử và phạm vi được uỷ quyền. Mọi đợt kiểm thử đều bắt đầu bằng văn bản cho phép và quy tắc rõ ràng.",
     includes: ["Nền tảng Hydra", "Pentest web & API", "Deep Assessment", "Quét định kỳ", "Red-teaming AI", "Báo cáo & tái kiểm thử"],

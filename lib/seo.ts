@@ -104,12 +104,12 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   },
   "ai-security": {
     title: {
-      en: "AI Security Services: AI-Driven Pentesting & Red-Teaming",
-      vi: "Kiểm thử bảo mật hệ thống AI: Pentest & red-teaming | AISys",
+      en: "AI Red Teaming Services & LLM Penetration Testing | AISys",
+      vi: "Red teaming AI & Pentest LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command, plus red-teaming of chatbots and agents.",
-      vi: "Kiểm thử bảo mật hệ thống AI: red-teaming chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
+      en: "AI red teaming services and LLM penetration testing for chatbots and agents, plus AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command.",
+      vi: "Dịch vụ red teaming AI và pentest LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
