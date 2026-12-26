@@ -382,9 +382,9 @@ export const pillars: Pillar[] = [
     slug: "ai-seo",
     summary: "Agent tìm cơ hội, viết, đăng và theo dõi thứ hạng. Bạn chọn mức tự động hoá và duyệt những gì quan trọng.",
     sceneTitle: "Một bài viết đi từ cơ hội tới top 5 Google",
-    headline: "SEO Agent làm việc mỗi ngày, bạn chỉ cần duyệt",
+    headline: "Dịch vụ AI SEO: SEO Agent làm việc mỗi ngày, bạn chỉ cần duyệt",
     intro:
-      "SEO Autopilot là agent SEO của AISys, kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
+      "Dịch vụ AI SEO của AISys chạy trên SEO Autopilot, một agent SEO kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
     cta: "Trao đổi mục tiêu tăng trưởng",
     ctaNote: "Gửi website và nhóm khách hàng mục tiêu. Audit đầu tiên chạy trong 2–24 giờ, có chiến lược và kế hoạch 14 ngày.",
     includes: ["SEO Autopilot", "Cơ hội từ Search Console", "Kế hoạch & viết bài", "Quality Gate", "Bảo vệ thứ hạng", "Báo cáo tuần"],

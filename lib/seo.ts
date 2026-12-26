@@ -119,7 +119,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
     },
     description: {
       en: "An SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và theo dõi, bảo vệ thứ hạng từ khoá mỗi ngày.",
+      vi: "Dịch vụ AI SEO: SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };

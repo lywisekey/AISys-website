@@ -400,9 +400,9 @@ export const pillars: Pillar[] = [
     slug: "ai-seo",
     summary: "The agent finds opportunities, writes, publishes and tracks rankings. You choose the level of automation and approve what matters.",
     sceneTitle: "An article goes from opportunity to Google's top 5",
-    headline: "An SEO agent that works every day; you just approve",
+    headline: "AI SEO services: an SEO agent that works every day; you just approve",
     intro:
-      "SEO Autopilot is AISys's SEO agent. It connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
+      "AISys's AI SEO service runs on SEO Autopilot, an SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
     cta: "Discuss your growth goals",
     ctaNote: "Send us your website and target audience. The first audit runs in 2–24 hours and comes with a strategy and a 14-day plan.",
     includes: ["SEO Autopilot", "Search Console opportunities", "Planning & writing", "Quality Gate", "Rank protection", "Weekly reports"],
