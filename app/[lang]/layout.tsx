@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { I18nProvider } from "@/components/I18nProvider";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
+import { GA_ID, gaInitScript } from "@/lib/analytics";
 import { alternatesFor, locales, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { websiteJsonLd } from "@/lib/jsonld";
@@ -76,11 +78,18 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webJsonLd) }} />
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          </>
+        )}
       </head>
       <body className="min-h-dvh bg-bg text-fg">
         <I18nProvider lang={lang}>
           <Navbar />
           {children}
+          <CookieConsent />
         </I18nProvider>
       </body>
     </html>

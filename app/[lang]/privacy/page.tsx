@@ -55,22 +55,27 @@ function BodyEn() {
           don&apos;t store it in any database: it exists only as an email in that mailbox, and we delete it when you ask.
         </p>
         <p>
-          <strong>Browser storage.</strong> The site keeps one value in your browser: light or dark theme (
-          <code className="font-mono text-sm">aisys-theme</code>). It never leaves your device and we can&apos;t read it.
+          <strong>Browser storage.</strong> The site keeps two values in your browser: light or dark theme (
+          <code className="font-mono text-sm">aisys-theme</code>) and your analytics choice (
+          <code className="font-mono text-sm">aisys-consent</code>). Neither leaves your device.
         </p>
         <p>
-          <strong>No tracking.</strong> The site currently uses no Google Analytics, advertising cookies or other tracking tools.
-          Fonts are served from our own server, so your browser makes no requests to Google Fonts. If we ever add a measurement
-          tool, we&apos;ll ask you first and update this page.
+          <strong>Analytics, only if you allow it.</strong> We use Google Analytics 4 to see which pages people read, in aggregate.
+          It runs in Consent Mode: until you press &ldquo;Allow&rdquo; on the banner, no analytics cookie is set and Google only
+          receives anonymous, cookieless pings. If you allow it, Google sets cookies (<code className="font-mono text-sm">_ga</code>)
+          to count visits. Advertising signals are always off; the site runs no ads. You can change your mind any time with
+          &ldquo;Cookie settings&rdquo; in the footer. Fonts are served from our own server, so your browser makes no requests to
+          Google Fonts.
         </p>
       </Section>
 
       <Section title="2. Why we need it">
         <p>Form data is used only to answer your request. Nothing else, and never passed to a third party.</p>
+        <p>Analytics data, if you allow it, is used only to see which pages are useful and improve the site.</p>
       </Section>
 
       <Section title="3. Who else sees it">
-        <p>Two parties, each only as far as it needs to:</p>
+        <p>Three parties, each only as far as it needs to:</p>
         <ul>
           <li>
             <strong>Vercel</strong>: where the site runs; it handles the request when you submit the form.
@@ -78,12 +83,15 @@ function BodyEn() {
           <li>
             <strong>Resend</strong>: the email service; it receives the form contents to deliver them to our mailbox.
           </li>
+          <li>
+            <strong>Google</strong>: Google Analytics, only if you allow analytics; it receives page views and device information.
+          </li>
         </ul>
-        <p>Both may process data outside Vietnam. We don&apos;t sell, trade or share your data with anyone else.</p>
+        <p>All three may process data outside Vietnam. We don&apos;t sell, trade or share your data with anyone else.</p>
       </Section>
 
       <Section title="4. How long we keep it">
-        <p>Contact emails stay in our mailbox until you ask us to delete them.</p>
+        <p>Contact emails stay in our mailbox until you ask us to delete them. Analytics data is kept by Google for 14 months.</p>
       </Section>
 
       <Section title="5. Your rights">
@@ -123,22 +131,27 @@ function BodyVi() {
             chúng tôi xoá.
           </p>
           <p>
-            <strong>Lưu trữ trong trình duyệt.</strong> Trang chỉ lưu một giá trị trong bộ nhớ trình duyệt của bạn: giao diện sáng hay
-            tối (<code className="font-mono text-sm">aisys-theme</code>). Giá trị này không rời khỏi máy bạn và chúng tôi không đọc được.
+            <strong>Lưu trữ trong trình duyệt.</strong> Trang lưu hai giá trị trong trình duyệt của bạn: giao diện sáng hay tối (
+            <code className="font-mono text-sm">aisys-theme</code>) và lựa chọn về analytics (
+            <code className="font-mono text-sm">aisys-consent</code>). Cả hai không rời khỏi máy bạn.
           </p>
           <p>
-            <strong>Không có công cụ theo dõi.</strong> Website hiện không dùng Google Analytics, cookie quảng cáo hay công cụ theo dõi
-            nào khác. Phông chữ được phục vụ trực tiếp từ máy chủ của chúng tôi, nên trình duyệt của bạn không gửi yêu cầu tới Google
-            Fonts. Nếu sau này có thêm công cụ đo lường, chúng tôi sẽ hỏi ý bạn trước và cập nhật trang này.
+            <strong>Analytics, chỉ khi bạn cho phép.</strong> Chúng tôi dùng Google Analytics 4 để biết tổng quan trang nào được
+            đọc. Công cụ chạy ở chế độ Consent Mode: khi bạn chưa bấm &ldquo;Cho phép&rdquo; trên banner, không cookie analytics nào
+            được đặt và Google chỉ nhận tín hiệu ẩn danh, không cookie. Nếu bạn cho phép, Google đặt cookie (
+            <code className="font-mono text-sm">_ga</code>) để đếm lượt truy cập. Tín hiệu quảng cáo luôn tắt, website không chạy
+            quảng cáo. Bạn có thể đổi ý bất cứ lúc nào qua &ldquo;Cài đặt cookie&rdquo; ở chân trang. Phông chữ được phục vụ từ máy
+            chủ của chúng tôi, nên trình duyệt không gửi yêu cầu tới Google Fonts.
           </p>
         </Section>
 
         <Section title="2. Vì sao chúng tôi cần">
           <p>Dữ liệu từ biểu mẫu chỉ dùng để trả lời yêu cầu của bạn. Không dùng vào việc gì khác, không gửi cho bên thứ ba.</p>
+          <p>Dữ liệu analytics, nếu bạn cho phép, chỉ dùng để biết trang nào hữu ích và cải thiện website.</p>
         </Section>
 
         <Section title="3. Ai khác nhìn thấy">
-          <p>Hai bên, mỗi bên chỉ trong phạm vi cần thiết:</p>
+          <p>Ba bên, mỗi bên chỉ trong phạm vi cần thiết:</p>
           <ul>
             <li>
               <strong>Vercel</strong>: nơi website chạy, xử lý yêu cầu khi bạn gửi biểu mẫu.
@@ -146,12 +159,15 @@ function BodyVi() {
             <li>
               <strong>Resend</strong>: dịch vụ email, nhận nội dung biểu mẫu để chuyển tới hộp thư của chúng tôi.
             </li>
+            <li>
+              <strong>Google</strong>: Google Analytics, chỉ khi bạn cho phép analytics; nhận lượt xem trang và thông tin thiết bị.
+            </li>
           </ul>
-          <p>Cả hai có thể xử lý dữ liệu ngoài Việt Nam. Chúng tôi không bán, trao đổi hay chia sẻ dữ liệu của bạn với ai khác.</p>
+          <p>Cả ba có thể xử lý dữ liệu ngoài Việt Nam. Chúng tôi không bán, trao đổi hay chia sẻ dữ liệu của bạn với ai khác.</p>
         </Section>
 
         <Section title="4. Lưu trong bao lâu">
-          <p>Email liên hệ được giữ trong hộp thư của chúng tôi cho tới khi bạn yêu cầu xoá.</p>
+          <p>Email liên hệ được giữ trong hộp thư của chúng tôi cho tới khi bạn yêu cầu xoá. Dữ liệu analytics được Google lưu 14 tháng.</p>
         </Section>
 
         <Section title="5. Quyền của bạn">

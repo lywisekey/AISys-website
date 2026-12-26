@@ -6,6 +6,7 @@ import { useHref, useLang } from "@/components/I18nProvider";
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/ui/primitives";
 import type { Locale } from "@/lib/i18n";
+import { CONSENT_EVENT } from "@/lib/analytics";
 import { products, routes, siteConfig } from "@/lib/site";
 
 type Column = { title: string; links: { label: string; href: string }[] };
@@ -22,6 +23,7 @@ const T = {
     resources: "Resources",
     aiReading: "AI reading list",
     privacy: "Privacy policy",
+    cookies: "Cookie settings",
   },
   vi: {
     solutions: "Giải pháp",
@@ -34,6 +36,7 @@ const T = {
     resources: "Tài nguyên",
     aiReading: "Blog AI tổng hợp",
     privacy: "Chính sách bảo mật",
+    cookies: "Cài đặt cookie",
   },
 };
 
@@ -98,9 +101,14 @@ export function SiteFooter() {
           <p>
             © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
-          <Link href={href(routes.privacy)} className="hover:text-fg">
-            {T[lang].privacy}
-          </Link>
+          <div className="flex items-center gap-4">
+            <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className="hover:text-fg">
+              {T[lang].cookies}
+            </button>
+            <Link href={href(routes.privacy)} className="hover:text-fg">
+              {T[lang].privacy}
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>
