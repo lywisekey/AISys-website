@@ -25,7 +25,7 @@ export const pageMeta = {
       vi: "Giải pháp AI: Agent, Software Factory, Bảo mật, SEO | AISys",
     },
     description: {
-      en: "Four AISys solutions, each one a system running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO.",
+      en: "Four AISys solutions, each one a system running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO, from one in-house team.",
       vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
     },
   },
@@ -98,8 +98,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Software Factory: Nhà máy phần mềm AI-native | AISys",
     },
     description: {
-      en: "A role-based team of AI agents (CTO, BA, Dev, QA, DevOps) working in your GitHub repo, steered and signed off by AISys engineers.",
-      vi: "Đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm việc ngay trên GitHub của bạn, do kỹ sư AISys định hướng và nghiệm thu từng bước.",
+      en: "A role-based team of AI agents (CTO, BA, Dev, QA, DevOps) working in your GitHub repo, steered and signed off by AISys engineers at every step.",
+      vi: "Software Factory: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm việc ngay trên GitHub của bạn, do kỹ sư AISys định hướng và nghiệm thu từng bước.",
     },
   },
   "ai-security": {
@@ -120,7 +120,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
     },
     description: {
       en: "An AI SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "Dịch vụ AI SEO agent: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
+      vi: "Dịch vụ AI SEO agent của AISys: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };
