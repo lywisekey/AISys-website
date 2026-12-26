@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/FooterCTA";
 import { Container } from "@/components/ui/primitives";
+import { breadcrumbJsonLd, type Crumb } from "@/lib/jsonld";
 import { localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { routes } from "@/lib/site";
@@ -17,6 +18,7 @@ export async function PageShell({
   description,
   children,
   align = "left",
+  crumbs,
 }: {
   eyebrow: string;
   title: string;
@@ -24,11 +26,14 @@ export async function PageShell({
   children?: ReactNode;
   /** "center": hero căn giữa kiểu trang sản phẩm, câu đầu của mô tả được nhấn mạnh */
   align?: "left" | "center";
+  /** Đường dẫn breadcrumb sau "Home" (dùng cho JSON-LD BreadcrumbList) */
+  crumbs: Crumb[];
 }) {
   const centered = align === "center";
   const lang = await getLang();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(lang, crumbs)) }} />
       <main className="relative overflow-hidden">
         <Container className="relative py-24 sm:py-32">
           <Link href={localizePath(lang, routes.home)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">

@@ -9,6 +9,8 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
+import { crumbNames } from "@/lib/jsonld";
+import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -16,8 +18,6 @@ const S = ({ children }: { children: React.ReactNode }) => <span className="text
 
 const T = {
   en: {
-    metaDesc:
-      "AISys is an AI services company founded in 2020, focused on computer vision and AI agents. An in-house engineering team you talk to directly, with no middlemen.",
     title: "A small engineering team, building applied AI since 2020",
     description:
       "AISys builds, runs and secures AI systems for businesses through four solutions: Software Factory, Enterprise AI Agents, AI Security and AI SEO. We take on fixed-scope projects, or place engineers directly in your team.",
@@ -50,8 +50,6 @@ const T = {
     services: "See how we work",
   },
   vi: {
-    metaDesc:
-      "AISys là công ty dịch vụ AI thành lập năm 2020, tập trung vào thị giác máy tính và AI agent. Đội kỹ sư in-house, trao đổi trực tiếp, không qua trung gian.",
     title: "Đội kỹ sư nhỏ, làm AI ứng dụng từ 2020",
     description:
       "AISys xây dựng, vận hành và bảo mật hệ sinh thái AI cho doanh nghiệp qua bốn giải pháp: Software Factory, Enterprise AI Agents, AI Security và AI SEO. Chúng tôi nhận dự án trọn gói, hoặc cử kỹ sư tham gia trực tiếp vào đội của bạn.",
@@ -87,7 +85,7 @@ const T = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: "About Us", description: T[lang].metaDesc, alternates: alternatesFor(lang, routes.about) };
+  return { title: { absolute: pageMeta.about.title[lang] }, description: pageMeta.about.description[lang], alternates: alternatesFor(lang, routes.about) };
 }
 
 export default async function AboutPage() {
@@ -95,7 +93,7 @@ export default async function AboutPage() {
   const t = T[lang];
   const { principles, stats, team } = getCompany(lang);
   return (
-    <PageShell eyebrow={`About Us · Est. ${siteConfig.foundedYear}`} title={t.title} description={t.description}>
+    <PageShell eyebrow={`About Us · Est. ${siteConfig.foundedYear}`} title={t.title} description={t.description} crumbs={[{ name: crumbNames.about[lang], path: routes.about }]}>
       {/* Stats */}
       <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (

@@ -1,10 +1,17 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { isLocale } from "@/lib/i18n";
+import { ogImageAlt } from "@/lib/seo";
 
-export const alt = "AISys — AI Engineering & Security Ecosystem";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+/** Một ảnh cho mỗi ngôn ngữ để alt (og:image:alt / twitter:image:alt) được dịch. */
+export async function generateImageMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return [{ id: "og", size, contentType, alt: isLocale(lang) ? ogImageAlt[lang] : ogImageAlt.en }];
+}
 
 export default async function Image() {
   const logo = await readFile(join(process.cwd(), "public/brand/aisys-logo-dark.png"));

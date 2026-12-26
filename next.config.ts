@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=(), payment=()" },
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          // CSP tối thiểu, chỉ gồm các chỉ thị không làm hỏng script inline của Next / theme.
+          // TO CONFIRM: siết thêm script-src/style-src (cần nonce) sau khi thử ở chế độ Report-Only.
+          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'" },
         ],
       },
     ];

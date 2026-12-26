@@ -1,0 +1,130 @@
+import type { L10n } from "@/lib/i18n";
+import type { ProductSlug } from "@/lib/site";
+
+/**
+ * Title & description (và alt ảnh OG) theo ngôn ngữ cho 11 trang.
+ * Mục tiêu: title 45–60 ký tự, description 120–155 ký tự. Dùng `title: { absolute }`
+ * nên đã gồm tên thương hiệu — template ở layout không thêm nữa.
+ */
+type Meta = { title: L10n; description: L10n };
+
+export const pageMeta = {
+  home: {
+    title: {
+      en: "AISys: AI Software Factory, Agents, Security & SEO",
+      vi: "AISys: Nhà máy phần mềm AI, Agent, Bảo mật & AI SEO",
+    },
+    description: {
+      en: "AISys builds, runs and secures AI systems for businesses: Software Factory, Enterprise AI Agents, AI Security and AI SEO, built by an in-house team.",
+      vi: "AISys xây dựng, vận hành và bảo mật hệ thống AI cho doanh nghiệp: Software Factory, Enterprise AI Agents, AI Security và AI SEO, do đội kỹ sư in-house làm.",
+    },
+  },
+  solutions: {
+    title: {
+      en: "AI Solutions: Agents, Software Factory, Security, SEO",
+      vi: "Giải pháp AI: Agent, Software Factory, Bảo mật, SEO | AISys",
+    },
+    description: {
+      en: "Four AISys solutions, each one a system running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO.",
+      vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
+    },
+  },
+  services: {
+    title: {
+      en: "Working with AISys: Discovery, Projects, Engineers",
+      vi: "Làm việc với AISys: Khảo sát, trọn gói, kỹ sư theo tháng",
+    },
+    description: {
+      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or monthly engineers, quoted by scope from the first 60-minute call to handover.",
+      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến khi bàn giao.",
+    },
+  },
+  about: {
+    title: {
+      en: "About AISys: A Small Engineering Team Building AI Since 2020",
+      vi: "Về AISys: Đội kỹ sư nhỏ làm AI ứng dụng từ năm 2020 | AISys",
+    },
+    description: {
+      en: "AISys is an AI services company founded in 2020, focused on computer vision and AI agents. An in-house engineering team you talk to directly.",
+      vi: "AISys là công ty dịch vụ AI thành lập năm 2020, tập trung vào thị giác máy tính và AI agent. Đội kỹ sư in-house, trao đổi trực tiếp, không qua trung gian.",
+    },
+  },
+  blog: {
+    title: {
+      en: "AI Blog: Fresh Posts on Agents, Security, SEO | AISys",
+      vi: "Blog AI: Bài mới về Agent, Bảo mật AI và SEO | AISys",
+    },
+    description: {
+      en: "Fresh posts on AI agents, software development, AI security and SEO, collected from OpenAI, Google, Hugging Face, GitHub, OWASP and other trusted sources.",
+      vi: "Bài mới về AI agent, phát triển phần mềm, bảo mật AI và SEO, tổng hợp từ OpenAI, Google, Hugging Face, GitHub, OWASP và các nguồn uy tín khác.",
+    },
+  },
+  contact: {
+    title: {
+      en: "Contact AISys: Talk to an Engineer, Reply in 24 Hours",
+      vi: "Liên hệ AISys: Trao đổi với kỹ sư, phản hồi trong 24 giờ",
+    },
+    description: {
+      en: "Tell AISys about your problem. Engineers read every request themselves and reply within 24 business hours, with a free 60-minute call to check the fit.",
+      vi: "Kể cho AISys nghe bài toán của bạn. Kỹ sư đọc trực tiếp từng yêu cầu và trả lời trong 24 giờ làm việc, kèm buổi gọi 60 phút miễn phí để xem có hợp không.",
+    },
+  },
+  privacy: {
+    title: {
+      en: "Privacy Policy: What aisys.vn Collects and Why | AISys",
+      vi: "Chính sách bảo mật: aisys.vn thu thập gì, để làm gì",
+    },
+    description: {
+      en: "What aisys.vn collects, what it is used for, who else sees it, and what rights you have over your data. Plain language, no more and no less than we do.",
+      vi: "Website aisys.vn thu thập gì, dùng vào việc gì, ai khác nhìn thấy và bạn có quyền gì với dữ liệu của mình. Viết rõ ràng, đúng với những gì chúng tôi làm.",
+    },
+  },
+} satisfies Record<string, Meta>;
+
+export const solutionMeta: Record<ProductSlug, Meta> = {
+  "ai-agents": {
+    title: {
+      en: "Enterprise AI Agents: Automate Business Tasks 24/7 | AISys",
+      vi: "Enterprise AI Agents: Tự động hoá nghiệp vụ 24/7 | AISys",
+    },
+    description: {
+      en: "The Nexa platform: AI agents, workflows and routines that run business tasks around the clock, wired into your CRM, ERP and docs, with approvals.",
+      vi: "Nền tảng Nexa: agent, workflow và routine AI tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu của bạn, có bước duyệt và kiểm soát chi phí.",
+    },
+  },
+  "software-factory": {
+    title: {
+      en: "Software Factory: AI-Native Software Delivery | AISys",
+      vi: "Software Factory: Nhà máy phần mềm AI-native | AISys",
+    },
+    description: {
+      en: "A role-based team of AI agents (CTO, BA, Dev, QA, DevOps) working in your GitHub repo, steered and signed off by AISys engineers.",
+      vi: "Đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm việc ngay trên GitHub của bạn, do kỹ sư AISys định hướng và nghiệm thu từng bước.",
+    },
+  },
+  "ai-security": {
+    title: {
+      en: "AI Security Services: AI-Driven Pentesting & Red-Teaming",
+      vi: "Dịch vụ Bảo mật AI: Pentest bằng AI và red-teaming | AISys",
+    },
+    description: {
+      en: "AI-driven pentesting of web apps, APIs and infrastructure with a human approving every risky command, plus red-teaming of chatbots and agents.",
+      vi: "Pentest web, API và hạ tầng bằng AI có người duyệt từng lệnh rủi ro, kèm red-teaming chatbot và agent trước khi đưa vào chạy thật (go-live).",
+    },
+  },
+  "ai-seo": {
+    title: {
+      en: "AI SEO Services: An SEO Agent That Works Every Day | AISys",
+      vi: "Dịch vụ AI SEO: SEO Agent làm việc mỗi ngày | AISys",
+    },
+    description: {
+      en: "An SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
+      vi: "SEO Agent tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và theo dõi, bảo vệ thứ hạng từ khoá mỗi ngày.",
+    },
+  },
+};
+
+export const ogImageAlt: L10n = {
+  en: "AISys — AI Engineering & Security Ecosystem",
+  vi: "AISys — Hệ sinh thái kỹ thuật và bảo mật AI: Software Factory, Enterprise AI Agents, AI Security, AI SEO",
+};
