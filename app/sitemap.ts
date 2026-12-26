@@ -35,7 +35,10 @@ const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
   return PAGES.flatMap((page) => {
-    const languages = Object.fromEntries(locales.map((l) => [l, u(localizePath(l, page.path))]));
+    const languages = {
+      ...Object.fromEntries(locales.map((l) => [l, u(localizePath(l, page.path))])),
+      "x-default": u(page.path), // khớp alternatesFor(): bản EN ở gốc là mặc định
+    };
     return locales.map((l) => ({
       url: u(localizePath(l, page.path)),
       lastModified: new Date(LAST_MODIFIED[page.path]),
