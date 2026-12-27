@@ -3,6 +3,7 @@
   "status": "published",
   "publishedAt": "2026-12-27",
   "topic": "ai-agents",
+  "author": "Ly Vu",
   "source": {
     "name": "GitHub Blog",
     "title": "What if your data analytics agent can learn in between requests?",

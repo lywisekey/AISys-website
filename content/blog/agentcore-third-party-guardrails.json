@@ -3,6 +3,7 @@
   "status": "published",
   "publishedAt": "2026-12-27",
   "topic": "ai-security",
+  "author": "Ly Vu",
   "source": {
     "name": "AWS Machine Learning Blog",
     "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",

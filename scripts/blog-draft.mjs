@@ -179,6 +179,8 @@ const post = {
   status: "draft",
   publishedAt: null,
   topic: draft.topic,
+  // Người biên tập (phải trùng tên trong team ở trang About để có Person schema). Đổi nếu người khác duyệt bài.
+  author: "Ly Vu",
   source: { ...draft.source, url, ...(draft.source.author ? {} : { author: undefined }) },
   en: draft.en,
   vi: draft.vi,

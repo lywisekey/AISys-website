@@ -3,6 +3,7 @@
   "status": "published",
   "publishedAt": "2026-12-27",
   "topic": "software-factory",
+  "author": "Ly Vu",
   "source": {
     "name": "GitHub Blog",
     "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
