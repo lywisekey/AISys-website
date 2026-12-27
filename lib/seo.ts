@@ -29,14 +29,15 @@ export const pageMeta = {
       vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
     },
   },
+  // TO CONFIRM: từ khoá "offshore AI engineers Vietnam" cần xác nhận đội kỹ sư làm việc từ Việt Nam, có nhận khách nước ngoài theo mô hình offshore không (múi giờ, hợp đồng, thị trường phục vụ). Repo chỉ có dấu hiệu gián tiếp (tên miền .vn, Luật bảo vệ dữ liệu cá nhân của Việt Nam trong trang Privacy) nên chưa đưa "offshore"/"Vietnam" vào nội dung.
   services: {
     title: {
-      en: "Working with AISys: Discovery, Projects, Engineers",
-      vi: "Làm việc với AISys: Khảo sát, trọn gói, kỹ sư theo tháng",
+      en: "Work with AISys: Projects or a Dedicated AI Engineering Team",
+      vi: "Làm việc với AISys: Dự án trọn gói hoặc đội kỹ sư AI riêng",
     },
     description: {
-      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or monthly engineers, quoted by scope from the first 60-minute call to handover.",
-      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến khi bàn giao.",
+      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or a dedicated AI engineering team by the month, quoted by scope.",
+      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc đội kỹ sư AI riêng theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến bàn giao.",
     },
   },
   about: {

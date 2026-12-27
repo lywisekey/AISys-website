@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
 
 const T = {
   en: {
-    title: "Working with AISys",
+    title: "Working with AISys: projects or a dedicated AI engineering team",
     description:
-      "Start small and pay for a clearly defined scope. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
+      "Start small and pay for a clearly defined scope: a fixed-scope project, or a dedicated AI engineering team that joins yours by the month. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
     book: "Book a 60-minute call",
     seeSolutions: "See the 4 solutions",
     modelsTitle: "Three ways to work together",
@@ -29,9 +29,9 @@ const T = {
     processLead: "From the first 60-minute call to handover. This applies to every solution; the technical steps for each one are on its own page.",
   },
   vi: {
-    title: "Làm việc với AISys",
+    title: "Làm việc với AISys: dự án trọn gói hoặc đội kỹ sư AI riêng",
     description:
-      "Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
+      "Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng: một dự án trọn gói, hoặc đội kỹ sư AI riêng tham gia đội bạn theo tháng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
     book: "Liên hệ đặt buổi 60 phút",
     seeSolutions: "Xem 4 giải pháp",
     modelsTitle: "Ba cách hợp tác",
