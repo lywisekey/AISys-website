@@ -14,9 +14,20 @@ export const siteConfig = {
     en: "We build, run and secure AI systems for businesses: Software Factory, Enterprise AI Agents, AI Security and AI SEO.",
     vi: "Xây dựng, vận hành và bảo mật hệ sinh thái AI cho doanh nghiệp: Software Factory, Enterprise AI Agents, AI Security và AI SEO.",
   } as L10n,
-  // TO CONFIRM: địa chỉ email theo tên miền aisys.vn để thay Gmail này (hiện chưa có trong repo, không tự bịa).
-  //   Đổi một chỗ này là cập nhật footer, trang liên hệ, privacy, form và JSON-LD.
-  contactEmail: "greenlabs80@gmail.com",
+  // Đổi một chỗ này là cập nhật footer, trang liên hệ, privacy, form và JSON-LD.
+  // (Thư từ form liên hệ đi theo biến môi trường CONTACT_TO ở app/api/contact/route.ts, không phải địa chỉ này.)
+  contactEmail: "contact@aisys.vn",
+  /** AISys là thương hiệu của Linkosys Inc. (thông tin theo https://linkosys.com/contact, xác nhận 2026-12-27). */
+  legalName: "Linkosys Inc.",
+  parentUrl: "https://linkosys.com",
+  phone: { display: "+1 949 354 4225", tel: "+19493544225" },
+  address: {
+    street: "100 Spectrum Center Dr",
+    locality: "Irvine",
+    region: "CA",
+    country: "US",
+    display: "100 Spectrum Center Dr, Irvine, California, USA",
+  },
   copyrightYear: 2026,
   foundedYear: 2020,
   saasUrl: "https://toolgo.app/",

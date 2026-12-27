@@ -99,7 +99,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center">
           <p>
-            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
+            © {siteConfig.copyrightYear} {siteConfig.name}, {lang === "vi" ? "thương hiệu của" : "a brand of"} {siteConfig.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className="hover:text-fg">

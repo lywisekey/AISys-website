@@ -57,22 +57,30 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}/apple-icon.png`,
-    // TO CONFIRM: email theo tên miền (vd. contact@aisys.vn) thay cho Gmail trong siteConfig.contactEmail
+    legalName: siteConfig.legalName,
     email: siteConfig.contactEmail,
+    telephone: siteConfig.phone.tel,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.street,
+      addressLocality: siteConfig.address.locality,
+      addressRegion: siteConfig.address.region,
+      addressCountry: siteConfig.address.country,
+    },
+    parentOrganization: { "@type": "Organization", name: siteConfig.legalName, url: siteConfig.parentUrl },
     foundingDate: String(siteConfig.foundedYear),
     description: siteConfig.description.en,
-    // Chỉ dùng thông tin đã có trên site: email liên hệ và 2 ngôn ngữ (EN, VI) mà site đang phục vụ.
+    // Chỉ dùng thông tin đã có trên site: email, điện thoại và 2 ngôn ngữ (EN, VI) mà site đang phục vụ.
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: siteConfig.contactEmail,
+        telephone: siteConfig.phone.tel,
         url: siteConfig.url + localizePath(lang, routes.contact),
         availableLanguage: ["English", "Vietnamese"],
       },
     ],
-    // TO CONFIRM: legalName (tên pháp lý đầy đủ của công ty) — repo không có, không tự bịa.
-    // TO CONFIRM: address (PostalAddress: địa chỉ đăng ký/văn phòng) — repo không có.
     // TO CONFIRM: areaServed — danh sách quốc gia/thị trường AISys thật sự phục vụ (US/EU?) để khai báo; hiện chưa khai báo.
     // TO CONFIRM: URL hồ sơ thật của AISys (LinkedIn, GitHub, Clutch/G2...) để thêm vào sameAs; repo chỉ có toolgo.app.
     sameAs: [siteConfig.saasUrl],

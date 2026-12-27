@@ -112,6 +112,10 @@ function BodyEn() {
 
       <Section title="6. Contact">
         <p>
+          aisys.vn is operated by {siteConfig.legalName}, {siteConfig.address.display}, which is responsible for the personal data
+          described on this page.
+        </p>
+        <p>
           For any request about your personal data, write to <Mail />. We reply within 24 business hours.
         </p>
       </Section>
@@ -190,6 +194,10 @@ function BodyVi() {
         </Section>
 
         <Section title="6. Liên hệ">
+          <p>
+            Website aisys.vn do {siteConfig.legalName} ({siteConfig.address.display}) vận hành và chịu trách nhiệm về dữ liệu cá nhân
+            nêu trong trang này.
+          </p>
           <p>
             Mọi yêu cầu liên quan tới dữ liệu cá nhân, gửi tới{" "}
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-fg underline underline-offset-4">

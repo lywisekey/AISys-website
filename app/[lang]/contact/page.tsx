@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, FileLock2, Mail, MessagesSquare } from "lucide-react";
+import { Clock, FileLock2, Mail, MapPin, MessagesSquare, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/ui/primitives";
@@ -78,6 +78,18 @@ export default async function ContactPage() {
               <a href={`mailto:${siteConfig.contactEmail}`} className="text-fg hover:underline">
                 {siteConfig.contactEmail}
               </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone className="size-4 shrink-0 text-subtle" />
+              <a href={`tel:${siteConfig.phone.tel}`} className="text-fg hover:underline">
+                {siteConfig.phone.display}
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-subtle" />
+              <span>
+                {siteConfig.legalName}, {siteConfig.address.display}
+              </span>
             </li>
             <li className="flex items-center gap-3">
               <Clock className="size-4 shrink-0 text-subtle" /> {t.reply}
