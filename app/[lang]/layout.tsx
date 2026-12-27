@@ -59,7 +59,20 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     email: siteConfig.contactEmail,
     foundingDate: String(siteConfig.foundedYear),
     description: siteConfig.description.en,
-    // TO CONFIRM: URL hồ sơ thật của AISys (LinkedIn, GitHub, Facebook...) để thêm vào sameAs; repo chỉ có toolgo.app.
+    // Chỉ dùng thông tin đã có trên site: email liên hệ và 2 ngôn ngữ (EN, VI) mà site đang phục vụ.
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: siteConfig.contactEmail,
+        url: `${siteConfig.url}/contact`,
+        availableLanguage: ["English", "Vietnamese"],
+      },
+    ],
+    // TO CONFIRM: legalName (tên pháp lý đầy đủ của công ty) — repo không có, không tự bịa.
+    // TO CONFIRM: address (PostalAddress: địa chỉ đăng ký/văn phòng) — repo không có.
+    // TO CONFIRM: areaServed — danh sách quốc gia/thị trường AISys thật sự phục vụ (US/EU?) để khai báo; hiện chưa khai báo.
+    // TO CONFIRM: URL hồ sơ thật của AISys (LinkedIn, GitHub, Clutch/G2...) để thêm vào sameAs; repo chỉ có toolgo.app.
     sameAs: [siteConfig.saasUrl],
     knowsAbout: ["AI agents", "Software engineering", "Penetration testing", "AI security", "SEO"],
   };
