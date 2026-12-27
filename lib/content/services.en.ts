@@ -143,7 +143,7 @@ export const pillars: Pillar[] = [
     summary:
       "Agents carry most of the workload, engineers own the quality. From requirements and design to code, testing and deployment, right in your repo.",
     sceneTitle: "A feature goes from request to staging",
-    headline: "An AI software factory: AI agents build your software, AISys engineers own the quality",
+    headline: "An AI software factory: a team of AI agents that builds your software",
     intro:
       "Software Factory is the AI software factory behind everything AISys builds as an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
     cta: "Talk to an engineer",
