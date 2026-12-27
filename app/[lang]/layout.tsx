@@ -4,6 +4,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
 import { GA_ID, gaInitScript } from "@/lib/analytics";
+import { WebVitals } from "@/components/WebVitals";
 import { alternatesFor, locales, localizePath, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { ORG_ID, websiteJsonLd } from "@/lib/jsonld";
@@ -104,6 +105,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <Navbar />
           {children}
           <CookieConsent />
+          {process.env.NODE_ENV === "production" && <WebVitals />}
         </I18nProvider>
       </body>
     </html>
