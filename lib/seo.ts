@@ -107,13 +107,15 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Nhà máy phần mềm AI: đội AI Agent (CTO, BA, Dev, QA, DevOps) viết code ngay trên GitHub của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
+  // TO CONFIRM: "AI penetration testing services" — mẫu báo cáo đã ẩn dữ liệu nhạy cảm và chứng chỉ thật của kỹ sư/công ty (nếu có). Repo không có nên trang chưa đăng mẫu và chưa nêu chứng chỉ nào.
+  // TO CONFIRM: "LLM red teaming services" / "LLM red teaming EU AI Act" — có tách trang riêng cho red teaming không; hiện đã gộp vào trang này để không tự cạnh tranh từ khoá khi chưa đủ nội dung riêng.
   "ai-security": {
     title: {
       en: "AI Penetration Testing Services & LLM Red Teaming | AISys",
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "LLM red teaming and AI agent security testing against the OWASP Top 10 for LLM, plus AI penetration testing for web apps and APIs, with human approval.",
+      en: "LLM red teaming services, AI agent security testing and OWASP LLM Top 10 testing, plus AI penetration testing for web apps and APIs, with human approval.",
       vi: "Red teaming LLM và kiểm thử bảo mật AI agent theo OWASP Top 10 cho LLM trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt lệnh rủi ro.",
     },
   },

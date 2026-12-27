@@ -278,7 +278,7 @@ export const pillars: Pillar[] = [
     headline: "Dịch vụ pentest AI và red teaming LLM, có người giám sát từng bước",
     intro:
       "AISys cung cấp dịch vụ pentest AI (AI penetration testing services) và dịch vụ red teaming LLM cho chatbot, agent và hệ thống RAG (kiểm thử bảo mật AI agent trước khi chạy thật, kiểm thử theo OWASP Top 10 cho LLM với các rủi ro như Prompt Injection và rò rỉ dữ liệu), cùng kiểm thử bảo mật web, API và hạ tầng, tất cả trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
-    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
+    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên trang chỉ nhắc "EU AI Act" ở FAQ nói rõ red teaming KHÔNG phải chứng nhận tuân thủ.
     cta: "Trao đổi phạm vi kiểm thử",
     ctaNote: "Cho chúng tôi biết hệ thống cần kiểm thử và phạm vi được uỷ quyền. Mọi đợt kiểm thử đều bắt đầu bằng văn bản cho phép và quy tắc rõ ràng.",
     includes: ["Nền tảng Hydra", "Pentest web & API", "Deep Assessment", "Quét định kỳ", "Red-teaming AI", "Báo cáo & tái kiểm thử"],
@@ -384,6 +384,25 @@ export const pillars: Pillar[] = [
       {
         q: "Ứng dụng AI có những rủi ro gì khác phần mềm thường?",
         a: "Ngoài rủi ro phần mềm thông thường, ứng dụng AI có thể bị điều khiển qua Prompt Injection, làm lộ dữ liệu từ kho tài liệu RAG, hoặc thực hiện hành động ngoài phạm vi khi được cấp quyền gọi công cụ. Cần kiểm thử riêng và guardrail cho từng lớp.",
+      },
+      {
+        q: "Kiểm thử bảo mật AI agent thử tấn công những gì?",
+        a: "Một số tấn công minh hoạ: tin nhắn hoặc tài liệu được truy xuất bảo agent bỏ qua chỉ dẫn (Prompt Injection); prompt đóng vai để dụ agent vượt quy tắc (jailbreak); câu hỏi tìm cách lôi dữ liệu của người khác ra khỏi kho tài liệu RAG; và yêu cầu ép agent dùng công cụ ngoài phạm vi. Mỗi trường hợp dẫn tới một guardrail ở đầu vào, ngữ cảnh hoặc đầu ra.",
+      },
+      // TO CONFIRM: checklist OWASP LLM Top 10 testing — xem ghi chú ở services.en.ts.
+      {
+        q: "AISys có kiểm thử theo OWASP LLM Top 10 không?",
+        a: "Có. Red teaming LLM cho chatbot, agent và hệ thống RAG được thực hiện theo OWASP Top 10 cho LLM, với các rủi ro như Prompt Injection và rò rỉ dữ liệu. Trước khi kiểm thử, hai bên thống nhất phạm vi, gồm hệ thống, dữ liệu và công cụ nào được đưa vào.",
+      },
+      // TO CONFIRM: khoảng giá LLM red teaming và đơn vị tính.
+      {
+        q: "Chi phí red teaming LLM là bao nhiêu?",
+        a: "Chúng tôi báo giá theo phạm vi, không có gói cố định. Để xác định phạm vi, cần biết chatbot, agent hay hệ thống RAG nào được kiểm thử, chúng chạm tới dữ liệu và công cụ gì, kiểm thử trên môi trường nào và những gì không được làm. Sau đó bạn nhận phạm vi, mốc bàn giao và chi phí cố định.",
+      },
+      // TO CONFIRM: đối chiếu kết quả red teaming với EU AI Act — xem ghi chú ở services.en.ts.
+      {
+        q: "Red teaming LLM có phải chứng nhận tuân thủ EU AI Act không?",
+        a: "Không. Đây là kiểm thử bảo mật, cho thấy ứng dụng AI của bạn phản ứng thế nào khi bị tấn công. Đây không phải đánh giá sự phù hợp theo EU AI Act, không phải chứng nhận và không phải tư vấn pháp lý. Bạn có thể dùng kết quả làm đầu vào cho đánh giá của mình cùng bộ phận pháp chế.",
       },
     ],
   },

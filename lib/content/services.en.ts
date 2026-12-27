@@ -285,7 +285,7 @@ export const pillars: Pillar[] = [
     headline: "AI penetration testing services and LLM red teaming, with a human overseeing every step",
     intro:
       "AISys provides AI penetration testing services and an LLM red teaming service for chatbots, agents and RAG systems (AI agent security testing before launch, with OWASP LLM Top 10 testing for risks such as Prompt Injection and data leakage), plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
-    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
+    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên trang chỉ nhắc "EU AI Act" ở FAQ nói rõ red teaming KHÔNG phải chứng nhận tuân thủ.
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
     includes: ["Hydra platform", "Web & API pentesting", "Deep Assessment", "Scheduled scans", "AI red-teaming", "Reports & retesting"],
@@ -402,6 +402,25 @@ export const pillars: Pillar[] = [
       {
         q: "What risks do AI applications have that regular software doesn't?",
         a: "Beyond ordinary software risks, AI applications can be manipulated through Prompt Injection, leak data from a RAG document store, or take out-of-scope actions when given tool access. Each layer needs its own testing and guardrails.",
+      },
+      {
+        q: "What does AI agent security testing try to break?",
+        a: "Illustrative attacks: a message or a retrieved document that tells the agent to ignore its instructions (Prompt Injection); a role-play prompt that talks it past its rules (jailbreak); questions that try to pull another user's data out of its RAG document store; and requests that push it to use a tool outside its scope. Each points to a guardrail on inputs, context or outputs.",
+      },
+      // TO CONFIRM: checklist OWASP LLM Top 10 testing — AISys thực sự kiểm thử những mục nào trong danh sách, bằng cách nào; repo chỉ nêu "theo OWASP Top 10 cho LLM" nên chưa viết checklist từng mục.
+      {
+        q: "Do you offer OWASP LLM Top 10 testing?",
+        a: "Yes. LLM red teaming of chatbots, agents and RAG systems is done against the OWASP Top 10 for LLM, covering risks such as Prompt Injection and data leakage. Agree the scope with us before testing, including which systems, data and tools are in play.",
+      },
+      // TO CONFIRM: khoảng giá LLM red teaming và đơn vị tính (theo ứng dụng, theo ngày công...) — repo chỉ có "báo giá theo phạm vi".
+      {
+        q: "How much does LLM red teaming cost?",
+        a: "We quote by scope, not from a fixed package. To scope it we need to know which chatbots, agents or RAG systems are in play, what data and tools they can reach, which environment we test and what is off limits. You then get the scope, milestones and a fixed cost.",
+      },
+      // TO CONFIRM: AISys có đối chiếu kết quả red teaming với yêu cầu EU AI Act không (phạm vi, mẫu báo cáo, ai chịu trách nhiệm pháp lý).
+      {
+        q: "Is LLM red teaming an EU AI Act compliance certification?",
+        a: "No. It is a security test that shows how your AI application behaves under attack. It is not an EU AI Act conformity assessment, a certification or legal advice. You can use the findings as input to your own assessment with your legal team.",
       },
     ],
   },
