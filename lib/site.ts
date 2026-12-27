@@ -20,7 +20,7 @@ export const siteConfig = {
   /** AISys là thương hiệu của Linkosys Inc. (thông tin theo https://linkosys.com/contact, xác nhận 2026-12-27). */
   legalName: "Linkosys Inc.",
   parentUrl: "https://linkosys.com",
-  phone: { display: "+1 949 354 4225", tel: "+19493544225" },
+  phone: { display: "+84 936 883 645", tel: "+84936883645" },
   /** Địa chỉ văn phòng AISys tại Việt Nam (chủ site cung cấp 2026-12-27). Chưa có mã bưu chính: không tự điền. */
   address: {
     street: "B5",
