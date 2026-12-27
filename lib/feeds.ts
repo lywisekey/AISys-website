@@ -192,8 +192,8 @@ export async function getFeedItems(): Promise<FeedItem[]> {
 }
 
 /** Lấy tối đa `n` bài mới nhất, ưu tiên mỗi chủ đề một bài để đa dạng. */
-export function pickDiverse(items: FeedItem[], n: number): FeedItem[] {
-  const out: FeedItem[] = [];
+export function pickDiverse<T extends { topic: ProductSlug }>(items: T[], n: number): T[] {
+  const out: T[] = [];
   const topics = new Set<ProductSlug>();
   for (const it of items) {
     if (out.length >= n) break;
