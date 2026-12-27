@@ -29,14 +29,15 @@ export const pageMeta = {
       vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
     },
   },
+  // TO CONFIRM: từ khoá "offshore AI engineers Vietnam" cần xác nhận đội kỹ sư làm việc từ Việt Nam, có nhận khách nước ngoài theo mô hình offshore không (múi giờ, hợp đồng, thị trường phục vụ). Repo chỉ có dấu hiệu gián tiếp (tên miền .vn, Luật bảo vệ dữ liệu cá nhân của Việt Nam trong trang Privacy) nên chưa đưa "offshore"/"Vietnam" vào nội dung.
   services: {
     title: {
-      en: "Working with AISys: Discovery, Projects, Engineers",
-      vi: "Làm việc với AISys: Khảo sát, trọn gói, kỹ sư theo tháng",
+      en: "Work with AISys: Projects or a Dedicated AI Engineering Team",
+      vi: "Làm việc với AISys: Dự án trọn gói hoặc đội kỹ sư AI riêng",
     },
     description: {
-      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or monthly engineers, quoted by scope from the first 60-minute call to handover.",
-      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc Kỹ sư theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến khi bàn giao.",
+      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or a dedicated AI engineering team by the month, quoted by scope.",
+      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc đội kỹ sư AI riêng theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến bàn giao.",
     },
   },
   about: {
@@ -100,8 +101,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Nhà máy phần mềm AI: Agent làm, kỹ sư nghiệm thu | AISys",
     },
     description: {
-      en: "An AI software factory for your product: AI agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers sign off each step.",
-      vi: "Nhà máy phần mềm AI cho sản phẩm của bạn: đội AI Agent (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub, kỹ sư AISys nghiệm thu từng bước.",
+      en: "An AI software factory: AI coding agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers review and sign off each step.",
+      vi: "Nhà máy phần mềm AI: đội AI Agent (CTO, BA, Dev, QA, DevOps) viết code ngay trên GitHub của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
   "ai-security": {
@@ -110,8 +111,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI agent security testing and LLM red teaming for chatbots and agents, plus AI pentesting for web apps and APIs. A human approves risky commands.",
-      vi: "Kiểm thử bảo mật AI agent và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
+      en: "LLM red teaming and AI agent security testing against the OWASP Top 10 for LLM, plus AI penetration testing for web apps and APIs, with human approval.",
+      vi: "Red teaming LLM và kiểm thử bảo mật AI agent theo OWASP Top 10 cho LLM trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
