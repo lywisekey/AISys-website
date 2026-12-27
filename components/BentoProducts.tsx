@@ -159,7 +159,13 @@ function BentoCard({ item }: { item: BentoItem }) {
         )}
       </div>
 
-      <div className="relative mt-8 flex-1 content-end">{item.mockup}</div>
+      <div className="relative mt-8 flex-1 content-end">
+        {item.mockup}
+        {/* Số trong mockup là ví dụ, không phải kết quả cam kết */}
+        <p className="mt-2 text-right font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
+          {lang === "vi" ? "Giao diện minh hoạ, số liệu mẫu" : "Illustrative UI, sample data"}
+        </p>
+      </div>
     </SpotlightCard>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import { useHref } from "@/components/I18nProvider";
+import { useHref, useLang } from "@/components/I18nProvider";
 import { products } from "@/lib/site";
 import { useElementSize, useMediaQuery } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,7 @@ export function ArchitectureDiagram() {
   const isDesktop = useMediaQuery("(min-width: 640px)");
   const [active, setActive] = useState<number | null>(null);
   const href = useHref();
+  const lang = useLang();
 
   const layout = isDesktop ? DESKTOP : MOBILE;
   const cx = width / 2;
@@ -163,9 +164,7 @@ export function ArchitectureDiagram() {
           4/4 modules online
         </span>
         <span className="text-ink/15">|</span>
-        <span>p95 latency 120ms</span>
-        <span className="text-ink/15">|</span>
-        <span>uptime 99.98%</span>
+        <span>{lang === "vi" ? "Sơ đồ minh hoạ" : "Illustrative diagram"}</span>
       </div>
     </div>
   );
