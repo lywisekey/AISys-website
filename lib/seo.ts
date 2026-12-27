@@ -121,14 +121,15 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   },
   // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
+  // TO CONFIRM: "AI SEO agent service" — case study có số liệu Google Search Console thật (được phép công bố). Repo không có nên chưa nêu số liệu nào.
   "ai-seo": {
     title: {
       en: "AI SEO Services: An SEO Agent That Works Daily | AISys",
       vi: "Dịch vụ AI SEO: SEO agent làm việc mỗi ngày | AISys",
     },
     description: {
-      en: "An AI SEO agent finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "Dịch vụ AI SEO agent của AISys: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
+      en: "AI SEO agent service for WordPress and custom CMS: Search Console opportunities, a Quality Gate, an approval workflow and daily rank protection.",
+      vi: "Dịch vụ AI SEO agent cho WordPress và CMS riêng: cơ hội từ Search Console, Quality Gate, quy trình duyệt và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };

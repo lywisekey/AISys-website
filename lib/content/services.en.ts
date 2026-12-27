@@ -437,7 +437,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "An article goes from opportunity to Google's top 5",
     headline: "AI SEO agent services: an agent that works every day; you just approve",
     intro:
-      "AISys's AI SEO agent service runs on SEO Autopilot, an AI SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
+      "AISys's AI SEO agent service runs on SEO Autopilot, an AI SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to WordPress or your own CMS through an approval workflow and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
     cta: "Discuss your growth goals",
     ctaNote: "Send us your website and target audience. The first audit runs in 2–24 hours and comes with a strategy and a 14-day plan.",
     includes: ["SEO Autopilot", "Search Console opportunities", "Planning & writing", "Quality Gate", "Rank protection", "Weekly reports"],
@@ -536,6 +536,11 @@ export const pillars: Pillar[] = [
       {
         q: "Does the agent publish to my website on its own?",
         a: "It depends on the level you choose. At level 1 the agent only advises; at level 2 it pushes drafts and waits for your approval. Level 3 requires at least 10 published articles with a heavy-edit rate of 10% or less. Level 4 requires 30 articles and 30 days without quality warnings. YMYL topics, page merges and deleting posts always need human approval.",
+      },
+      // TO CONFIRM: trang hướng dẫn tích hợp WordPress từng bước (tải plugin ở đâu, cách cài, quyền cần cấp, ảnh màn hình) — repo chưa có các thông tin này.
+      {
+        q: "How does the SEO agent work with WordPress and an approval workflow?",
+        a: "WordPress and WooCommerce connect out of the box through a connector plugin that writes articles, SEO fields, JSON-LD and redirects, with Yoast SEO and Rank Math among the supported tools. Plans, articles, internal links and redirects go to one approval queue. At the Advisor level nothing is written to the site, and at Co-pilot the agent pushes drafts and waits for your approval.",
       },
       {
         q: "What if my website doesn't run on WordPress?",

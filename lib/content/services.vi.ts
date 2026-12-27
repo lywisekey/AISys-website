@@ -419,7 +419,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một bài viết đi từ cơ hội tới top 5 Google",
     headline: "Dịch vụ AI SEO agent: agent làm việc mỗi ngày, bạn chỉ cần duyệt",
     intro:
-      "Dịch vụ AI SEO agent của AISys chạy trên SEO Autopilot, một AI SEO agent kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
+      "Dịch vụ AI SEO agent của AISys chạy trên SEO Autopilot, một AI SEO agent kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên WordPress hoặc CMS riêng theo quy trình duyệt và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
     cta: "Trao đổi mục tiêu tăng trưởng",
     ctaNote: "Gửi website và nhóm khách hàng mục tiêu. Audit đầu tiên chạy trong 2–24 giờ, có chiến lược và kế hoạch 14 ngày.",
     includes: ["SEO Autopilot", "Cơ hội từ Search Console", "Kế hoạch & viết bài", "Quality Gate", "Bảo vệ thứ hạng", "Báo cáo tuần"],
@@ -508,6 +508,11 @@ export const pillars: Pillar[] = [
       {
         q: "Agent có tự đăng bài lên website không?",
         a: "Tuỳ mức bạn chọn. Ở mức 1 agent chỉ tư vấn, mức 2 agent đẩy bản nháp và chờ bạn duyệt. Mức 3 cần ít nhất 10 bài đã đăng với tỉ lệ phải sửa nhiều không quá 10%. Mức 4 cần 30 bài và 30 ngày không có cảnh báo chất lượng. Chủ đề YMYL, gộp trang và xoá bài luôn cần người duyệt.",
+      },
+      // TO CONFIRM: hướng dẫn tích hợp WordPress từng bước — xem ghi chú ở services.en.ts.
+      {
+        q: "SEO agent làm việc với WordPress và quy trình duyệt thế nào?",
+        a: "WordPress và WooCommerce kết nối được ngay qua plugin kết nối, plugin ghi bài viết, trường SEO, JSON-LD và redirect; Yoast SEO và Rank Math nằm trong số công cụ được hỗ trợ. Kế hoạch, bài viết, liên kết nội bộ và redirect vào chung một hàng chờ duyệt. Ở mức Advisor agent không ghi gì lên site, ở mức Co-pilot agent đẩy bản nháp và chờ bạn duyệt.",
       },
       {
         q: "Website của tôi không dùng WordPress thì sao?",
