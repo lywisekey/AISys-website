@@ -30,14 +30,16 @@ export async function PageShell({
   crumbs: Crumb[];
 }) {
   const centered = align === "center";
+  /** Nút quay lại trỏ về cấp cha trong breadcrumb (vd. Tất cả bài viết → Blog), mặc định là Trang chủ. */
+  const parent = crumbs.length > 1 ? crumbs[crumbs.length - 2] : undefined;
   const lang = await getLang();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(lang, crumbs)) }} />
       <main className="relative overflow-hidden">
         <Container className="relative py-24 sm:py-32">
-          <Link href={localizePath(lang, routes.home)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-            <ArrowLeft className="size-4" /> {lang === "vi" ? "Trang chủ" : "Home"}
+          <Link href={localizePath(lang, parent?.path ?? routes.home)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+            <ArrowLeft className="size-4" /> {parent?.name ?? (lang === "vi" ? "Trang chủ" : "Home")}
           </Link>
           <div className={centered ? "mx-auto max-w-4xl text-center" : undefined}>
             <p className={centered ? "mt-12 text-sm text-muted" : "mt-10 font-mono text-xs uppercase tracking-[0.18em] text-accent-soft"}>

@@ -137,7 +137,7 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
       <main>
         <Container className="py-24 sm:py-32">
           <div className="mx-auto max-w-3xl">
-            <Link href={href(routes.blog)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+            <Link href={href(routes.posts)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
               <ArrowLeft className="size-4" /> {t.back}
             </Link>
 
@@ -238,7 +238,12 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
 
             {others.length > 0 && (
               <section className="mt-20 border-t border-line pt-10">
-                <h2 className="text-lg font-semibold text-fg">{t.more}</h2>
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2 className="text-lg font-semibold text-fg">{t.more}</h2>
+                  <Link href={href(routes.posts)} className="text-sm text-muted hover:text-fg hover:underline hover:underline-offset-4">
+                    {t.back}
+                  </Link>
+                </div>
                 <ul className="mt-4 divide-y divide-line">
                   {others.map((p) => (
                     <li key={p.slug}>

@@ -36,8 +36,10 @@ const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
   const posts = getPosts().filter((p) => p.status === "published");
+  const latestPost = posts.map(postDate).sort().at(-1);
   const pages = [
     ...PAGES.map((p) => ({ ...p, lastModified: LAST_MODIFIED[p.path] })),
+    ...(latestPost ? [{ path: routes.posts, changeFrequency: "weekly" as Freq, priority: 0.5, lastModified: latestPost }] : []),
     ...posts.map((p) => ({ path: routes.post(p.slug), changeFrequency: "yearly" as Freq, priority: 0.6, lastModified: postDate(p) })),
   ];
   return pages.flatMap((page) => {
