@@ -1,0 +1,79 @@
+{
+  "slug": "google-ai-search-conversation",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "ai-seo",
+  "source": {
+    "name": "Google Search Central Blog",
+    "title": "How to be heard within the AI search conversation",
+    "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+    "author": "Danny Sullivan",
+    "date": "2026-12-01"
+  },
+  "en": {
+    "title": "Being part of the AI search conversation: Google's advice, in plain terms",
+    "description": "Google explains how sites show up in AI Overviews and AI Mode: unique expertise, images and video, platforms, real discussions and the new Favorite button.",
+    "intro": "Google's Search Central team published guidance on what businesses should do now that AI Overviews and AI Mode sit at the top of so many results. The headline is reassuring: these features run on the same ranking and quality systems as classic Search, so existing SEO advice still holds. What changes is the shape of the result. Instead of ten links, people see a summary of what the web is saying, and the goal becomes being part of that conversation.",
+    "sections": [
+      {
+        "heading": "Searches are longer, and the answer is a conversation",
+        "body": [
+          "According to Google, the average AI Mode query is three times as long as a traditional search. People type whole sentences, ask follow-ups and expect specific answers. The AI response then pulls together pages, blog posts, forum threads, videos and social posts, with links and context.",
+          "Google does not pick a name for optimizing for this. AEO, GEO, SEO and AI SEO are all in use, and the post says AI SEO may be a reasonable fit. It also notes that visibility in the answer can be valuable even without a click: your brand or service is mentioned where the decision is being made."
+        ]
+      },
+      {
+        "heading": "Five things Google suggests",
+        "body": [
+          "Publish content that shows real expertise or first-hand experience rather than generic lists. Google's example is a shoe retailer sharing its own tests on concrete, dirt and clay instead of yet another top-ten list.",
+          "Add good images and video. One in five AI Mode searches worldwide uses voice, images or documents as input, so pages with relevant visuals can match searches made through Lens or Circle to Search.",
+          "Be present on social and video platforms, and take part in forums and reviews where your products are discussed. The caveat is authenticity: paying people to praise you without disclosure is treated as spam, not as helpful content.",
+          "Make it easy for loyal visitors to keep finding you. Preferred Sources and Follows are merging into a single Favorites feature, and Google says Preferred Sources usage grew more than sevenfold this year. Sites can add a Favorite button and claim a Search profile."
+        ]
+      },
+      {
+        "heading": "New reporting to measure it",
+        "body": [
+          "Search Console now shows how often your links appear in AI features and your impression share, plus clicks and CTR from AI Overviews and AI Mode. You can link TikTok, Instagram, X and YouTube accounts and see how that content appears in AI answers, and a cross-property report is rolling out that puts Search, Discover and News in one view."
+        ]
+      }
+    ],
+    "takeaway": [
+      "For most businesses this is good news: there is no separate trick to learn. The work that helps in AI answers is the same work that has always helped, done more deliberately. Write from your own experience, show it with images or video, and make sure the places where customers talk about you are not empty.",
+      "The practical change is measurement. Now that Search Console separates AI impressions and clicks, you can see which topics you already own in AI answers and where you are missing. Turning that data into a weekly list of pages to write or improve is exactly the routine an SEO agent can handle, with a person approving what gets published."
+    ]
+  },
+  "vi": {
+    "title": "Có mặt trong câu trả lời AI của Google: lời khuyên từ chính Google",
+    "description": "Google hướng dẫn cách website xuất hiện trong AI Overviews và AI Mode: chuyên môn riêng, hình ảnh và video, mạng xã hội, thảo luận thật và nút Favorite.",
+    "intro": "Đội Google Search Central vừa đăng hướng dẫn cho doanh nghiệp trong bối cảnh AI Overviews và AI Mode đứng đầu rất nhiều trang kết quả. Điểm đáng yên tâm: các tính năng này chạy trên cùng hệ thống xếp hạng và đánh giá chất lượng như Search truyền thống, nên những nguyên tắc SEO cũ vẫn đúng. Cái khác là hình thức kết quả. Thay vì mười đường link, người dùng thấy bản tóm tắt những gì cả web đang nói, và mục tiêu trở thành có mặt trong cuộc trò chuyện đó.",
+    "sections": [
+      {
+        "heading": "Câu hỏi dài hơn, câu trả lời là một cuộc trò chuyện",
+        "body": [
+          "Theo Google, truy vấn trung bình trên AI Mode dài gấp ba lần tìm kiếm truyền thống. Người dùng gõ cả câu, hỏi tiếp và muốn câu trả lời cụ thể. Câu trả lời AI sau đó tổng hợp từ trang web, bài blog, diễn đàn, video và mạng xã hội, kèm link và ngữ cảnh.",
+          "Google không chọn tên gọi cho việc tối ưu này. AEO, GEO, SEO hay AI SEO đều đang được dùng, và bài viết cho rằng AI SEO là cách gọi khá hợp lý. Google cũng lưu ý rằng xuất hiện trong câu trả lời có giá trị ngay cả khi không có lượt nhấp: thương hiệu hay dịch vụ của bạn được nhắc tới đúng lúc khách đang cân nhắc."
+        ]
+      },
+      {
+        "heading": "Năm việc Google gợi ý",
+        "body": [
+          "Viết nội dung thể hiện chuyên môn thật hoặc trải nghiệm trực tiếp, thay vì danh sách chung chung. Ví dụ của Google là một cửa hàng giày chia sẻ kết quả tự thử giày trên nền bê tông, đất và đất sét, thay vì thêm một bài top 10.",
+          "Bổ sung hình ảnh và video chất lượng. Cứ năm lượt tìm trên AI Mode thì có một lượt dùng giọng nói, hình ảnh hoặc tài liệu làm đầu vào, nên trang có hình minh hoạ phù hợp dễ khớp với các tìm kiếm qua Lens hay Circle to Search.",
+          "Có mặt trên mạng xã hội, nền tảng video, và tham gia diễn đàn, đánh giá nơi khách hàng bàn về sản phẩm của bạn. Điều kiện là phải chân thật: thuê người khen mà không công khai bị coi là spam chứ không phải nội dung hữu ích.",
+          "Giúp khách quen dễ tìm lại bạn. Preferred Sources và Follows đang được gộp thành tính năng Favorites, và theo Google lượng dùng Preferred Sources năm nay tăng hơn bảy lần. Website có thể gắn nút Favorite và nhận quản lý Search profile của mình."
+        ]
+      },
+      {
+        "heading": "Báo cáo mới để đo lường",
+        "body": [
+          "Search Console giờ cho biết link của bạn xuất hiện bao nhiêu lần trong các tính năng AI và tỷ lệ hiển thị so với tổng, cùng số lượt nhấp và CTR từ AI Overviews và AI Mode. Bạn có thể liên kết tài khoản TikTok, Instagram, X, YouTube để xem nội dung đó xuất hiện thế nào trong câu trả lời AI, và một báo cáo gộp Search, Discover, News đang được triển khai dần."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Với phần lớn doanh nghiệp đây là tin tốt: không có mẹo riêng nào phải học thêm. Việc giúp bạn xuất hiện trong câu trả lời AI vẫn là những việc xưa nay vẫn hiệu quả, chỉ cần làm có chủ đích hơn. Viết từ kinh nghiệm của chính mình, minh hoạ bằng hình ảnh hoặc video, và đừng để những nơi khách hàng bàn về bạn bị bỏ trống.",
+      "Thay đổi thực tế nằm ở đo lường. Khi Search Console đã tách riêng lượt hiển thị và lượt nhấp từ AI, bạn biết chủ đề nào mình đang có mặt và chủ đề nào còn thiếu. Biến dữ liệu đó thành danh sách trang cần viết hoặc sửa mỗi tuần chính là việc một SEO agent làm tốt, còn người duyệt quyết định cái gì được đăng."
+    ]
+  }
+}

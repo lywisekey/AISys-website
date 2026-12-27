@@ -1,0 +1,79 @@
+{
+  "slug": "aws-self-correcting-text-to-sql-agent",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "ai-agents",
+  "source": {
+    "name": "AWS Machine Learning Blog",
+    "title": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+    "author": "Gautam Kottur",
+    "date": "2026-12-22"
+  },
+  "en": {
+    "title": "Asking your database in plain language: lessons from AWS's Text-to-SQL agent",
+    "description": "AWS built a Text-to-SQL agent that fixes its own failed queries and caches repeat questions. What worked, what didn't, and what it teaches about AI agents.",
+    "intro": "Letting staff ask a database questions in plain language is one of the most requested AI use cases, and one of the hardest to run reliably. An AWS post walks through a complete, deployable Text-to-SQL agent and, more usefully, reports what went wrong while building it. The lessons apply well beyond AWS.",
+    "sections": [
+      {
+        "heading": "What the agent does",
+        "body": [
+          "The agent reads table descriptions from a knowledge base, writes SQL, runs it and answers in plain English. It works against Redshift, PostgreSQL, MySQL and Snowflake through one connector interface, and its instructions forbid DELETE, DROP, INSERT, UPDATE and ALTER statements and add a row limit by default.",
+          "When a query fails, it does not simply retry. It classifies the error as syntax, schema mismatch, invalid filter or timeout, then writes a new query using the failed SQL, the error type and a correction hint, up to three times.",
+          "The post stresses that answer quality depends on the table metadata: the CREATE TABLE statement, a plain-language description of each column, a few sample values, and a glossary that maps business terms such as \"total exposure\" to the right SQL."
+        ]
+      },
+      {
+        "heading": "Caching is harder than it looks",
+        "body": [
+          "Analysts ask the same questions in different words, so the agent caches answers. The team found that a single similarity threshold cannot be set safely. Real paraphrases scored lower than traps like \"inactive\" versus \"active\" or \"bottom 10\" versus \"top 10\", where one word flips the answer.",
+          "The fix is two stages. A loose vector search finds candidates, then a small, cheap model answers one yes or no question: would the same SQL answer both? On their labeled set this gave a 77% hit rate with zero wrong answers, where any single threshold either missed paraphrases or served wrong results."
+        ]
+      },
+      {
+        "heading": "The speedup came from design, not infrastructure",
+        "body": [
+          "In an early version the cache found every repeated question, yet answers were no faster. The model still received the cached data and wrote a full reply, and that writing was the slow part. Only when the agent checked the cache before calling the model, and returned stored answers directly, did repeat questions drop from about 14 seconds to about 170 ms.",
+          "The authors are candid about limits: eight test questions, all answered correctly, is a demonstration rather than proof. The cache also runs on an always-on cluster, so it only saves money once enough questions repeat."
+        ]
+      }
+    ],
+    "takeaway": [
+      "The most valuable part of this post is the honesty. A component that looked fully working gave no benefit until the agent's flow was changed, and the obvious design for caching would have served wrong numbers to analysts. Both problems only show up when you measure end to end on realistic questions.",
+      "That is how we approach agents that work inside company systems: read-only access by default, metadata written with the people who own the data, a test set of real questions, and someone checking the results before the agent is trusted with daily work. A demo that answers eight questions well is a starting point, not a finished system."
+    ]
+  },
+  "vi": {
+    "title": "Hỏi cơ sở dữ liệu bằng tiếng thường: bài học từ agent Text-to-SQL của AWS",
+    "description": "AWS dựng agent Text-to-SQL tự sửa câu truy vấn lỗi và lưu đệm câu hỏi lặp lại. Cái gì hiệu quả, cái gì không, và bài học cho việc triển khai AI agent.",
+    "intro": "Cho nhân viên hỏi cơ sở dữ liệu bằng ngôn ngữ thường là một trong những nhu cầu AI được nhắc tới nhiều nhất, và cũng thuộc loại khó vận hành ổn định nhất. Một bài viết của AWS trình bày trọn vẹn một agent Text-to-SQL có thể triển khai ngay, và quan trọng hơn, kể lại những chỗ sai trong lúc xây dựng. Các bài học này đúng cả khi bạn không dùng AWS.",
+    "sections": [
+      {
+        "heading": "Agent làm được gì",
+        "body": [
+          "Agent đọc mô tả bảng từ một knowledge base, viết câu SQL, chạy và trả lời bằng tiếng thường. Nó làm việc với Redshift, PostgreSQL, MySQL và Snowflake qua cùng một giao diện kết nối. Chỉ dẫn hệ thống cấm các lệnh DELETE, DROP, INSERT, UPDATE, ALTER và mặc định thêm giới hạn số dòng.",
+          "Khi câu truy vấn lỗi, agent không chạy lại y nguyên. Nó phân loại lỗi thành sai cú pháp, sai cấu trúc bảng, điều kiện lọc không hợp lệ hoặc quá thời gian, rồi viết câu mới dựa trên câu SQL lỗi, loại lỗi và gợi ý sửa, tối đa ba lần.",
+          "Bài viết nhấn mạnh chất lượng câu trả lời phụ thuộc vào metadata của bảng: câu lệnh CREATE TABLE, mô tả từng cột bằng ngôn ngữ nghiệp vụ, vài giá trị mẫu, và bảng thuật ngữ nối các cụm như \"tổng dư nợ rủi ro\" với đúng câu SQL."
+        ]
+      },
+      {
+        "heading": "Lưu đệm khó hơn tưởng",
+        "body": [
+          "Người dùng hỏi cùng một ý bằng nhiều cách diễn đạt, nên agent lưu đệm câu trả lời. Nhóm tác giả nhận ra không thể đặt một ngưỡng tương đồng duy nhất mà vẫn an toàn. Những câu diễn đạt lại thật sự có điểm thấp hơn các câu bẫy như \"không hoạt động\" với \"đang hoạt động\", hay \"10 thấp nhất\" với \"10 cao nhất\", nơi chỉ một chữ làm đổi hẳn kết quả.",
+          "Cách giải là chia hai bước. Tìm kiếm vector với ngưỡng lỏng để lấy ứng viên, rồi một model nhỏ, rẻ trả lời đúng một câu có hoặc không: cùng một câu SQL có trả lời được cả hai câu hỏi không? Trên tập kiểm thử có gán nhãn, cách này đạt 77% lượt trúng mà không trả sai lần nào, trong khi mọi ngưỡng đơn lẻ hoặc bỏ sót câu diễn đạt lại, hoặc trả về kết quả sai."
+        ]
+      },
+      {
+        "heading": "Nhanh hơn nhờ thiết kế, không nhờ hạ tầng",
+        "body": [
+          "Ở phiên bản đầu, bộ đệm tìm thấy mọi câu hỏi lặp lại nhưng câu trả lời không nhanh hơn. Model vẫn nhận dữ liệu từ bộ đệm rồi viết lại câu trả lời đầy đủ, và chính bước viết đó mới chậm. Chỉ khi agent kiểm tra bộ đệm trước khi gọi model và trả thẳng câu trả lời đã lưu, câu hỏi lặp lại mới giảm từ khoảng 14 giây xuống khoảng 170 ms.",
+          "Tác giả thẳng thắn về giới hạn: tám câu hỏi kiểm thử, trả lời đúng cả tám, chỉ là minh hoạ chứ chưa phải bằng chứng. Bộ đệm cũng chạy trên cụm máy luôn bật, nên chỉ tiết kiệm được tiền khi đủ nhiều câu hỏi lặp lại."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Giá trị lớn nhất của bài này là sự trung thực. Một thành phần trông như đã chạy hoàn chỉnh lại không mang lại lợi ích gì cho tới khi luồng xử lý của agent được sửa, và cách lưu đệm hiển nhiên nhất suýt đưa số liệu sai cho người dùng. Cả hai vấn đề chỉ lộ ra khi đo từ đầu đến cuối bằng câu hỏi thực tế.",
+      "Đó cũng là cách chúng tôi làm với agent chạy bên trong hệ thống doanh nghiệp: mặc định chỉ được đọc, metadata viết cùng người nắm dữ liệu, có bộ câu hỏi thật để kiểm thử, và có người kiểm tra kết quả trước khi giao việc hằng ngày cho agent. Một bản demo trả lời tốt tám câu hỏi là điểm khởi đầu, chưa phải hệ thống hoàn chỉnh."
+    ]
+  }
+}
