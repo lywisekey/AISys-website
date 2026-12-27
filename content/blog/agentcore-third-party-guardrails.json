@@ -44,10 +44,10 @@
     ]
   },
   "vi": {
-    "title": "Guardrail cho agent đặt tại gateway: AWS AgentCore làm đúng ở điểm nào",
+    "title": "Đặt guardrail cho agent tại gateway: AWS AgentCore làm đúng ở điểm nào",
     "metaTitle": "Guardrail cho agent tại gateway: bài học AgentCore",
-    "description": "AWS AgentCore cho chạy guardrail cho agent của bên thứ ba ngay tại gateway, tách kiểm soát bảo mật khỏi agent. Cách hoạt động và ý nghĩa với AI agent.",
-    "intro": "Phần lớn doanh nghiệp triển khai AI agent đều phải gắn bộ lọc prompt injection hay rò rỉ dữ liệu vào từng agent riêng lẻ. Bài viết của AWS về guardrail cho agent của bên thứ ba trong Amazon Bedrock AgentCore, nay đã chính thức phát hành, mô tả một thiết kế khác: đặt kiểm soát ở một chỗ, đứng trước mọi agent, và để quyết định cuối cùng mang tính tất định.",
+    "description": "AWS AgentCore cho phép đặt guardrail của bên thứ ba ngay tại gateway, tách kiểm soát bảo mật khỏi agent. Cách hoạt động và ý nghĩa với AI agent.",
+    "intro": "Phần lớn doanh nghiệp triển khai AI agent đều phải gắn bộ lọc prompt injection hay rò rỉ dữ liệu vào từng agent riêng lẻ. Bài viết của AWS về việc dùng guardrail của bên thứ ba cho agent trong Amazon Bedrock AgentCore, nay đã chính thức phát hành, mô tả một thiết kế khác: đặt kiểm soát ở một chỗ, đứng trước mọi agent, và để quyết định cuối cùng mang tính tất định.",
     "sections": [
       {
         "heading": "Một điểm thực thi duy nhất tại gateway",
