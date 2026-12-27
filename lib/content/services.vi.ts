@@ -148,9 +148,9 @@ export const pillars: Pillar[] = [
     slug: "software-factory",
     summary: "Agent làm phần lớn khối lượng, kỹ sư chịu trách nhiệm chất lượng. Từ yêu cầu, thiết kế, lập trình tới kiểm thử và triển khai, ngay trên repo của bạn.",
     sceneTitle: "Một tính năng đi từ yêu cầu tới môi trường thử",
-    headline: "Dịch vụ phát triển AI software factory: phần mềm AI-native bởi đội kỹ sư AISys và AI Agent",
+    headline: "Nhà máy phần mềm AI: AI Agent làm phần mềm, kỹ sư AISys chịu trách nhiệm chất lượng",
     intro:
-      "Software Factory là AI software factory (nhà máy phần mềm AI) của AISys, lõi sản xuất phần mềm AI-native của công ty phát triển phần mềm AI (AI software development company). Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
+      "Software Factory là nhà máy phần mềm AI (AI software factory) của AISys, nơi mọi sản phẩm của công ty phát triển phần mềm AI này được làm ra. Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
     cta: "Nói chuyện với kỹ sư",
     ctaNote: "Mô tả sản phẩm hoặc hệ thống bạn cần. Chúng tôi dựng đội agent, chạy thử một đợt việc đầu tiên để bạn thấy tốc độ và chất lượng trước khi cam kết.",
     includes: ["Đội AI Agent theo vai trò", "Phát triển phần mềm", "QA & review tự động", "Cloud & DevOps", "Tư vấn kiến trúc"],
