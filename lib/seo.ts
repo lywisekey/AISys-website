@@ -96,12 +96,12 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   },
   "software-factory": {
     title: {
-      en: "Software Factory: AI-Native Software Delivery | AISys",
-      vi: "Software Factory: Nhà máy phần mềm AI-native | AISys",
+      en: "AI Software Factory: AI-Native Software Delivery | AISys",
+      vi: "AI Software Factory: Nhà máy phần mềm AI-native | AISys",
     },
     description: {
-      en: "AI software development company: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers at every step.",
-      vi: "Công ty phát triển phần mềm AI: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
+      en: "AI software factory: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers at every step.",
+      vi: "AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
     },
   },
   "ai-security": {
@@ -114,6 +114,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Dịch vụ pentest AI và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
+  // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
   "ai-seo": {
     title: {
