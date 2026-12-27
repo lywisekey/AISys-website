@@ -8,6 +8,7 @@ import { products, type ProductSlug } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { formatFeedDate } from "./date";
 import { FeedCard, TopicChip } from "./FeedCard";
+import { variantsByTopic } from "./TopicVisual";
 
 type Filter = "all" | ProductSlug;
 
@@ -123,7 +124,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
         <>
           {featured.length > 0 && (
             <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {featured.map((it, i) => (
+              {featured.map((it, i, all) => (
                 <div
                   key={it.id}
                   className={cn(
@@ -131,7 +132,7 @@ export function BlogFeed({ items }: { items: FeedItem[] }) {
                     i === 2 && "md:col-span-2 lg:col-span-1",
                   )}
                 >
-                  <FeedCard item={it} />
+                  <FeedCard item={it} variant={variantsByTopic(all)[i]} />
                 </div>
               ))}
             </div>

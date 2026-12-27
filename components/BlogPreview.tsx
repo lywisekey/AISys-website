@@ -8,6 +8,7 @@ import { localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { variantsByTopic } from "@/components/blog/TopicVisual";
 
 const T = {
   en: {
@@ -47,9 +48,9 @@ export async function BlogPreview() {
         </Reveal>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((it, i) => (
+          {items.map((it, i, all) => (
             <Reveal key={it.id} delay={i * 0.08} className={cn("flex", i === 2 && "md:col-span-2 lg:col-span-1")}>
-              <FeedCard item={it} />
+              <FeedCard item={it} variant={variantsByTopic(all)[i]} />
             </Reveal>
           ))}
         </div>

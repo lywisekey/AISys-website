@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { SiteFooter } from "@/components/FooterCTA";
 import { formatFeedDate } from "@/components/blog/date";
 import { TopicChip } from "@/components/blog/FeedCard";
-import { TopicVisual } from "@/components/blog/TopicVisual";
+import { PostVisual } from "@/components/blog/TopicVisual";
 import { BookingLink, Container } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
 import { alternatesFor, localizePath, ogLocale, type Locale } from "@/lib/i18n";
@@ -167,7 +167,7 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
             </header>
 
             <div className="relative mt-10 h-48 overflow-hidden rounded-2xl border border-line sm:h-64">
-              <TopicVisual topic={post.topic} />
+              <PostVisual slug={post.slug} topic={post.topic} />
             </div>
 
             <article className="mt-12 text-[17px] leading-[1.75] text-muted">

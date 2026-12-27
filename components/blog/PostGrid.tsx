@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { formatFeedDate } from "@/components/blog/date";
 import { TopicChip } from "@/components/blog/FeedCard";
-import { TopicVisual } from "@/components/blog/TopicVisual";
+import { PostVisual } from "@/components/blog/TopicVisual";
 import { localizePath, type Locale } from "@/lib/i18n";
 import { postDate, readingMinutes, type Post } from "@/lib/posts";
 import { routes } from "@/lib/site";
@@ -17,7 +17,7 @@ export function PostGrid({ posts, lang }: { posts: Post[]; lang: Locale }) {
           <li key={p.slug}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
               <div className="relative h-36 overflow-hidden border-b border-line">
-                <TopicVisual topic={p.topic} />
+                <PostVisual slug={p.slug} topic={p.topic} />
                 {p.status === "draft" && (
                   <span className="absolute left-3 top-3 rounded-full bg-amber-500 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-black">
                     draft

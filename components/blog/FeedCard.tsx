@@ -20,7 +20,7 @@ export function TopicChip({ topic }: { topic: FeedItem["topic"] }) {
 }
 
 /** Thẻ bài viết lớn (có minh hoạ), mở bài gốc ở tab mới. */
-export function FeedCard({ item }: { item: FeedItem }) {
+export function FeedCard({ item, variant = 0 }: { item: FeedItem; variant?: number }) {
   const lang = useLang();
   return (
     <motion.article
@@ -29,7 +29,7 @@ export function FeedCard({ item }: { item: FeedItem }) {
       className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong"
     >
       <div className="relative h-36 overflow-hidden border-b border-line">
-        <TopicVisual topic={item.topic} />
+        <TopicVisual topic={item.topic} variant={variant} />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs">
