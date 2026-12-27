@@ -14,14 +14,22 @@ import { cn } from "@/lib/utils";
 
 const T = {
   en: {
-    title: "Working with AISys: projects or a dedicated AI engineering team",
+    title: "Dedicated AI engineering team: hire LLM engineers monthly, or scope a project",
     description:
-      "Start small and pay for a clearly defined scope: a fixed-scope project, or a dedicated AI engineering team that joins yours by the month. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
+      "Hire LLM engineers monthly as a dedicated AI engineering team that joins yours (minimum 3 months), or start small with a fixed-scope project and pay for a clearly defined scope. One 60-minute call tells us whether we're a fit; then pick the way of working that suits your team and budget.",
     book: "Book a 60-minute call",
     seeSolutions: "See the 4 solutions",
     modelsTitle: "Three ways to work together",
     modelsLead: "No fixed packages; we quote by scope. You can start with discovery and decide later between a full project or adding engineers to your team.",
     popular: "Most popular",
+    costTitle: "AI agent development cost: how we work it out",
+    costLead: "There is no fixed price list; we quote by scope. What you pay for depends on how far you have got and which way of working you choose.",
+    costItems: [
+      { title: "Discovery first", description: "1–2 weeks reviewing your data and systems and assessing feasibility and risk. It ends with a proposed architecture, a delivery plan and a fixed quote for the next phase." },
+      { title: "Fixed-scope project", description: "Scope, milestones and cost are agreed up front, with no hidden extras. After the first 60-minute session, the proposal and quote arrive within 5 working days." },
+      { title: "Monthly engineers", description: "CV, LLM or MLOps engineers working full-time in your repo and sprints, with a minimum 3-month commitment." },
+      { title: "AI model usage", description: "Model costs are tracked per agent and per project with budget caps, so there are no surprise charges." },
+    ],
     startTitle: "Not sure where to start?",
     startLead: "Pick the problem that sounds most like yours. Each one leads to the right solution, with a detailed description and a walkthrough of how it works.",
     fitTitle: "15 minutes to know if we're a fit",
@@ -29,14 +37,22 @@ const T = {
     processLead: "From the first 60-minute call to handover. This applies to every solution; the technical steps for each one are on its own page.",
   },
   vi: {
-    title: "Làm việc với AISys: dự án trọn gói hoặc đội kỹ sư AI riêng",
+    title: "Đội kỹ sư AI riêng: thuê kỹ sư LLM theo tháng, hoặc làm dự án trọn gói",
     description:
-      "Bắt đầu nhỏ, trả tiền theo phạm vi rõ ràng: một dự án trọn gói, hoặc đội kỹ sư AI riêng tham gia đội bạn theo tháng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
+      "Thuê kỹ sư LLM theo tháng thành đội kỹ sư AI riêng tham gia đội bạn (tối thiểu 3 tháng), hoặc bắt đầu nhỏ với một dự án trọn gói, trả tiền theo phạm vi rõ ràng. Một buổi 60 phút để biết có hợp nhau không, sau đó chọn cách hợp tác phù hợp với đội và ngân sách của bạn.",
     book: "Liên hệ đặt buổi 60 phút",
     seeSolutions: "Xem 4 giải pháp",
     modelsTitle: "Ba cách hợp tác",
     modelsLead: "Không có gói cố định, báo giá theo phạm vi. Bạn có thể bắt đầu bằng khảo sát rồi mới quyết định làm trọn gói hay ghép kỹ sư vào đội.",
     popular: "Phổ biến nhất",
+    costTitle: "Chi phí phát triển AI agent: chúng tôi tính thế nào",
+    costLead: "Không có bảng giá cố định, chúng tôi báo giá theo phạm vi. Bạn trả cho phần nào tuỳ vào việc bạn đang ở bước nào và chọn cách hợp tác nào.",
+    costItems: [
+      { title: "Khảo sát trước", description: "1–2 tuần rà soát dữ liệu và hệ thống, đánh giá tính khả thi và rủi ro. Kết thúc bằng đề xuất kiến trúc, kế hoạch triển khai và báo giá cố định cho giai đoạn tiếp theo." },
+      { title: "Dự án trọn gói", description: "Phạm vi, mốc bàn giao và chi phí được chốt từ đầu, không phát sinh ngầm. Sau buổi 60 phút đầu tiên, đề xuất và báo giá được gửi trong 5 ngày làm việc." },
+      { title: "Kỹ sư theo tháng", description: "Kỹ sư CV, LLM hoặc MLOps làm toàn thời gian trên repo và sprint của bạn, cam kết tối thiểu 3 tháng." },
+      { title: "Chi phí model AI", description: "Được theo dõi theo từng agent và từng dự án, có ngân sách giới hạn, nên không có khoản phát sinh bất ngờ." },
+    ],
     startTitle: "Chưa biết bắt đầu từ đâu?",
     startLead: "Chọn vấn đề giống bạn nhất. Mỗi vấn đề dẫn tới đúng giải pháp, nơi có mô tả chi tiết và mô phỏng cách nó vận hành.",
     fitTitle: "15 phút là biết có hợp nhau không",
@@ -114,6 +130,26 @@ export default async function ServicesPage() {
                   <BookingLink topic={e.name} className={cn(e.featured ? buttonStyles.primary : buttonStyles.secondary, "w-full")}>{e.cta}</BookingLink>
                 </div>
               </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── Cost ───────── */}
+      {/* TO CONFIRM: khoảng giá thật (khảo sát, dự án trọn gói, kỹ sư theo tháng), đơn vị tiền tệ và ai trả phí model AI — repo chưa có con số nào nên mục này chỉ giải thích cách báo giá. */}
+      <section className="mt-28">
+        <Reveal className="max-w-2xl">
+          <H2>{t.costTitle}</H2>
+          <Lead
+            text={t.costLead}
+            className="mt-4 text-[15px] leading-relaxed"
+          />
+        </Reveal>
+        <div className="mt-10 grid gap-x-10 sm:grid-cols-2">
+          {t.costItems.map((c) => (
+            <Reveal key={c.title} className="border-t border-line pb-8 pt-5">
+              <h3 className="font-medium text-fg">{c.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.description}</p>
             </Reveal>
           ))}
         </div>

@@ -30,14 +30,15 @@ export const pageMeta = {
     },
   },
   // TO CONFIRM: từ khoá "offshore AI engineers Vietnam" cần xác nhận đội kỹ sư làm việc từ Việt Nam, có nhận khách nước ngoài theo mô hình offshore không (múi giờ, hợp đồng, thị trường phục vụ). Repo chỉ có dấu hiệu gián tiếp (tên miền .vn, Luật bảo vệ dữ liệu cá nhân của Việt Nam trong trang Privacy) nên chưa đưa "offshore"/"Vietnam" vào nội dung.
+  // TO CONFIRM: "dedicated AI engineering team Vietnam" — đội kỹ sư làm việc ở đâu, múi giờ nào, trùng giờ làm việc với khách ra sao. Trang công ty ghi địa chỉ Linkosys ở Mỹ, không ghi vị trí đội kỹ sư, nên chưa đưa "Vietnam" vào nội dung.
   services: {
     title: {
-      en: "Work with AISys: Projects or a Dedicated AI Engineering Team",
-      vi: "Làm việc với AISys: Dự án trọn gói hoặc đội kỹ sư AI riêng",
+      en: "Dedicated AI Engineering Team: Hire LLM Engineers | AISys",
+      vi: "Đội kỹ sư AI riêng: Thuê kỹ sư LLM theo tháng | AISys",
     },
     description: {
-      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or a dedicated AI engineering team by the month, quoted by scope.",
-      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc đội kỹ sư AI riêng theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến bàn giao.",
+      en: "Hire LLM engineers monthly as a dedicated AI engineering team, or take a fixed-scope project. See how AI agent development cost is quoted.",
+      vi: "Thuê kỹ sư LLM theo tháng thành đội kỹ sư AI riêng, hoặc làm dự án trọn gói. Xem cách tính chi phí phát triển AI agent và báo giá theo phạm vi.",
     },
   },
   about: {
