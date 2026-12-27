@@ -14,10 +14,28 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=(), payment=()" },
-          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           // CSP tối thiểu, chỉ gồm các chỉ thị không làm hỏng script inline của Next / theme.
           // TO CONFIRM: siết thêm script-src/style-src (cần nonce) sau khi thử ở chế độ Report-Only.
+          // TO CONFIRM: HSTS includeSubDomains buộc MỌI subdomain của aisys.vn phải chạy HTTPS; xác nhận trước khi deploy. Chưa thêm "preload".
           { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'" },
+          // CSP đầy đủ ở chế độ Report-Only: chỉ báo vi phạm (xem ở DevTools Console), không chặn. Cho phép inline vì Next/theme/GA dùng script inline.
+          // TO CONFIRM: endpoint nhận báo cáo (report-uri/report-to) và theo dõi vi phạm một thời gian trước khi chuyển sang enforce (nên dùng nonce).
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data:",
+              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'self'",
+              "form-action 'self'",
+            ].join("; "),
+          },
         ],
       },
     ];
