@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // next/image: ưu tiên AVIF, WebP làm dự phòng (mặc định chỉ có WebP).
+  images: { formats: ["image/avif", "image/webp"] },
   // Security headers giữ nguyên từ site cũ (vercel.json)
   async headers() {
     return [

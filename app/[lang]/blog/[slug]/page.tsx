@@ -126,9 +126,11 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
   const b = post[lang];
   const product = getProduct(post.topic);
   const href = (p: string) => localizePath(lang, p);
+  // Bài cùng chủ đề trước, rồi tới bài mới nhất: tăng liên kết nội bộ giữa các bài.
   const others = getPosts()
     .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+    .sort((a, c) => Number(c.topic === post.topic) - Number(a.topic === post.topic))
+    .slice(0, 5);
   const crumbs = [
     { name: crumbNames.blog[lang], path: routes.blog },
     { name: b.title, path: routes.post(post.slug) },
