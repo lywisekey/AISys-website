@@ -31,7 +31,7 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --fg: #fafafa;
   --muted: #a1a1aa;
-  --subtle: #71717a;
+  --subtle: #8b8b94; /* ≥5.4:1 trên bg/surface/surface-2 (WCAG AA) */
   /* Indigo theo logo AISYS (#6761E9) */
   --accent: #6761e9;
   --accent-soft: #8b87f5;
@@ -52,7 +52,7 @@
   --line-strong: rgba(9, 9, 11, 0.18);
   --fg: #09090b;
   --muted: #52525b;
-  --subtle: #71717a;
+  --subtle: #63636b; /* ≥5.4:1 trên bg/surface/surface-2 (WCAG AA) */
   --accent: #6761e9;
   --accent-soft: #5a54dd;
   --violet: #7c3aed;

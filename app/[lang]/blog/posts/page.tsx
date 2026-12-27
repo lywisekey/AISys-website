@@ -16,7 +16,7 @@ const T = {
     title: "All posts from the AISys team",
     description:
       "Our summaries of the AI news that matters for businesses, with what each one means in practice. Every post credits and links to the original article.",
-    meta: "AISys Blog: All Posts on AI Agents, Security and SEO | AISys",
+    meta: "All AISys Posts: AI Agents, Security, SEO | AISys",
     metaDesc: "Every AISys post on AI agents, software development, AI security and SEO: a plain summary of the news plus our view, with a link to the original.",
   },
   vi: {
@@ -25,7 +25,7 @@ const T = {
     title: "Tất cả bài viết của AISys",
     description:
       "Tóm tắt những tin AI đáng chú ý với doanh nghiệp, kèm nhận định thực tế của AISys. Mỗi bài đều ghi nguồn và dẫn link tới bài gốc.",
-    meta: "Blog AISys: Tất cả bài về AI Agent, Bảo mật AI và SEO | AISys",
+    meta: "Mọi bài của AISys: Agent, Bảo mật AI, SEO | AISys",
     metaDesc: "Toàn bộ bài viết của AISys về AI agent, phát triển phần mềm, bảo mật AI và SEO: tóm tắt dễ hiểu kèm nhận định, có link tới bài gốc.",
   },
 };

@@ -49,10 +49,12 @@ export const pageMeta = {
       vi: "AISys là công ty dịch vụ AI thành lập năm 2020, tập trung vào thị giác máy tính và AI agent. Đội kỹ sư in-house, trao đổi trực tiếp, không qua trung gian.",
     },
   },
+  // /blog = trang tổng hợp: bài của AISys (nổi bật) + danh sách bài đọc từ nguồn ngoài.
+  // /blog/posts = kho lưu trữ toàn bộ bài của AISys (tìm kiếm, lọc, phân trang). Title/description hai trang phải khác nhau.
   blog: {
     title: {
-      en: "AI Blog: Fresh Posts on Agents, Security, SEO | AISys",
-      vi: "Blog AI: Bài mới về Agent, Bảo mật AI và SEO | AISys",
+      en: "AI Blog: Reading List on Agents, Security and SEO | AISys",
+      vi: "Blog AI: Danh sách bài đọc về Agent, Bảo mật, SEO | AISys",
     },
     description: {
       en: "Fresh posts on AI agents, software development, AI security and SEO, collected from OpenAI, Google, Hugging Face, GitHub, OWASP and other trusted sources.",
