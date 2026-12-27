@@ -110,8 +110,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI agent security testing and LLM red teaming for chatbots and agents, plus AI pentesting for web apps and APIs. A human approves risky commands.",
-      vi: "Kiểm thử bảo mật AI agent và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
+      en: "LLM red teaming and AI agent security testing against the OWASP Top 10 for LLM, plus AI penetration testing for web apps and APIs, with human approval.",
+      vi: "Red teaming LLM và kiểm thử bảo mật AI agent theo OWASP Top 10 cho LLM trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
