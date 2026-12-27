@@ -103,8 +103,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Nhà máy phần mềm AI: Agent làm, kỹ sư nghiệm thu | AISys",
     },
     description: {
-      en: "An AI software factory: AI coding agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers review and sign off each step.",
-      vi: "Nhà máy phần mềm AI: đội AI Agent (CTO, BA, Dev, QA, DevOps) viết code ngay trên GitHub của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
+      en: "AI software factory development service: AI coding agents work in your new or existing GitHub codebase; AISys engineers review and sign off each step.",
+      vi: "Dịch vụ nhà máy phần mềm AI: AI Agent viết code trên codebase GitHub mới hoặc sẵn có của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
   // TO CONFIRM: "AI penetration testing services" — mẫu báo cáo đã ẩn dữ liệu nhạy cảm và chứng chỉ thật của kỹ sư/công ty (nếu có). Repo không có nên trang chưa đăng mẫu và chưa nêu chứng chỉ nào.

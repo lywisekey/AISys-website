@@ -160,7 +160,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một tính năng đi từ yêu cầu tới môi trường thử",
     headline: "Nhà máy phần mềm AI: đội AI Agent làm phần mềm cho bạn",
     intro:
-      "Software Factory là nhà máy phần mềm AI (AI software factory) của AISys, nơi mọi sản phẩm của công ty phát triển phần mềm AI này được làm ra. Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
+      "Software Factory là dịch vụ nhà máy phần mềm AI (AI software factory development service) của AISys, và cũng là nơi mọi sản phẩm của công ty phát triển phần mềm AI này được làm ra. Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
     cta: "Nói chuyện với kỹ sư",
     ctaNote: "Mô tả sản phẩm hoặc hệ thống bạn cần. Chúng tôi dựng đội agent, chạy thử một đợt việc đầu tiên để bạn thấy tốc độ và chất lượng trước khi cam kết.",
     includes: ["Đội AI Agent theo vai trò", "Phát triển phần mềm", "QA & review tự động", "Cloud & DevOps", "Tư vấn kiến trúc"],
@@ -248,6 +248,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "Nhà máy phần mềm AI (AI software factory) là gì?",
+        a: "Là cách làm phần mềm trong đó một đội AI Agent chia vai làm phần lớn khối lượng, còn con người đặt mục tiêu và nghiệm thu kết quả. Ở AISys, các agent như CTO, BA, Backend, Frontend, QA, Reviewer và DevOps làm việc trên repo GitHub của bạn, mỗi việc là một task có mã, có bình luận và bằng chứng, còn kỹ sư AISys duyệt quyết định quan trọng và nghiệm thu từng đợt.",
+      },
+      {
         q: "AI Agent thay thế được lập trình viên không?",
         a: "Không hoàn toàn, và chúng tôi không bán điều đó. Agent làm phần lớn khối lượng: viết code, test, review, deploy. Kỹ sư AISys đặt mục tiêu, quyết định kiến trúc, duyệt những thay đổi quan trọng và chịu trách nhiệm về chất lượng sản phẩm bàn giao.",
       },
@@ -263,8 +267,9 @@ export const pillars: Pillar[] = [
         q: "Chi phí tính thế nào?",
         a: "Báo giá theo phạm vi sau bước khảo sát. Chi phí model AI được theo dõi theo từng agent và dự án, có ngân sách giới hạn, nên không có khoản phát sinh bất ngờ.",
       },
+      // TO CONFIRM: bài kinh nghiệm thực tế về codebase sẵn có — xem ghi chú ở services.en.ts.
       {
-        q: "Đội agent có làm được trên codebase sẵn có không?",
+        q: "AI coding agent có làm được trên codebase sẵn có, có người review không?",
         a: "Có. Bước đầu, agent đọc repo và viết lại kiến trúc, quy ước thành tài liệu trong repo. Từ đó mỗi task đều bám theo quy ước sẵn có, và mọi thay đổi đi qua pull request để đội bạn review như bình thường.",
       },
     ],

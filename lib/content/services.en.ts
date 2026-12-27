@@ -155,7 +155,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "A feature goes from request to staging",
     headline: "An AI software factory: a team of AI agents that builds your software",
     intro:
-      "Software Factory is the AI software factory behind everything AISys builds as an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
+      "Software Factory is our AI software factory development service, and the same factory is behind everything AISys builds as an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
     cta: "Talk to an engineer",
     ctaNote: "Describe the product or system you need. We set up the agent team and run a first batch of work so you can see the speed and quality before committing.",
     includes: ["Role-based AI agent team", "Software development", "Automated QA & review", "Cloud & DevOps", "Architecture consulting"],
@@ -254,6 +254,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "What is an AI software factory?",
+        a: "A way of building software where a team of AI agents with distinct roles does most of the production work, while people set the goals and accept the result. At AISys, agents such as CTO, BA, Backend, Frontend, QA, Reviewer and DevOps work in your GitHub repo, every piece of work is a numbered task with comments and evidence, and AISys engineers approve key decisions and sign off each batch.",
+      },
+      {
         q: "Can AI agents replace developers?",
         a: "Not entirely, and we don't sell that. Agents do most of the volume: writing code, testing, reviewing, deploying. AISys engineers set the goals, make architecture decisions, approve key changes and are accountable for the quality of what we deliver.",
       },
@@ -269,8 +273,9 @@ export const pillars: Pillar[] = [
         q: "How is pricing worked out?",
         a: "We quote by scope after a discovery step. AI model costs are tracked per agent and per project with budget caps, so there are no surprise charges.",
       },
+      // TO CONFIRM: từ khoá "AI coding agents with human review for existing codebase" nên có bài kinh nghiệm thực tế (dự án nào, vấn đề gặp phải, kết quả); repo chưa có câu chuyện thật nên chưa viết bài.
       {
-        q: "Can the agent team work on an existing codebase?",
+        q: "Can AI coding agents work on an existing codebase with human review?",
         a: "Yes. First, agents read the repo and write up its architecture and conventions as documents in the repo. From then on every task follows those conventions, and every change goes through a pull request for your team to review as usual.",
       },
     ],
