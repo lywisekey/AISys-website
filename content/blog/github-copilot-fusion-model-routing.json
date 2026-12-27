@@ -12,6 +12,7 @@
   },
   "en": {
     "title": "Copilot Fusion and the end of picking one model: routing, review effort and guardrails",
+    "metaTitle": "Copilot Fusion: Model Routing and Guardrails",
     "description": "GitHub Copilot Fusion routes each task to one or several models. How the single, cascade and critique patterns work, plus review effort and org controls.",
     "intro": "Choosing a model used to be a decision developers made once and lived with. GitHub's Q&A from Copilot Day explains how Copilot Fusion now makes that choice per task, and adds useful detail on code review effort, automations and the controls engineering leaders get.",
     "sections": [
@@ -44,6 +45,7 @@
   },
   "vi": {
     "title": "Copilot Fusion và chuyện không còn phải chọn một model: định tuyến, mức review và kiểm soát",
+    "metaTitle": "Copilot Fusion: định tuyến model và kiểm soát",
     "description": "GitHub Copilot Fusion chọn một hoặc nhiều model cho từng việc. Cách các mẫu single, cascade, critique hoạt động, kèm mức review code và kiểm soát.",
     "intro": "Chọn model từng là quyết định lập trình viên đưa ra một lần rồi dùng mãi. Phần hỏi đáp từ sự kiện Copilot Day của GitHub giải thích cách Copilot Fusion giờ đưa ra lựa chọn đó cho từng việc, kèm nhiều chi tiết hữu ích về mức độ review code, automation và các công cụ kiểm soát cho lãnh đạo kỹ thuật.",
     "sections": [

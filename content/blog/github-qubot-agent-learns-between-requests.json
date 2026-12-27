@@ -12,6 +12,7 @@
   },
   "en": {
     "title": "How GitHub's analytics agent gets better between requests, not during them",
+    "metaTitle": "How GitHub's Analytics Agent Learns Over Time",
     "description": "GitHub's analytics agent Qubot improves through two background loops: a nightly query library and a weekly log review. What it did and what to copy.",
     "intro": "Most agents are exactly as good on day 100 as on day one. GitHub's post about Qubot, the Copilot-based agent its teams use to query the company data warehouse, describes a practical way around that: let the agent learn in the background, between user requests, through two scheduled loops.",
     "sections": [
@@ -45,6 +46,7 @@
   },
   "vi": {
     "title": "Agent phân tích dữ liệu của GitHub tiến bộ giữa các lần dùng như thế nào",
+    "metaTitle": "Agent phân tích của GitHub học qua từng lần dùng",
     "description": "Qubot, agent phân tích nội bộ của GitHub, tự cải thiện qua hai vòng chạy nền: thư viện truy vấn mỗi đêm và rà log mỗi tuần. Họ làm gì và nên học điều gì.",
     "intro": "Phần lớn agent ở ngày thứ 100 vẫn giỏi đúng bằng ngày đầu tiên. Bài viết của GitHub về Qubot, agent dựa trên Copilot mà các đội của họ dùng để truy vấn kho dữ liệu công ty, mô tả một cách thực tế để vượt qua điều đó: để agent học ở chế độ nền, giữa các lần người dùng hỏi, qua hai vòng chạy theo lịch.",
     "sections": [
