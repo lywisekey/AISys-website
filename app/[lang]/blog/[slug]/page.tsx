@@ -11,7 +11,8 @@ import { BookingLink, Container } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
 import { alternatesFor, localizePath, ogLocale, type Locale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { breadcrumbJsonLd, crumbNames } from "@/lib/jsonld";
+import { getCompany } from "@/lib/content";
+import { breadcrumbJsonLd, crumbNames, orgRef, personJsonLd } from "@/lib/jsonld";
 import { getPost, getPosts, postDate, readingMinutes, type Post } from "@/lib/posts";
 import { getProduct, routes, siteConfig } from "@/lib/site";
 
@@ -37,6 +38,7 @@ const T = {
     learn: "Learn more",
     contact: "Talk to an engineer",
     more: "More from the blog",
+    by: "By",
   },
   vi: {
     back: "Tất cả bài viết",
@@ -53,6 +55,7 @@ const T = {
     learn: "Tìm hiểu thêm",
     contact: "Trao đổi với kỹ sư",
     more: "Bài viết khác",
+    by: "Tác giả",
   },
 };
 
@@ -80,6 +83,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
 
 function articleJsonLd(post: Post, lang: Locale) {
   const b = post[lang];
+  const member = post.author ? getCompany(lang).team.find((m) => m.name === post.author) : undefined;
   const url = `${siteConfig.url}${localizePath(lang, routes.post(post.slug))}`;
   return {
     "@context": "https://schema.org",
@@ -90,8 +94,8 @@ function articleJsonLd(post: Post, lang: Locale) {
     mainEntityOfPage: url,
     inLanguage: lang === "vi" ? "vi-VN" : "en",
     datePublished: postDate(post),
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, logo: `${siteConfig.url}/apple-icon.png` },
+    author: member ? personJsonLd(lang, member) : orgRef(),
+    publisher: { ...orgRef(), logo: `${siteConfig.url}/apple-icon.png` },
     isBasedOn: {
       "@type": "CreativeWork",
       name: post.source.title,
@@ -151,6 +155,17 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-subtle">
                 <TopicChip topic={post.topic} />
                 <time dateTime={postDate(post)}>{formatFeedDate(postDate(post), lang)}</time>
+                {post.author && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      {t.by}{" "}
+                      <Link href={href(routes.about)} className="text-fg underline-offset-4 hover:underline">
+                        {post.author}
+                      </Link>
+                    </span>
+                  </>
+                )}
                 <span aria-hidden>·</span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="size-3.5" /> {t.min(readingMinutes(post, lang))}
