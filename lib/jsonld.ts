@@ -1,6 +1,6 @@
 import { localizePath, type Locale } from "@/lib/i18n";
 import { routes, siteConfig, type Product } from "@/lib/site";
-import { teamPhotos } from "@/lib/media";
+import { teamPhotos, teamProfiles } from "@/lib/media";
 import type { TeamMember } from "@/lib/content/company.vi";
 
 const abs = (lang: Locale, path: string) => {
@@ -19,10 +19,11 @@ export const personId = (name: string) => `${siteConfig.url}${routes.about}#${na
 
 /**
  * Person cho thành viên đội ngũ (dữ liệu từ lib/content/company.*.ts và ảnh ở lib/media.ts).
- * TO CONFIRM: URL hồ sơ cá nhân thật (LinkedIn, GitHub...) của từng người để thêm `sameAs`; repo chưa có.
+ * TO CONFIRM: hồ sơ LinkedIn/GitHub của Dong Man và Tien Hoang để thêm vào teamProfiles (lib/media.ts).
  */
 export function personJsonLd(lang: Locale, m: TeamMember) {
   const photo = teamPhotos[m.name];
+  const profiles = teamProfiles[m.name];
   return {
     "@type": "Person",
     "@id": personId(m.name),
@@ -31,6 +32,7 @@ export function personJsonLd(lang: Locale, m: TeamMember) {
     description: m.bio,
     url: abs(lang, routes.about),
     ...(photo ? { image: `${siteConfig.url}${photo}` } : {}),
+    ...(profiles?.length ? { sameAs: profiles } : {}),
     worksFor: orgRef(),
   };
 }

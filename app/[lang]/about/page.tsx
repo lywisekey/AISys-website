@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { teamPhotos, toolgoLockup } from "@/lib/media";
+import { teamPhotos, teamProfiles, toolgoLockup } from "@/lib/media";
 import { Reveal, SpotlightCard } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
 import { getCompany } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { crumbNames, personJsonLd } from "@/lib/jsonld";
+import { crumbNames, personId, personJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -160,7 +160,8 @@ export default async function AboutPage() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {team.map((m, i) => (
             <Reveal key={m.name} delay={i * 0.08} className="flex">
-              <SpotlightCard className="flex w-full flex-col p-6">
+              {/* id khớp @id của Person schema để link "Bởi …" ở bài blog nhảy tới đúng thẻ */}
+              <SpotlightCard id={personId(m.name).split("#")[1]} className="flex w-full scroll-mt-24 flex-col p-6">
                 <div className="relative flex items-center gap-4">
                   {teamPhotos[m.name] ? (
                     <Image
@@ -181,6 +182,18 @@ export default async function AboutPage() {
                   </div>
                 </div>
                 <p className="relative mt-5 text-sm leading-relaxed text-muted">{m.bio}</p>
+                {teamProfiles[m.name]?.map((url) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="relative mt-4 inline-flex items-center gap-1 self-start text-sm text-fg underline-offset-4 hover:underline"
+                  >
+                    {url.includes("linkedin.com") ? "LinkedIn" : new URL(url).hostname}
+                    <ArrowUpRight className="size-3.5" />
+                  </a>
+                ))}
               </SpotlightCard>
             </Reveal>
           ))}

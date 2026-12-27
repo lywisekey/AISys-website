@@ -12,7 +12,7 @@ import { buttonStyles } from "@/components/ui/styles";
 import { alternatesFor, localizePath, ogLocale, type Locale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { getCompany } from "@/lib/content";
-import { breadcrumbJsonLd, crumbNames, orgRef, personJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, crumbNames, orgRef, personId, personJsonLd } from "@/lib/jsonld";
 import { getPost, getPosts, postDate, readingMinutes, type Post } from "@/lib/posts";
 import { getProduct, routes, siteConfig } from "@/lib/site";
 
@@ -162,7 +162,7 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
                     <span aria-hidden>·</span>
                     <span>
                       {t.by}{" "}
-                      <Link href={href(routes.about)} className="text-fg underline-offset-4 hover:underline">
+                      <Link href={`${href(routes.about)}#${personId(post.author).split("#")[1]}`} className="text-fg underline-offset-4 hover:underline">
                         {post.author}
                       </Link>
                     </span>

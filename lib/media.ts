@@ -8,4 +8,9 @@ export const teamPhotos: Record<string, string> = {
   "Tien Hoang": "/images/team/tien-hoang.webp",
 };
 
+/** Hồ sơ công khai của từng người (đưa vào sameAs của Person và hiện trên trang About). Chỉ thêm link người đó xác nhận. */
+export const teamProfiles: Record<string, string[]> = {
+  "Ly Vu": ["https://www.linkedin.com/in/ly-vu-403025110/"],
+};
+
 export const toolgoLockup = { src: "/images/brand/toolgo-lockup.png", width: 336, height: 90 };
