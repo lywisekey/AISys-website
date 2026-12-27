@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   if (!post) notFound();
   const b = post[lang];
   return {
-    title: { absolute: `${b.metaTitle ?? b.title} | ${siteConfig.name}` },
+    title: { absolute: `${b.metaTitle?.trim() || b.title} | ${siteConfig.name}` },
     description: b.description,
     alternates: alternatesFor(lang, routes.post(slug)),
     openGraph: {

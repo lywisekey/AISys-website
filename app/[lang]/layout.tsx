@@ -4,11 +4,11 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
 import { GA_ID, gaInitScript } from "@/lib/analytics";
-import { alternatesFor, locales, ogLocale } from "@/lib/i18n";
+import { alternatesFor, locales, localizePath, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { websiteJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { routes, siteConfig } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: siteConfig.contactEmail,
-        url: `${siteConfig.url}/contact`,
+        url: siteConfig.url + localizePath(lang, routes.contact),
         availableLanguage: ["English", "Vietnamese"],
       },
     ],

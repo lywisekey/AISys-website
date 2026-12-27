@@ -41,7 +41,7 @@ export async function BlogPreview() {
             <h2 className="mt-4 text-3xl font-semibold tracking-heading text-fg sm:text-4xl">{t.title}</h2>
             <p className="mt-3 text-base leading-relaxed text-muted">{t.sub}</p>
           </div>
-          <Link href={localizePath(lang, routes.blog)} className={cn(buttonStyles.secondary, "group")}>
+          <Link href={localizePath(lang, routes.posts)} className={cn(buttonStyles.secondary, "group")}>
             {t.all}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>

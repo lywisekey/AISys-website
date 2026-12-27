@@ -25,7 +25,7 @@ export const pageMeta = {
       vi: "Giải pháp AI: Agent, Software Factory, Bảo mật, SEO | AISys",
     },
     description: {
-      en: "Four AISys solutions, each one a system running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO, from one in-house team.",
+      en: "Four AISys solutions, each running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO, from one in-house team.",
       vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
     },
   },
@@ -101,7 +101,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
     },
     description: {
       en: "AI software factory development services: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers.",
-      vi: "Dịch vụ phát triển AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
+      vi: "Dịch vụ AI software factory: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
     },
   },
   "ai-security": {
@@ -110,7 +110,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI agent security testing and LLM red teaming for chatbots and agents, plus AI penetration testing services for web apps and APIs. A human approves risky commands.",
+      en: "AI agent security testing and LLM red teaming for chatbots and agents, plus AI pentesting for web apps and APIs. A human approves risky commands.",
       vi: "Kiểm thử bảo mật AI agent và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
@@ -122,7 +122,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "AI SEO agent: Dịch vụ AI SEO làm việc mỗi ngày | AISys",
     },
     description: {
-      en: "An AI SEO agent that finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
+      en: "An AI SEO agent finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
       vi: "Dịch vụ AI SEO agent của AISys: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },

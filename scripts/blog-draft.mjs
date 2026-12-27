@@ -77,8 +77,8 @@ const page = {
 // ---------- 2. Gọi Claude ----------
 const Body = z.object({
   title: z.string().describe("Our own headline, not the original's. 50-75 characters."),
-  metaTitle: z.string().describe("Short title for the <title> tag, at most 52 characters (the site appends ' | AISys')."),
-  description: z.string().describe("Meta description, 120-155 characters."),
+  metaTitle: z.string().min(1).max(52).describe("Short title for the <title> tag, at most 52 characters (the site appends ' | AISys')."),
+  description: z.string().min(120).max(155).describe("Meta description, 120-155 characters."),
   intro: z.string().describe("2-3 sentences: what the original covers and why a business reader should care."),
   sections: z
     .array(z.object({ heading: z.string(), body: z.array(z.string()).describe("1-3 paragraphs") }))

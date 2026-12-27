@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+              "connect-src 'self' https://*.googletagmanager.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com",
               "base-uri 'self'",
               "object-src 'none'",
               "frame-ancestors 'self'",
