@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useHref, useLang } from "@/components/I18nProvider";
 import { buttonStyles } from "@/components/ui/styles";
-import { CONSENT_EVENT, CONSENT_KEY } from "@/lib/analytics";
+import { CONSENT_EVENT, CONSENT_KEY, needsConsent } from "@/lib/analytics";
 import { routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +38,7 @@ function read(): string | null {
   }
 }
 
-/** Banner xin phép analytics. Mở lại được qua sự kiện CONSENT_EVENT (link "Cookie" ở footer). */
+/** Banner xin phép analytics, tự hiện chỉ với khách ở VN và EU/EEA/UK/CH. Mở lại được qua CONSENT_EVENT (link "Cookie" ở footer). */
 export function CookieConsent() {
   const lang = useLang();
   const href = useHref();
@@ -48,7 +48,7 @@ export function CookieConsent() {
   useEffect(() => {
     // Hiện sau một nhịp để không chen vào lúc trang đang vẽ lần đầu.
     const timer = window.setTimeout(() => {
-      if (read() === null) setOpen(true);
+      if (read() === null && needsConsent()) setOpen(true);
     }, 800);
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_EVENT, reopen);
@@ -59,10 +59,13 @@ export function CookieConsent() {
   }, []);
 
   const choose = (granted: boolean) => {
+    const prev = read();
     try {
       localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
     } catch {}
     window.gtag?.("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
+    // Lượt xem trang hiện tại đã gửi lúc chưa được phép (GA không tính), nên gửi lại một lần để trang này được đếm.
+    if (granted && prev !== "granted" && needsConsent()) window.gtag?.("event", "page_view");
     setOpen(false);
   };
 

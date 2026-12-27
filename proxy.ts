@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { GEO_COOKIE } from "@/lib/analytics";
 
 /**
  * Tiếng Anh ở đường dẫn gốc, tiếng Việt dưới /vi.
@@ -7,6 +8,22 @@ import { NextResponse, type NextRequest } from "next/server";
  *  - còn lại  → rewrite nội bộ sang /en/...
  */
 export function proxy(request: NextRequest) {
+  return withGeo(request, route(request));
+}
+
+/**
+ * Ghi mã quốc gia của khách (Vercel đoán từ IP) vào cookie để banner analytics biết có cần xin phép không.
+ * Chỉ lưu 2 chữ cái, không lưu IP.
+ */
+function withGeo(request: NextRequest, res: NextResponse) {
+  const country = request.headers.get("x-vercel-ip-country")?.toUpperCase();
+  if (country && /^[A-Z]{2}$/.test(country) && request.cookies.get(GEO_COOKIE)?.value !== country) {
+    res.cookies.set(GEO_COOKIE, country, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax", secure: true });
+  }
+  return res;
+}
+
+function route(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname === "/vi" || pathname.startsWith("/vi/")) return NextResponse.next();

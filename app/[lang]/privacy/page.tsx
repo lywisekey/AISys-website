@@ -6,7 +6,7 @@ import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
-const UPDATED = "26/12/2026";
+const UPDATED = "27/12/2026";
 
 const T = {
   en: {
@@ -60,18 +60,21 @@ function BodyEn() {
           <code className="font-mono text-sm">aisys-consent</code>). Neither leaves your device.
         </p>
         <p>
-          <strong>Analytics, only if you allow it.</strong> We use Google Analytics 4 to see which pages people read, in aggregate.
-          It runs in Consent Mode: until you press &ldquo;Allow&rdquo; on the banner, no analytics cookie is set and Google only
-          receives anonymous, cookieless pings. If you allow it, Google sets cookies (<code className="font-mono text-sm">_ga</code>)
-          to count visits. Advertising signals are always off; the site runs no ads. You can change your mind any time with
-          &ldquo;Cookie settings&rdquo; in the footer. Fonts are served from our own server, so your browser makes no requests to
+          <strong>Analytics.</strong> We use Google Analytics 4 to see which pages people read, in aggregate. If you are in
+          Vietnam, the EU/EEA, the UK or Switzerland, it stays off until you press &ldquo;Allow&rdquo; on the banner: until then no
+          analytics cookie is set and Google only receives anonymous, cookieless pings. Elsewhere it is on by default and no banner
+          is shown. When it is on, Google sets cookies (<code className="font-mono text-sm">_ga</code>) to count visits. To know which
+          case applies, our server reads your country from your IP address and keeps only the two-letter country code in a cookie (
+          <code className="font-mono text-sm">aisys-geo</code>); your IP address is not stored. Advertising signals are always off;
+          the site runs no ads. Wherever you are, you can turn analytics on or off any time with &ldquo;Cookie settings&rdquo; in the
+          footer. Fonts are served from our own server, so your browser makes no requests to
           Google Fonts.
         </p>
       </Section>
 
       <Section title="2. Why we need it">
         <p>Form data is used only to answer your request. Nothing else, and never passed to a third party.</p>
-        <p>Analytics data, if you allow it, is used only to see which pages are useful and improve the site.</p>
+        <p>Analytics data, when analytics is on, is used only to see which pages are useful and improve the site.</p>
       </Section>
 
       <Section title="3. Who else sees it">
@@ -84,7 +87,7 @@ function BodyEn() {
             <strong>Resend</strong>: the email service; it receives the form contents to deliver them to our mailbox.
           </li>
           <li>
-            <strong>Google</strong>: Google Analytics, only if you allow analytics; it receives page views and device information.
+            <strong>Google</strong>: Google Analytics, only when analytics is on; it receives page views and device information.
           </li>
         </ul>
         <p>All three may process data outside Vietnam. We don&apos;t sell, trade or share your data with anyone else.</p>
@@ -136,18 +139,21 @@ function BodyVi() {
             <code className="font-mono text-sm">aisys-consent</code>). Cả hai không rời khỏi máy bạn.
           </p>
           <p>
-            <strong>Analytics, chỉ khi bạn cho phép.</strong> Chúng tôi dùng Google Analytics 4 để biết tổng quan trang nào được
-            đọc. Công cụ chạy ở chế độ Consent Mode: khi bạn chưa bấm &ldquo;Cho phép&rdquo; trên banner, không cookie analytics nào
-            được đặt và Google chỉ nhận tín hiệu ẩn danh, không cookie. Nếu bạn cho phép, Google đặt cookie (
-            <code className="font-mono text-sm">_ga</code>) để đếm lượt truy cập. Tín hiệu quảng cáo luôn tắt, website không chạy
-            quảng cáo. Bạn có thể đổi ý bất cứ lúc nào qua &ldquo;Cài đặt cookie&rdquo; ở chân trang. Phông chữ được phục vụ từ máy
+            <strong>Analytics.</strong> Chúng tôi dùng Google Analytics 4 để biết tổng quan trang nào được đọc. Nếu bạn ở Việt Nam,
+            EU/EEA, Anh hoặc Thuỵ Sĩ, công cụ này tắt cho tới khi bạn bấm &ldquo;Cho phép&rdquo; trên banner: trước đó không cookie
+            analytics nào được đặt và Google chỉ nhận tín hiệu ẩn danh, không cookie. Ở nơi khác, analytics bật sẵn và không hiện
+            banner. Khi bật, Google đặt cookie (<code className="font-mono text-sm">_ga</code>) để đếm lượt truy cập. Để biết bạn
+            thuộc trường hợp nào, máy chủ của chúng tôi đọc quốc gia từ địa chỉ IP và chỉ giữ mã quốc gia hai chữ cái trong một
+            cookie (<code className="font-mono text-sm">aisys-geo</code>); địa chỉ IP không được lưu. Tín hiệu quảng cáo luôn tắt,
+            website không chạy quảng cáo. Dù ở đâu, bạn cũng có thể bật hoặc tắt analytics bất cứ lúc nào qua &ldquo;Cài đặt
+            cookie&rdquo; ở chân trang. Phông chữ được phục vụ từ máy
             chủ của chúng tôi, nên trình duyệt không gửi yêu cầu tới Google Fonts.
           </p>
         </Section>
 
         <Section title="2. Vì sao chúng tôi cần">
           <p>Dữ liệu từ biểu mẫu chỉ dùng để trả lời yêu cầu của bạn. Không dùng vào việc gì khác, không gửi cho bên thứ ba.</p>
-          <p>Dữ liệu analytics, nếu bạn cho phép, chỉ dùng để biết trang nào hữu ích và cải thiện website.</p>
+          <p>Dữ liệu analytics, khi analytics được bật, chỉ dùng để biết trang nào hữu ích và cải thiện website.</p>
         </Section>
 
         <Section title="3. Ai khác nhìn thấy">
@@ -160,7 +166,7 @@ function BodyVi() {
               <strong>Resend</strong>: dịch vụ email, nhận nội dung biểu mẫu để chuyển tới hộp thư của chúng tôi.
             </li>
             <li>
-              <strong>Google</strong>: Google Analytics, chỉ khi bạn cho phép analytics; nhận lượt xem trang và thông tin thiết bị.
+              <strong>Google</strong>: Google Analytics, chỉ khi analytics được bật; nhận lượt xem trang và thông tin thiết bị.
             </li>
           </ul>
           <p>Cả ba có thể xử lý dữ liệu ngoài Việt Nam. Chúng tôi không bán, trao đổi hay chia sẻ dữ liệu của bạn với ai khác.</p>
