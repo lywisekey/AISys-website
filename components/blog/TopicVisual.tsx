@@ -1,6 +1,5 @@
 "use client";
 
-import { useLang } from "@/components/I18nProvider";
 import type { ProductSlug } from "@/lib/site";
 
 const VISUAL: Record<ProductSlug, "security" | "factory" | "agents" | "seo"> = {
@@ -13,7 +12,6 @@ const VISUAL: Record<ProductSlug, "security" | "factory" | "agents" | "seo"> = {
 /** Minh họa bằng code cho từng chủ đề — không dùng ảnh stock. */
 export function TopicVisual({ topic }: { topic: ProductSlug }) {
   const kind = VISUAL[topic];
-  const lang = useLang();
   return (
     <div className="absolute inset-0 bg-surface-2">
       <div aria-hidden className="bg-dots absolute inset-0 opacity-70" />
@@ -33,9 +31,6 @@ export function TopicVisual({ topic }: { topic: ProductSlug }) {
               />
             ))}
             <path d="M154 80l4 4 9-9" stroke="#34D399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="160" y="150" textAnchor="middle" className="fill-ink/30 font-mono text-[9px]">
-              7 layers · input → context → output
-            </text>
           </g>
         )}
         {kind === "factory" && (
@@ -48,9 +43,6 @@ export function TopicVisual({ topic }: { topic: ProductSlug }) {
                 {i < 3 && <line x1={74 + i * 72} x2={102 + i * 72} y1="80" y2="80" stroke="rgba(139,92,246,0.5)" strokeDasharray="3 4" className="dash-flow" />}
               </g>
             ))}
-            <text x="160" y="130" textAnchor="middle" className="fill-ink/30 font-mono text-[9px]">
-              time-to-market −60%
-            </text>
           </g>
         )}
         {kind === "agents" && (
@@ -92,9 +84,6 @@ export function TopicVisual({ topic }: { topic: ProductSlug }) {
               />
             ))}
             <path d="M65 96 L91 92 L117 94 L143 84 L169 80 L195 70 L221 62 L247 50" stroke="#22D3EE" strokeWidth="1.5" strokeDasharray="3 4" className="dash-flow" />
-            <text x="160" y="140" textAnchor="middle" className="fill-ink/30 font-mono text-[9px]">
-              {lang === "vi" ? "vị trí 11 → 4 · index ✓" : "position 11 → 4 · indexed ✓"}
-            </text>
           </g>
         )}
       </svg>
