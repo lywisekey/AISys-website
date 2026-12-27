@@ -140,6 +140,16 @@ export const pillars: Pillar[] = [
         q: "Cần chuẩn bị gì để bắt đầu?",
         a: "Một quy trình cụ thể, người phụ trách duyệt và quyền truy cập vào các hệ thống liên quan. AISys lo phần cấu hình agent, tích hợp và bộ đánh giá; đội của bạn được hướng dẫn tự vận hành sau đó.",
       },
+      // TO CONFIRM: case study thật (khách hàng, quy trình, số liệu trước/sau) — xem ghi chú ở services.en.ts.
+      {
+        q: "AI agent xử lý hoá đơn có người duyệt hoạt động thế nào?",
+        a: "Đây là một workflow ví dụ trên Nexa. Email hoá đơn mới kích hoạt workflow, Document Agent đọc hoá đơn và chuyển thành dữ liệu có cấu trúc, rồi workflow chờ người phụ trách kế toán duyệt trong Inbox, ở đó họ có thể sửa, duyệt hoặc từ chối. Duyệt xong, dòng dữ liệu được ghi vào Google Sheets, Teams nhận thông báo và lần chạy được ghi log kèm chi phí. Phần mô phỏng ở đầu trang minh hoạ luồng này bằng dữ liệu mẫu.",
+      },
+      // TO CONFIRM: phục vụ khách hàng châu Âu, DPA, nơi xử lý dữ liệu, bên xử lý phụ, bằng chứng GDPR/EU AI Act — xem ghi chú ở services.en.ts.
+      {
+        q: "AI agent của AISys hỗ trợ gì khi đánh giá theo GDPR và EU AI Act?",
+        a: "Các kiểm soát bạn có thể đưa vào đánh giá của mình: người duyệt trước thao tác có tác động ra bên ngoài, phân quyền theo vai trò và phòng ban, bắt buộc xác thực hai lớp, nhật ký hoạt động, chính sách lưu giữ dữ liệu và triển khai on-prem khi cần. Đây là kiểm soát kỹ thuật, không phải chứng nhận tuân thủ GDPR hay EU AI Act và không phải tư vấn pháp lý; bộ phận pháp chế của bạn quyết định yêu cầu nào áp dụng cho trường hợp của mình.",
+      },
     ],
   },
 

@@ -134,6 +134,16 @@ export const pillars: Pillar[] = [
         q: "What do we need to get started?",
         a: "A specific process, someone to own approvals and access to the systems involved. AISys handles agent configuration, integrations and the evaluation set; your team is then trained to run it themselves.",
       },
+      // TO CONFIRM: case study thật (khách hàng được phép nêu tên hoặc ẩn danh, quy trình, số liệu trước/sau) cho từ khoá "enterprise AI agents development company" và cho use case hoá đơn; repo chưa có nên chưa viết case study.
+      {
+        q: "How does an AI invoice processing agent with human approval work?",
+        a: "Here is an example workflow on Nexa. A new invoice email triggers it, the Document Agent reads the invoice and turns it into structured data, and the workflow waits for your accounting owner to approve it in their Inbox, where they can edit, approve or reject. After approval the row is written to Google Sheets, Teams is notified and the run is logged with its cost. The simulation at the top of this page shows this flow with sample data.",
+      },
+      // TO CONFIRM: từ khoá "AI agent development company Europe GDPR" — AISys có phục vụ khách hàng châu Âu không; có DPA, nơi lưu và xử lý dữ liệu, danh sách bên xử lý phụ (nhà cung cấp model), bằng chứng GDPR/EU AI Act nào không. Repo không có nên câu trả lời chỉ liệt kê các kiểm soát đã mô tả trên trang, chưa nhắc "Europe".
+      {
+        q: "What do your AI agents offer for GDPR and EU AI Act reviews?",
+        a: "Controls you can point to in your own assessment: human approval for actions with outside effects, role- and department-based access, mandatory two-factor authentication, an activity log, data retention policies, and on-prem deployment when needed. These are technical controls, not a GDPR or EU AI Act compliance certification or legal advice; your legal team decides what applies to your use case.",
+      },
     ],
   },
 
