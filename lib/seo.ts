@@ -87,8 +87,8 @@ export const pageMeta = {
 export const solutionMeta: Record<ProductSlug, Meta> = {
   "ai-agents": {
     title: {
-      en: "Enterprise AI Agents Development: Automate Tasks 24/7 | AISys",
-      vi: "Phát triển AI Agent doanh nghiệp: Tự động hoá 24/7 | AISys",
+      en: "Custom AI Agent Development for Enterprises | AISys",
+      vi: "Phát triển AI Agent riêng cho doanh nghiệp | AISys",
     },
     description: {
       en: "AI agent development company: enterprise AI agents development on Nexa, running business tasks 24/7, wired into your CRM, ERP and docs, with approvals.",
@@ -119,8 +119,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
   "ai-seo": {
     title: {
-      en: "AI SEO Agent: AI SEO Services That Work Every Day | AISys",
-      vi: "AI SEO agent: Dịch vụ AI SEO làm việc mỗi ngày | AISys",
+      en: "AI SEO Services: An SEO Agent That Works Daily | AISys",
+      vi: "Dịch vụ AI SEO: SEO agent làm việc mỗi ngày | AISys",
     },
     description: {
       en: "An AI SEO agent finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
