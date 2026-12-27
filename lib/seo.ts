@@ -96,12 +96,12 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   },
   "software-factory": {
     title: {
-      en: "AI Software Factory: AI-Native Software Delivery | AISys",
-      vi: "AI Software Factory: Nhà máy phần mềm AI-native | AISys",
+      en: "AI Software Factory Development Services | AISys",
+      vi: "Dịch vụ phát triển AI Software Factory | AISys",
     },
     description: {
-      en: "AI software factory: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers at every step.",
-      vi: "AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
+      en: "AI software factory development services: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers.",
+      vi: "Dịch vụ phát triển AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
     },
   },
   "ai-security": {
@@ -110,8 +110,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "AI penetration testing services and LLM red teaming service for chatbots and agents, plus AI pentesting of web apps and APIs. A human approves risky commands.",
-      vi: "Dịch vụ pentest AI và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
+      en: "AI agent security testing and LLM red teaming for chatbots and agents, plus AI penetration testing services for web apps and APIs. A human approves risky commands.",
+      vi: "Kiểm thử bảo mật AI agent và red teaming LLM cho chatbot, agent trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt từng lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
