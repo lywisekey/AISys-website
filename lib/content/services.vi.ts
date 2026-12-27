@@ -140,6 +140,16 @@ export const pillars: Pillar[] = [
         q: "Cần chuẩn bị gì để bắt đầu?",
         a: "Một quy trình cụ thể, người phụ trách duyệt và quyền truy cập vào các hệ thống liên quan. AISys lo phần cấu hình agent, tích hợp và bộ đánh giá; đội của bạn được hướng dẫn tự vận hành sau đó.",
       },
+      // TO CONFIRM: case study thật (khách hàng, quy trình, số liệu trước/sau) — xem ghi chú ở services.en.ts.
+      {
+        q: "AI agent xử lý hoá đơn có người duyệt hoạt động thế nào?",
+        a: "Đây là một workflow ví dụ trên Nexa. Email hoá đơn mới kích hoạt workflow, Document Agent đọc hoá đơn và chuyển thành dữ liệu có cấu trúc, rồi workflow chờ người phụ trách kế toán duyệt trong Inbox, ở đó họ có thể sửa, duyệt hoặc từ chối. Duyệt xong, dòng dữ liệu được ghi vào Google Sheets, Teams nhận thông báo và lần chạy được ghi log kèm chi phí. Phần mô phỏng ở đầu trang minh hoạ luồng này bằng dữ liệu mẫu.",
+      },
+      // TO CONFIRM: phục vụ khách hàng châu Âu, DPA, nơi xử lý dữ liệu, bên xử lý phụ, bằng chứng GDPR/EU AI Act — xem ghi chú ở services.en.ts.
+      {
+        q: "AI agent của AISys hỗ trợ gì khi đánh giá theo GDPR và EU AI Act?",
+        a: "Các kiểm soát bạn có thể đưa vào đánh giá của mình: người duyệt trước thao tác có tác động ra bên ngoài, phân quyền theo vai trò và phòng ban, bắt buộc xác thực hai lớp, nhật ký hoạt động, chính sách lưu giữ dữ liệu và triển khai on-prem khi cần. Đây là kiểm soát kỹ thuật, không phải chứng nhận tuân thủ GDPR hay EU AI Act và không phải tư vấn pháp lý; bộ phận pháp chế của bạn quyết định yêu cầu nào áp dụng cho trường hợp của mình.",
+      },
     ],
   },
 
@@ -150,7 +160,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một tính năng đi từ yêu cầu tới môi trường thử",
     headline: "Nhà máy phần mềm AI: đội AI Agent làm phần mềm cho bạn",
     intro:
-      "Software Factory là nhà máy phần mềm AI (AI software factory) của AISys, nơi mọi sản phẩm của công ty phát triển phần mềm AI này được làm ra. Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
+      "Software Factory là dịch vụ nhà máy phần mềm AI (AI software factory development service) của AISys, và cũng là nơi mọi sản phẩm của công ty phát triển phần mềm AI này được làm ra. Mỗi dự án có một đội AI Agent được tổ chức như một công ty phần mềm thật: CTO điều phối, BA viết yêu cầu, Designer làm giao diện, Backend và Frontend lập trình, QA kiểm thử, Reviewer soát code và bảo mật, DevOps triển khai. Agent làm việc trực tiếp trên repo GitHub của dự án, mỗi việc là một task có mã, có bình luận, có bằng chứng. Kỹ sư AISys đặt mục tiêu, duyệt quyết định quan trọng và chịu trách nhiệm cuối cùng về chất lượng.",
     cta: "Nói chuyện với kỹ sư",
     ctaNote: "Mô tả sản phẩm hoặc hệ thống bạn cần. Chúng tôi dựng đội agent, chạy thử một đợt việc đầu tiên để bạn thấy tốc độ và chất lượng trước khi cam kết.",
     includes: ["Đội AI Agent theo vai trò", "Phát triển phần mềm", "QA & review tự động", "Cloud & DevOps", "Tư vấn kiến trúc"],
@@ -238,6 +248,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "Nhà máy phần mềm AI (AI software factory) là gì?",
+        a: "Là cách làm phần mềm trong đó một đội AI Agent chia vai làm phần lớn khối lượng, còn con người đặt mục tiêu và nghiệm thu kết quả. Ở AISys, các agent như CTO, BA, Backend, Frontend, QA, Reviewer và DevOps làm việc trên repo GitHub của bạn, mỗi việc là một task có mã, có bình luận và bằng chứng, còn kỹ sư AISys duyệt quyết định quan trọng và nghiệm thu từng đợt.",
+      },
+      {
         q: "AI Agent thay thế được lập trình viên không?",
         a: "Không hoàn toàn, và chúng tôi không bán điều đó. Agent làm phần lớn khối lượng: viết code, test, review, deploy. Kỹ sư AISys đặt mục tiêu, quyết định kiến trúc, duyệt những thay đổi quan trọng và chịu trách nhiệm về chất lượng sản phẩm bàn giao.",
       },
@@ -253,8 +267,9 @@ export const pillars: Pillar[] = [
         q: "Chi phí tính thế nào?",
         a: "Báo giá theo phạm vi sau bước khảo sát. Chi phí model AI được theo dõi theo từng agent và dự án, có ngân sách giới hạn, nên không có khoản phát sinh bất ngờ.",
       },
+      // TO CONFIRM: bài kinh nghiệm thực tế về codebase sẵn có — xem ghi chú ở services.en.ts.
       {
-        q: "Đội agent có làm được trên codebase sẵn có không?",
+        q: "AI coding agent có làm được trên codebase sẵn có, có người review không?",
         a: "Có. Bước đầu, agent đọc repo và viết lại kiến trúc, quy ước thành tài liệu trong repo. Từ đó mỗi task đều bám theo quy ước sẵn có, và mọi thay đổi đi qua pull request để đội bạn review như bình thường.",
       },
     ],
@@ -268,7 +283,7 @@ export const pillars: Pillar[] = [
     headline: "Dịch vụ pentest AI và red teaming LLM, có người giám sát từng bước",
     intro:
       "AISys cung cấp dịch vụ pentest AI (AI penetration testing services) và dịch vụ red teaming LLM cho chatbot, agent và hệ thống RAG (kiểm thử bảo mật AI agent trước khi chạy thật, kiểm thử theo OWASP Top 10 cho LLM với các rủi ro như Prompt Injection và rò rỉ dữ liệu), cùng kiểm thử bảo mật web, API và hạ tầng, tất cả trên nền tảng Hydra, bằng chính AI có người giám sát. Bạn mô tả mục tiêu và phạm vi được uỷ quyền, AI lập kế hoạch, chạy công cụ, xác minh lỗ hổng và lưu bằng chứng cho báo cáo. Kỹ sư AISys duyệt mọi lệnh có rủi ro trước khi chạy. Cùng đội ngũ đó cũng red-team chatbot và agent của bạn trước khi go-live.",
-    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
+    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên trang chỉ nhắc "EU AI Act" ở FAQ nói rõ red teaming KHÔNG phải chứng nhận tuân thủ.
     cta: "Trao đổi phạm vi kiểm thử",
     ctaNote: "Cho chúng tôi biết hệ thống cần kiểm thử và phạm vi được uỷ quyền. Mọi đợt kiểm thử đều bắt đầu bằng văn bản cho phép và quy tắc rõ ràng.",
     includes: ["Nền tảng Hydra", "Pentest web & API", "Deep Assessment", "Quét định kỳ", "Red-teaming AI", "Báo cáo & tái kiểm thử"],
@@ -375,6 +390,25 @@ export const pillars: Pillar[] = [
         q: "Ứng dụng AI có những rủi ro gì khác phần mềm thường?",
         a: "Ngoài rủi ro phần mềm thông thường, ứng dụng AI có thể bị điều khiển qua Prompt Injection, làm lộ dữ liệu từ kho tài liệu RAG, hoặc thực hiện hành động ngoài phạm vi khi được cấp quyền gọi công cụ. Cần kiểm thử riêng và guardrail cho từng lớp.",
       },
+      {
+        q: "Kiểm thử bảo mật AI agent thử tấn công những gì?",
+        a: "Một số tấn công minh hoạ: tin nhắn hoặc tài liệu được truy xuất bảo agent bỏ qua chỉ dẫn (Prompt Injection); prompt đóng vai để dụ agent vượt quy tắc (jailbreak); câu hỏi tìm cách lôi dữ liệu của người khác ra khỏi kho tài liệu RAG; và yêu cầu ép agent dùng công cụ ngoài phạm vi. Mỗi trường hợp dẫn tới một guardrail ở đầu vào, ngữ cảnh hoặc đầu ra.",
+      },
+      // TO CONFIRM: checklist OWASP LLM Top 10 testing — xem ghi chú ở services.en.ts.
+      {
+        q: "AISys có kiểm thử theo OWASP LLM Top 10 không?",
+        a: "Có. Red teaming LLM cho chatbot, agent và hệ thống RAG được thực hiện theo OWASP Top 10 cho LLM, với các rủi ro như Prompt Injection và rò rỉ dữ liệu. Trước khi kiểm thử, hai bên thống nhất phạm vi, gồm hệ thống, dữ liệu và công cụ nào được đưa vào.",
+      },
+      // TO CONFIRM: khoảng giá LLM red teaming và đơn vị tính.
+      {
+        q: "Chi phí red teaming LLM là bao nhiêu?",
+        a: "Chúng tôi báo giá theo phạm vi, không có gói cố định. Để xác định phạm vi, cần biết chatbot, agent hay hệ thống RAG nào được kiểm thử, chúng chạm tới dữ liệu và công cụ gì, kiểm thử trên môi trường nào và những gì không được làm. Sau đó bạn nhận phạm vi, mốc bàn giao và chi phí cố định.",
+      },
+      // TO CONFIRM: đối chiếu kết quả red teaming với EU AI Act — xem ghi chú ở services.en.ts.
+      {
+        q: "Red teaming LLM có phải chứng nhận tuân thủ EU AI Act không?",
+        a: "Không. Đây là kiểm thử bảo mật, cho thấy ứng dụng AI của bạn phản ứng thế nào khi bị tấn công. Đây không phải đánh giá sự phù hợp theo EU AI Act, không phải chứng nhận và không phải tư vấn pháp lý. Bạn có thể dùng kết quả làm đầu vào cho đánh giá của mình cùng bộ phận pháp chế.",
+      },
     ],
   },
 
@@ -385,7 +419,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "Một bài viết đi từ cơ hội tới top 5 Google",
     headline: "Dịch vụ AI SEO agent: agent làm việc mỗi ngày, bạn chỉ cần duyệt",
     intro:
-      "Dịch vụ AI SEO agent của AISys chạy trên SEO Autopilot, một AI SEO agent kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên CMS và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
+      "Dịch vụ AI SEO agent của AISys chạy trên SEO Autopilot, một AI SEO agent kết nối Google Search Console, GA4 và website của bạn. Agent tìm cơ hội từ dữ liệu thật, lập kế hoạch nội dung, viết bài qua Quality Gate, đăng lên WordPress hoặc CMS riêng theo quy trình duyệt và theo dõi thứ hạng hằng ngày. Bạn chọn mức tự động hoá: từ chỉ tư vấn tới tự vận hành toàn bộ, và luôn dừng hoặc hoàn tác được.",
     cta: "Trao đổi mục tiêu tăng trưởng",
     ctaNote: "Gửi website và nhóm khách hàng mục tiêu. Audit đầu tiên chạy trong 2–24 giờ, có chiến lược và kế hoạch 14 ngày.",
     includes: ["SEO Autopilot", "Cơ hội từ Search Console", "Kế hoạch & viết bài", "Quality Gate", "Bảo vệ thứ hạng", "Báo cáo tuần"],
@@ -474,6 +508,11 @@ export const pillars: Pillar[] = [
       {
         q: "Agent có tự đăng bài lên website không?",
         a: "Tuỳ mức bạn chọn. Ở mức 1 agent chỉ tư vấn, mức 2 agent đẩy bản nháp và chờ bạn duyệt. Mức 3 cần ít nhất 10 bài đã đăng với tỉ lệ phải sửa nhiều không quá 10%. Mức 4 cần 30 bài và 30 ngày không có cảnh báo chất lượng. Chủ đề YMYL, gộp trang và xoá bài luôn cần người duyệt.",
+      },
+      // TO CONFIRM: hướng dẫn tích hợp WordPress từng bước — xem ghi chú ở services.en.ts.
+      {
+        q: "SEO agent làm việc với WordPress và quy trình duyệt thế nào?",
+        a: "WordPress và WooCommerce kết nối được ngay qua plugin kết nối, plugin ghi bài viết, trường SEO, JSON-LD và redirect; Yoast SEO và Rank Math nằm trong số công cụ được hỗ trợ. Kế hoạch, bài viết, liên kết nội bộ và redirect vào chung một hàng chờ duyệt. Ở mức Advisor agent không ghi gì lên site, ở mức Co-pilot agent đẩy bản nháp và chờ bạn duyệt.",
       },
       {
         q: "Website của tôi không dùng WordPress thì sao?",

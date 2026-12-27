@@ -30,14 +30,15 @@ export const pageMeta = {
     },
   },
   // TO CONFIRM: từ khoá "offshore AI engineers Vietnam" cần xác nhận đội kỹ sư làm việc từ Việt Nam, có nhận khách nước ngoài theo mô hình offshore không (múi giờ, hợp đồng, thị trường phục vụ). Repo chỉ có dấu hiệu gián tiếp (tên miền .vn, Luật bảo vệ dữ liệu cá nhân của Việt Nam trong trang Privacy) nên chưa đưa "offshore"/"Vietnam" vào nội dung.
+  // TO CONFIRM: "dedicated AI engineering team Vietnam" — đội kỹ sư làm việc ở đâu, múi giờ nào, trùng giờ làm việc với khách ra sao. Trang công ty ghi địa chỉ Linkosys ở Mỹ, không ghi vị trí đội kỹ sư, nên chưa đưa "Vietnam" vào nội dung.
   services: {
     title: {
-      en: "Work with AISys: Projects or a Dedicated AI Engineering Team",
-      vi: "Làm việc với AISys: Dự án trọn gói hoặc đội kỹ sư AI riêng",
+      en: "Dedicated AI Engineering Team: Hire LLM Engineers | AISys",
+      vi: "Đội kỹ sư AI riêng: Thuê kỹ sư LLM theo tháng | AISys",
     },
     description: {
-      en: "Three ways to work with AISys: Discovery & Proposal, a fixed-scope project or a dedicated AI engineering team by the month, quoted by scope.",
-      vi: "Ba cách hợp tác với AISys: Khảo sát & Đề xuất, Dự án trọn gói hoặc đội kỹ sư AI riêng theo tháng, báo giá theo phạm vi từ buổi đầu 60 phút đến bàn giao.",
+      en: "Hire LLM engineers monthly as a dedicated AI engineering team, or take a fixed-scope project. See how AI agent development cost is quoted.",
+      vi: "Thuê kỹ sư LLM theo tháng thành đội kỹ sư AI riêng, hoặc làm dự án trọn gói. Xem cách tính chi phí phát triển AI agent và báo giá theo phạm vi.",
     },
   },
   about: {
@@ -85,10 +86,11 @@ export const pageMeta = {
 } satisfies Record<string, Meta>;
 
 export const solutionMeta: Record<ProductSlug, Meta> = {
+  // TO CONFIRM: "AI agent development company Germany / Netherlands / Poland" — việc cần làm là ngoài site (tạo hồ sơ danh bạ: cần pháp nhân, địa chỉ, người đại diện hồ sơ). Chưa tạo trang quốc gia vì repo không có khách hàng nào ở các nước đó.
   "ai-agents": {
     title: {
-      en: "Custom AI Agent Development for Enterprises | AISys",
-      vi: "Phát triển AI Agent riêng cho doanh nghiệp | AISys",
+      en: "Enterprise AI Agents Development Company | AISys",
+      vi: "Công ty phát triển AI Agent cho doanh nghiệp | AISys",
     },
     description: {
       en: "AI agent development company: enterprise AI agents development on Nexa, running business tasks 24/7, wired into your CRM, ERP and docs, with approvals.",
@@ -101,30 +103,33 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Nhà máy phần mềm AI: Agent làm, kỹ sư nghiệm thu | AISys",
     },
     description: {
-      en: "An AI software factory: AI coding agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers review and sign off each step.",
-      vi: "Nhà máy phần mềm AI: đội AI Agent (CTO, BA, Dev, QA, DevOps) viết code ngay trên GitHub của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
+      en: "AI software factory development service: AI coding agents work in your new or existing GitHub codebase; AISys engineers review and sign off each step.",
+      vi: "Dịch vụ nhà máy phần mềm AI: AI Agent viết code trên codebase GitHub mới hoặc sẵn có của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
+  // TO CONFIRM: "AI penetration testing services" — mẫu báo cáo đã ẩn dữ liệu nhạy cảm và chứng chỉ thật của kỹ sư/công ty (nếu có). Repo không có nên trang chưa đăng mẫu và chưa nêu chứng chỉ nào.
+  // TO CONFIRM: "LLM red teaming services" / "LLM red teaming EU AI Act" — có tách trang riêng cho red teaming không; hiện đã gộp vào trang này để không tự cạnh tranh từ khoá khi chưa đủ nội dung riêng.
   "ai-security": {
     title: {
       en: "AI Penetration Testing Services & LLM Red Teaming | AISys",
       vi: "Pentest AI & Red teaming LLM: Kiểm thử bảo mật AI | AISys",
     },
     description: {
-      en: "LLM red teaming and AI agent security testing against the OWASP Top 10 for LLM, plus AI penetration testing for web apps and APIs, with human approval.",
+      en: "LLM red teaming services, AI agent security testing and OWASP LLM Top 10 testing, plus AI penetration testing for web apps and APIs, with human approval.",
       vi: "Red teaming LLM và kiểm thử bảo mật AI agent theo OWASP Top 10 cho LLM trước go-live, kèm pentest web, API, hạ tầng bằng AI có người duyệt lệnh rủi ro.",
     },
   },
   // TO CONFIRM: từ khoá "EU AI Act compliance for AI agents" (informational, chưa có trang đích). Repo không có thông tin về việc AISys tư vấn/đối chiếu EU AI Act (phạm vi, ai chịu trách nhiệm, tài liệu nguồn) nên chưa dựng bài/trang và chưa nhắc "EU AI Act" trong nội dung. Cần: xác nhận phạm vi dịch vụ + nguồn pháp lý trích dẫn rồi mới viết bài blog hoặc trang riêng.
   // TO CONFIRM: từ khoá "AI SEO agency Europe" (Create dedicated page) cần xác nhận AISys có phục vụ thị trường châu Âu, văn phòng/khách hàng/ngôn ngữ ở châu Âu không. Repo không có thông tin này nên chưa tạo trang riêng và chưa nhắc "Europe" trong nội dung.
+  // TO CONFIRM: "AI SEO agent service" — case study có số liệu Google Search Console thật (được phép công bố). Repo không có nên chưa nêu số liệu nào.
   "ai-seo": {
     title: {
       en: "AI SEO Services: An SEO Agent That Works Daily | AISys",
       vi: "Dịch vụ AI SEO: SEO agent làm việc mỗi ngày | AISys",
     },
     description: {
-      en: "An AI SEO agent finds opportunities in Search Console, writes articles through a Quality Gate, publishes to your CMS and guards your rankings every day.",
-      vi: "Dịch vụ AI SEO agent của AISys: tìm cơ hội từ Search Console, viết bài qua Quality Gate, đăng lên CMS của bạn và bảo vệ thứ hạng từ khoá mỗi ngày.",
+      en: "AI SEO agent service for WordPress and custom CMS: Search Console opportunities, a Quality Gate, an approval workflow and daily rank protection.",
+      vi: "Dịch vụ AI SEO agent cho WordPress và CMS riêng: cơ hội từ Search Console, Quality Gate, quy trình duyệt và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },
 };

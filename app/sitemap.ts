@@ -13,8 +13,8 @@ type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 const LAST_MODIFIED: Record<string, string> = {
   [routes.home]: "2026-12-26",
   [routes.solutions]: "2026-12-26",
-  ...Object.fromEntries(products.map((p) => [p.href, "2026-12-26"])),
-  [routes.services]: "2026-12-26",
+  ...Object.fromEntries(products.map((p) => [p.href, "2026-12-27"])),
+  [routes.services]: "2026-12-27",
   [routes.contact]: "2026-12-26",
   [routes.about]: "2026-12-26",
   [routes.blog]: "2026-12-26",

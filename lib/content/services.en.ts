@@ -134,6 +134,16 @@ export const pillars: Pillar[] = [
         q: "What do we need to get started?",
         a: "A specific process, someone to own approvals and access to the systems involved. AISys handles agent configuration, integrations and the evaluation set; your team is then trained to run it themselves.",
       },
+      // TO CONFIRM: case study thật (khách hàng được phép nêu tên hoặc ẩn danh, quy trình, số liệu trước/sau) cho từ khoá "enterprise AI agents development company" và cho use case hoá đơn; repo chưa có nên chưa viết case study.
+      {
+        q: "How does an AI invoice processing agent with human approval work?",
+        a: "Here is an example workflow on Nexa. A new invoice email triggers it, the Document Agent reads the invoice and turns it into structured data, and the workflow waits for your accounting owner to approve it in their Inbox, where they can edit, approve or reject. After approval the row is written to Google Sheets, Teams is notified and the run is logged with its cost. The simulation at the top of this page shows this flow with sample data.",
+      },
+      // TO CONFIRM: từ khoá "AI agent development company Europe GDPR" — AISys có phục vụ khách hàng châu Âu không; có DPA, nơi lưu và xử lý dữ liệu, danh sách bên xử lý phụ (nhà cung cấp model), bằng chứng GDPR/EU AI Act nào không. Repo không có nên câu trả lời chỉ liệt kê các kiểm soát đã mô tả trên trang, chưa nhắc "Europe".
+      {
+        q: "What do your AI agents offer for GDPR and EU AI Act reviews?",
+        a: "Controls you can point to in your own assessment: human approval for actions with outside effects, role- and department-based access, mandatory two-factor authentication, an activity log, data retention policies, and on-prem deployment when needed. These are technical controls, not a GDPR or EU AI Act compliance certification or legal advice; your legal team decides what applies to your use case.",
+      },
     ],
   },
 
@@ -145,7 +155,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "A feature goes from request to staging",
     headline: "An AI software factory: a team of AI agents that builds your software",
     intro:
-      "Software Factory is the AI software factory behind everything AISys builds as an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
+      "Software Factory is our AI software factory development service, and the same factory is behind everything AISys builds as an AI software development company. Every project gets a team of AI agents organised like a real software company: a CTO coordinates, a BA writes requirements, a Designer builds the interface, Backend and Frontend write the code, QA tests, a Reviewer checks code and security, and DevOps deploys. Agents work directly in the project's GitHub repo, and every piece of work is a numbered task with comments and evidence. AISys engineers set the goals, approve key decisions and own final quality.",
     cta: "Talk to an engineer",
     ctaNote: "Describe the product or system you need. We set up the agent team and run a first batch of work so you can see the speed and quality before committing.",
     includes: ["Role-based AI agent team", "Software development", "Automated QA & review", "Cloud & DevOps", "Architecture consulting"],
@@ -244,6 +254,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "What is an AI software factory?",
+        a: "A way of building software where a team of AI agents with distinct roles does most of the production work, while people set the goals and accept the result. At AISys, agents such as CTO, BA, Backend, Frontend, QA, Reviewer and DevOps work in your GitHub repo, every piece of work is a numbered task with comments and evidence, and AISys engineers approve key decisions and sign off each batch.",
+      },
+      {
         q: "Can AI agents replace developers?",
         a: "Not entirely, and we don't sell that. Agents do most of the volume: writing code, testing, reviewing, deploying. AISys engineers set the goals, make architecture decisions, approve key changes and are accountable for the quality of what we deliver.",
       },
@@ -259,8 +273,9 @@ export const pillars: Pillar[] = [
         q: "How is pricing worked out?",
         a: "We quote by scope after a discovery step. AI model costs are tracked per agent and per project with budget caps, so there are no surprise charges.",
       },
+      // TO CONFIRM: từ khoá "AI coding agents with human review for existing codebase" nên có bài kinh nghiệm thực tế (dự án nào, vấn đề gặp phải, kết quả); repo chưa có câu chuyện thật nên chưa viết bài.
       {
-        q: "Can the agent team work on an existing codebase?",
+        q: "Can AI coding agents work on an existing codebase with human review?",
         a: "Yes. First, agents read the repo and write up its architecture and conventions as documents in the repo. From then on every task follows those conventions, and every change goes through a pull request for your team to review as usual.",
       },
     ],
@@ -275,7 +290,7 @@ export const pillars: Pillar[] = [
     headline: "AI penetration testing services and LLM red teaming, with a human overseeing every step",
     intro:
       "AISys provides AI penetration testing services and an LLM red teaming service for chatbots, agents and RAG systems (AI agent security testing before launch, with OWASP LLM Top 10 testing for risks such as Prompt Injection and data leakage), plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
-    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
+    // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên trang chỉ nhắc "EU AI Act" ở FAQ nói rõ red teaming KHÔNG phải chứng nhận tuân thủ.
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
     includes: ["Hydra platform", "Web & API pentesting", "Deep Assessment", "Scheduled scans", "AI red-teaming", "Reports & retesting"],
@@ -393,6 +408,25 @@ export const pillars: Pillar[] = [
         q: "What risks do AI applications have that regular software doesn't?",
         a: "Beyond ordinary software risks, AI applications can be manipulated through Prompt Injection, leak data from a RAG document store, or take out-of-scope actions when given tool access. Each layer needs its own testing and guardrails.",
       },
+      {
+        q: "What does AI agent security testing try to break?",
+        a: "Illustrative attacks: a message or a retrieved document that tells the agent to ignore its instructions (Prompt Injection); a role-play prompt that talks it past its rules (jailbreak); questions that try to pull another user's data out of its RAG document store; and requests that push it to use a tool outside its scope. Each points to a guardrail on inputs, context or outputs.",
+      },
+      // TO CONFIRM: checklist OWASP LLM Top 10 testing — AISys thực sự kiểm thử những mục nào trong danh sách, bằng cách nào; repo chỉ nêu "theo OWASP Top 10 cho LLM" nên chưa viết checklist từng mục.
+      {
+        q: "Do you offer OWASP LLM Top 10 testing?",
+        a: "Yes. LLM red teaming of chatbots, agents and RAG systems is done against the OWASP Top 10 for LLM, covering risks such as Prompt Injection and data leakage. Agree the scope with us before testing, including which systems, data and tools are in play.",
+      },
+      // TO CONFIRM: khoảng giá LLM red teaming và đơn vị tính (theo ứng dụng, theo ngày công...) — repo chỉ có "báo giá theo phạm vi".
+      {
+        q: "How much does LLM red teaming cost?",
+        a: "We quote by scope, not from a fixed package. To scope it we need to know which chatbots, agents or RAG systems are in play, what data and tools they can reach, which environment we test and what is off limits. You then get the scope, milestones and a fixed cost.",
+      },
+      // TO CONFIRM: AISys có đối chiếu kết quả red teaming với yêu cầu EU AI Act không (phạm vi, mẫu báo cáo, ai chịu trách nhiệm pháp lý).
+      {
+        q: "Is LLM red teaming an EU AI Act compliance certification?",
+        a: "No. It is a security test that shows how your AI application behaves under attack. It is not an EU AI Act conformity assessment, a certification or legal advice. You can use the findings as input to your own assessment with your legal team.",
+      },
     ],
   },
 
@@ -403,7 +437,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "An article goes from opportunity to Google's top 5",
     headline: "AI SEO agent services: an agent that works every day; you just approve",
     intro:
-      "AISys's AI SEO agent service runs on SEO Autopilot, an AI SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to your CMS and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
+      "AISys's AI SEO agent service runs on SEO Autopilot, an AI SEO agent that connects to Google Search Console, GA4 and your website, finds opportunities in real data, plans content, writes articles through a Quality Gate, publishes to WordPress or your own CMS through an approval workflow and tracks rankings daily. You choose the level of automation, from advice only to fully autonomous, and you can always pause or undo.",
     cta: "Discuss your growth goals",
     ctaNote: "Send us your website and target audience. The first audit runs in 2–24 hours and comes with a strategy and a 14-day plan.",
     includes: ["SEO Autopilot", "Search Console opportunities", "Planning & writing", "Quality Gate", "Rank protection", "Weekly reports"],
@@ -502,6 +536,11 @@ export const pillars: Pillar[] = [
       {
         q: "Does the agent publish to my website on its own?",
         a: "It depends on the level you choose. At level 1 the agent only advises; at level 2 it pushes drafts and waits for your approval. Level 3 requires at least 10 published articles with a heavy-edit rate of 10% or less. Level 4 requires 30 articles and 30 days without quality warnings. YMYL topics, page merges and deleting posts always need human approval.",
+      },
+      // TO CONFIRM: trang hướng dẫn tích hợp WordPress từng bước (tải plugin ở đâu, cách cài, quyền cần cấp, ảnh màn hình) — repo chưa có các thông tin này.
+      {
+        q: "How does the SEO agent work with WordPress and an approval workflow?",
+        a: "WordPress and WooCommerce connect out of the box through a connector plugin that writes articles, SEO fields, JSON-LD and redirects, with Yoast SEO and Rank Math among the supported tools. Plans, articles, internal links and redirects go to one approval queue. At the Advisor level nothing is written to the site, and at Co-pilot the agent pushes drafts and waits for your approval.",
       },
       {
         q: "What if my website doesn't run on WordPress?",
