@@ -100,8 +100,8 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Nhà máy phần mềm AI: Agent làm, kỹ sư nghiệm thu | AISys",
     },
     description: {
-      en: "An AI software factory for your product: AI agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers sign off each step.",
-      vi: "Nhà máy phần mềm AI cho sản phẩm của bạn: đội AI Agent (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub, kỹ sư AISys nghiệm thu từng bước.",
+      en: "An AI software factory: AI coding agents (CTO, BA, Dev, QA, DevOps) work in your GitHub repo and AISys engineers review and sign off each step.",
+      vi: "Nhà máy phần mềm AI: đội AI Agent (CTO, BA, Dev, QA, DevOps) viết code ngay trên GitHub của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
   "ai-security": {
