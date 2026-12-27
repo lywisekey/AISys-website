@@ -6,7 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { GA_ID, gaInitScript } from "@/lib/analytics";
 import { alternatesFor, locales, localizePath, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { websiteJsonLd } from "@/lib/jsonld";
+import { ORG_ID, websiteJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
@@ -52,6 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}/apple-icon.png`,

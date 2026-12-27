@@ -9,7 +9,9 @@ import { Spotlight } from "@/components/visuals/solutions/Spotlights";
 import { TiltStage } from "@/components/visuals/solutions/TiltStage";
 import { BookingLink, Reveal, SpotlightCard } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
+import { formatFeedDate } from "@/components/blog/date";
 import { getPillar } from "@/lib/content";
+import { getPosts, postDate } from "@/lib/posts";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { crumbNames, serviceJsonLd } from "@/lib/jsonld";
@@ -41,6 +43,9 @@ const T = {
     togetherTitle: (name: string) => `Often paired with ${name}`,
     togetherNote: "All AISys solutions share one platform, so they combine with very little effort.",
     details: "See details",
+    blog: "From the blog",
+    blogTitle: (name: string) => `Articles related to ${name}`,
+    allPosts: "All posts",
   },
   vi: {
     all: "Xem tất cả giải pháp",
@@ -62,6 +67,9 @@ const T = {
     togetherTitle: (name: string) => `Thường đi cùng ${name}`,
     togetherNote: "Các giải pháp của AISys dùng chung một nền tảng, nên ghép lại với nhau rất nhẹ nhàng.",
     details: "Xem chi tiết",
+    blog: "Từ blog",
+    blogTitle: (name: string) => `Bài viết liên quan đến ${name}`,
+    allPosts: "Tất cả bài viết",
   },
 };
 
@@ -103,6 +111,7 @@ async function SolutionContent({ params }: { params: PageProps<"/[lang]/solution
   if (!product || !p) notFound();
 
   const others = products.filter((x) => x.slug !== product.slug);
+  const related = getPosts().filter((x) => x.topic === product.slug);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -281,6 +290,31 @@ async function SolutionContent({ params }: { params: PageProps<"/[lang]/solution
           ))}
         </div>
       </section>
+
+      {/* related blog posts (liên kết nội bộ tới bài cùng chủ đề) */}
+      {related.length > 0 && (
+        <section className="mt-32">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionTitle eyebrow={t.blog} title={t.blogTitle(product.name)} />
+            <Link href={localizePath(lang, routes.posts)} className="text-sm text-muted hover:text-fg hover:underline hover:underline-offset-4">
+              {t.allPosts}
+            </Link>
+          </div>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            {related.map((x) => (
+              <li key={x.slug}>
+                <Link href={localizePath(lang, routes.post(x.slug))} className="group flex items-start justify-between gap-4 py-4">
+                  <span>
+                    <span className="block font-medium text-fg group-hover:underline group-hover:underline-offset-4">{x[lang].title}</span>
+                    <span className="mt-1 block text-xs text-subtle">{formatFeedDate(postDate(x), lang)}</span>
+                  </span>
+                  <ArrowRight className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* other pillars */}
       <section className="mt-32">

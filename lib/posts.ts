@@ -36,6 +36,12 @@ export type Post = {
   publishedAt: string | null;
   topic: ProductSlug;
   source: { name: string; title: string; url: string; author?: string; date: string };
+  /**
+   * Tên người viết bài trên aisys.vn, phải trùng `name` trong `team` (lib/content/company.*.ts).
+   * Có thì BlogPosting.author là Person; thiếu thì author là Organization AISys.
+   * TO CONFIRM: ai trong đội ngũ viết/duyệt từng bài — repo chưa ghi nên các bài hiện có chưa điền.
+   */
+  author?: string;
 } & L10n<PostBody>;
 
 const DIR = path.join(process.cwd(), "content", "blog");

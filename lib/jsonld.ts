@@ -1,10 +1,39 @@
 import { localizePath, type Locale } from "@/lib/i18n";
 import { routes, siteConfig, type Product } from "@/lib/site";
+import { teamPhotos } from "@/lib/media";
+import type { TeamMember } from "@/lib/content/company.vi";
 
 const abs = (lang: Locale, path: string) => {
   const p = localizePath(lang, path);
   return `${siteConfig.url}${p === "/" ? "" : p}`;
 };
+
+/** @id chung của Organization (khai báo đầy đủ ở layout) để các schema khác tham chiếu tới cùng một thực thể. */
+export const ORG_ID = `${siteConfig.url}/#organization`;
+
+/** Tham chiếu ngắn tới Organization AISys. */
+export const orgRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: siteConfig.name, url: siteConfig.url });
+
+/** @id ổn định cho mỗi thành viên đội ngũ (neo trên trang About EN). */
+export const personId = (name: string) => `${siteConfig.url}${routes.about}#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+/**
+ * Person cho thành viên đội ngũ (dữ liệu từ lib/content/company.*.ts và ảnh ở lib/media.ts).
+ * TO CONFIRM: URL hồ sơ cá nhân thật (LinkedIn, GitHub...) của từng người để thêm `sameAs`; repo chưa có.
+ */
+export function personJsonLd(lang: Locale, m: TeamMember) {
+  const photo = teamPhotos[m.name];
+  return {
+    "@type": "Person",
+    "@id": personId(m.name),
+    name: m.name,
+    jobTitle: m.role,
+    description: m.bio,
+    url: abs(lang, routes.about),
+    ...(photo ? { image: `${siteConfig.url}${photo}` } : {}),
+    worksFor: orgRef(),
+  };
+}
 
 /** Tên hiển thị trong BreadcrumbList. */
 export const crumbNames = {
@@ -38,7 +67,7 @@ export function websiteJsonLd(lang: Locale) {
     url: siteConfig.url,
     inLanguage: lang === "vi" ? "vi-VN" : "en",
     description: siteConfig.description[lang],
-    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: orgRef(),
   };
 }
 
@@ -52,6 +81,6 @@ export function serviceJsonLd(lang: Locale, product: Product, description: strin
     description,
     url: abs(lang, routes.solution(product.slug)),
     inLanguage: lang === "vi" ? "vi-VN" : "en",
-    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    provider: orgRef(),
   };
 }

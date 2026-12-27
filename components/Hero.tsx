@@ -10,9 +10,10 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
+// Không ẩn (opacity 0) nội dung trên màn hình đầu: HTML SSR hiển thị ngay tiêu đề H1 (LCP), chỉ trượt nhẹ khi hydrate.
 const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
+  initial: { y: 16 },
+  animate: { y: 0 },
   transition: { duration: 0.7, ease: EASE, delay },
 });
 
