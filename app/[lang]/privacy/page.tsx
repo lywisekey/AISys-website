@@ -112,7 +112,7 @@ function BodyEn() {
 
       <Section title="6. Contact">
         <p>
-          aisys.vn is operated by {siteConfig.legalName}, {siteConfig.address.display}, which is responsible for the personal data
+          aisys.vn is operated by {siteConfig.name}, a brand of {siteConfig.legalName} ({siteConfig.address.display.en}), which is responsible for the personal data
           described on this page.
         </p>
         <p>
@@ -195,7 +195,7 @@ function BodyVi() {
 
         <Section title="6. Liên hệ">
           <p>
-            Website aisys.vn do {siteConfig.legalName} ({siteConfig.address.display}) vận hành và chịu trách nhiệm về dữ liệu cá nhân
+            Website aisys.vn do {siteConfig.name}, thương hiệu của {siteConfig.legalName} ({siteConfig.address.display.vi}), vận hành và chịu trách nhiệm về dữ liệu cá nhân
             nêu trong trang này.
           </p>
           <p>

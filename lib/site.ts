@@ -21,12 +21,13 @@ export const siteConfig = {
   legalName: "Linkosys Inc.",
   parentUrl: "https://linkosys.com",
   phone: { display: "+1 949 354 4225", tel: "+19493544225" },
+  /** Địa chỉ văn phòng AISys tại Việt Nam (chủ site cung cấp 2026-12-27). Chưa có mã bưu chính: không tự điền. */
   address: {
-    street: "100 Spectrum Center Dr",
-    locality: "Irvine",
-    region: "CA",
-    country: "US",
-    display: "100 Spectrum Center Dr, Irvine, California, USA",
+    street: "B5",
+    locality: "Thanh Xuân",
+    region: "Hà Nội",
+    country: "VN",
+    display: { en: "B5, Thanh Xuan, Hanoi, Vietnam", vi: "B5, Thanh Xuân, Hà Nội, Việt Nam" },
   },
   copyrightYear: 2026,
   foundedYear: 2020,
