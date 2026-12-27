@@ -96,12 +96,12 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
   },
   "software-factory": {
     title: {
-      en: "AI Software Factory: AI-Native Software Delivery | AISys",
-      vi: "AI Software Factory: Nhà máy phần mềm AI-native | AISys",
+      en: "AI Software Factory Development Services | AISys",
+      vi: "Dịch vụ phát triển AI Software Factory | AISys",
     },
     description: {
-      en: "AI software factory: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers at every step.",
-      vi: "AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
+      en: "AI software factory development services: a role-based AI agent team (CTO, BA, Dev, QA, DevOps) in your GitHub repo, signed off by AISys engineers.",
+      vi: "Dịch vụ phát triển AI software factory của AISys: đội AI Agent theo vai trò (CTO, BA, Dev, QA, DevOps) làm ngay trên GitHub của bạn, kỹ sư AISys nghiệm thu từng bước.",
     },
   },
   "ai-security": {
