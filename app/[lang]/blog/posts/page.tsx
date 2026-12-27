@@ -7,7 +7,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { crumbNames } from "@/lib/jsonld";
 import { getPosts } from "@/lib/posts";
-import { routes } from "@/lib/site";
+import { getProduct, routes } from "@/lib/site";
 
 const T = {
   en: {
@@ -53,7 +53,12 @@ export default async function PostsPage() {
       ]}
     >
       <PostArchive
-        items={posts.map((p, i) => ({ slug: p.slug, topic: p.topic, card: <PostCard post={p} lang={lang} variant={variants[i]} /> }))}
+        items={posts.map((p, i) => ({
+          slug: p.slug,
+          topic: p.topic,
+          text: [p.en.title, p.vi.title, p[lang].description, p.source.name, p.source.title, getProduct(p.topic)?.name].join(" "),
+          card: <PostCard post={p} lang={lang} variant={variants[i]} />,
+        }))}
       />
     </PageShell>
   );
