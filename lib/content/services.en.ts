@@ -274,7 +274,7 @@ export const pillars: Pillar[] = [
     sceneTitle: "One assessment: block the wrong commands, approve the risky ones, produce evidence",
     headline: "AI penetration testing services and LLM red teaming, with a human overseeing every step",
     intro:
-      "AISys provides AI penetration testing services and an LLM red teaming service for chatbots, agents and RAG systems, plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
+      "AISys provides AI penetration testing services and an LLM red teaming service for chatbots, agents and RAG systems (AI agent security testing before launch), plus security testing of web apps, APIs and infrastructure, all on the Hydra platform using AI under human supervision. You describe the target and the authorised scope; the AI plans, runs tools, verifies vulnerabilities and stores evidence for the report. AISys engineers approve every risky command before it runs. The same team also red-teams your chatbots and agents before they go live.",
     // TO CONFIRM: từ khoá "EU AI Act security testing" cần xác nhận AISys có làm kiểm thử/đối chiếu theo EU AI Act không (phạm vi, báo cáo, ai chịu trách nhiệm pháp lý). Repo không có thông tin này nên chưa nhắc "EU AI Act" trong nội dung.
     cta: "Discuss your testing scope",
     ctaNote: "Tell us which systems need testing and what scope is authorised. Every engagement starts with written permission and clear rules.",
