@@ -1,0 +1,79 @@
+{
+  "slug": "github-qubot-agent-learns-between-requests",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "ai-agents",
+  "source": {
+    "name": "GitHub Blog",
+    "title": "What if your data analytics agent can learn in between requests?",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+    "author": "Tobias Tschuemperlin",
+    "date": "2026-12-22"
+  },
+  "en": {
+    "title": "How GitHub's analytics agent gets better between requests, not during them",
+    "description": "GitHub's analytics agent Qubot improves through two background loops: a nightly query library and a weekly log review. What it did and what to copy.",
+    "intro": "Most agents are exactly as good on day 100 as on day one. GitHub's post about Qubot, the Copilot-based agent its teams use to query the company data warehouse, describes a practical way around that: let the agent learn in the background, between user requests, through two scheduled loops.",
+    "sections": [
+      {
+        "heading": "Loop 1: a nightly library of proven queries",
+        "body": [
+          "Every night a job collects recent query history from GitHub's query engines and keeps only the useful part: successful, human-written ad hoc queries with real structure such as joins, grouping and window functions. Output from orchestration tools is filtered out, and near-duplicates that differ only in dates or limits are collapsed into one.",
+          "The remaining queries are ranked by how many people used them, on how many days, how recent they are and how costly they were. An agent then writes a plain-language description of the business question each query answers, so Qubot can search the library by intent and look up a precedent before writing new SQL.",
+          "On GitHub's offline test set, this raised accuracy on hard questions by roughly 20 percentage points compared with the same agent without the library, with no meaningful increase in response time."
+        ]
+      },
+      {
+        "heading": "Loop 2: a weekly review of the agent's own logs",
+        "body": [
+          "Every Qubot conversation leaves a session log: reasoning, tool calls, failed queries, retries and user corrections. Once a week an automation reads those logs in aggregate, looks for recurring failures, checks them against the current code and opens a single pull request with fixes.",
+          "The examples are telling. In one, Qubot kept trying an outdated table path from the data catalog; it eventually succeeded, so no user ever complained, but the weekly review traced the problem to stale documentation and fixed it. In another, guidance assumed column types were the same across databases when they were not."
+        ]
+      },
+      {
+        "heading": "Rules for what the agent is allowed to learn",
+        "body": [
+          "GitHub only keeps a learned item if it is actionable (it changes future behavior), generalizable (it applies to a class of tasks, not one example) and non-obvious (the agent did not already know it). Anything else is treated as noise that costs tokens and can mislead the agent.",
+          "The authors call this a first step toward a self-improving agent. Results for the weekly loop are anecdotal so far, and ranking by popularity may underweight rare but valuable patterns."
+        ]
+      }
+    ],
+    "takeaway": [
+      "The design choice we like most is that learning happens offline and goes through review. The agent does not rewrite its own instructions mid-conversation; it proposes changes as a pull request that a person approves. That keeps improvement auditable and reversible, which matters far more in a business setting than raw speed of learning.",
+      "Any company running agents already has the raw material: logs of what the agent tried, where it failed and where users corrected it. Most teams never read them. A scheduled review that turns those logs into concrete, reviewed changes is one of the cheapest ways to make an agent noticeably better over time, and it is how we approach evaluation and versioning for the agents we deploy."
+    ]
+  },
+  "vi": {
+    "title": "Agent phân tích dữ liệu của GitHub tiến bộ giữa các lần dùng như thế nào",
+    "description": "Qubot, agent phân tích nội bộ của GitHub, tự cải thiện qua hai vòng chạy nền: thư viện truy vấn mỗi đêm và rà log mỗi tuần. Họ làm gì và nên học điều gì.",
+    "intro": "Phần lớn agent ở ngày thứ 100 vẫn giỏi đúng bằng ngày đầu tiên. Bài viết của GitHub về Qubot, agent dựa trên Copilot mà các đội của họ dùng để truy vấn kho dữ liệu công ty, mô tả một cách thực tế để vượt qua điều đó: để agent học ở chế độ nền, giữa các lần người dùng hỏi, qua hai vòng chạy theo lịch.",
+    "sections": [
+      {
+        "heading": "Vòng 1: thư viện truy vấn đã được kiểm chứng, cập nhật mỗi đêm",
+        "body": [
+          "Mỗi đêm, một tác vụ thu thập lịch sử truy vấn gần đây và chỉ giữ phần hữu ích: các truy vấn thành công, do người viết, có cấu trúc thật sự như join, group by hay window function. Truy vấn do công cụ điều phối sinh ra bị loại, các bản gần giống nhau chỉ khác ngày hoặc giới hạn được gộp làm một.",
+          "Các truy vấn còn lại được xếp hạng theo số người dùng, số ngày được dùng, độ mới và chi phí chạy. Sau đó một agent viết mô tả bằng ngôn ngữ thường về câu hỏi kinh doanh mà mỗi truy vấn trả lời, để Qubot tìm theo ý định và tra tiền lệ trước khi viết SQL mới.",
+          "Trên bộ kiểm thử offline của GitHub, cách này tăng độ chính xác với câu hỏi khó khoảng 20 điểm phần trăm so với cùng agent khi không có thư viện, mà thời gian phản hồi gần như không đổi."
+        ]
+      },
+      {
+        "heading": "Vòng 2: mỗi tuần rà lại log của chính agent",
+        "body": [
+          "Mỗi cuộc hội thoại với Qubot để lại log phiên: suy luận, lệnh gọi công cụ, truy vấn lỗi, lần thử lại và chỗ người dùng sửa. Mỗi tuần, một automation đọc tổng hợp các log này, tìm lỗi lặp lại, đối chiếu với mã nguồn hiện tại và mở một pull request duy nhất để sửa.",
+          "Ví dụ rất đáng chú ý. Có lần Qubot liên tục thử một đường dẫn bảng đã cũ trong danh mục dữ liệu; cuối cùng vẫn thành công nên không ai phàn nàn, nhưng vòng rà tuần đã lần ra nguyên nhân là tài liệu lỗi thời và sửa nó. Lần khác, hướng dẫn giả định kiểu cột giống nhau giữa các cơ sở dữ liệu trong khi thực tế không phải vậy."
+        ]
+      },
+      {
+        "heading": "Quy tắc cho những gì agent được học",
+        "body": [
+          "GitHub chỉ giữ một điều học được nếu nó có thể hành động (thay đổi hành vi về sau), khái quát được (áp dụng cho một nhóm việc, không phải một ví dụ) và không hiển nhiên (agent chưa biết). Mọi thứ khác bị coi là nhiễu, tốn token và có thể dẫn agent đi sai.",
+          "Tác giả gọi đây là bước đầu hướng tới agent tự cải thiện. Kết quả của vòng rà tuần hiện mới ở mức ví dụ, và việc xếp hạng theo mức phổ biến có thể bỏ sót những mẫu hiếm nhưng giá trị."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Lựa chọn thiết kế chúng tôi đánh giá cao nhất là việc học diễn ra ngoài giờ và phải qua duyệt. Agent không tự sửa chỉ dẫn của mình giữa cuộc hội thoại; nó đề xuất thay đổi dưới dạng pull request để con người phê duyệt. Nhờ vậy mọi cải tiến đều kiểm tra và hoàn tác được, điều quan trọng hơn nhiều so với tốc độ học trong môi trường doanh nghiệp.",
+      "Doanh nghiệp nào đang chạy agent cũng đã có sẵn nguyên liệu: log những gì agent đã thử, chỗ nó sai và chỗ người dùng sửa. Phần lớn các đội không bao giờ đọc. Một vòng rà định kỳ biến các log đó thành thay đổi cụ thể, có duyệt, là một trong những cách rẻ nhất để agent tốt lên rõ rệt theo thời gian, và cũng là cách chúng tôi làm đánh giá và quản lý phiên bản cho các agent mình triển khai."
+    ]
+  }
+}

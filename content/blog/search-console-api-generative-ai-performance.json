@@ -1,0 +1,77 @@
+{
+  "slug": "search-console-api-generative-ai-performance",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "ai-seo",
+  "source": {
+    "name": "Google Search Central",
+    "title": "Generative AI performance data and platform properties in the Search Console API",
+    "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+    "author": "Daniel Waisberg",
+    "date": "2026-12-09"
+  },
+  "en": {
+    "title": "Search Console API now reports AI Overviews and AI Mode traffic: what to track",
+    "description": "Google added a generativeAi scope to the Search Console API: clicks, impressions and CTR from AI Overviews and AI Mode. What it covers and how to use it.",
+    "intro": "Until now, traffic from AI Overviews and AI Mode was only visible in the Search Console interface. On 9 December 2026 Google opened the same data to the Search Console API, together with support for YouTube, Instagram, TikTok and X profiles. For anyone running SEO reporting on autopilot, this is the change that makes AI search measurable at scale.",
+    "sections": [
+      {
+        "heading": "A new scope for generative AI traffic",
+        "body": [
+          "The Search Analytics API gains an optional scope parameter. Set it to generativeAi and the API returns clicks, impressions and click-through rate from Google's generative AI features: AI Overviews and AI Mode in Search, plus the AI features in Discover.",
+          "It works for web search, multimodal web search and Discover, with history going back to 18 May 2026. Dimensions and filters follow the generative AI reports in the Search Console interface, so you can break results down by page, country, device and date."
+        ]
+      },
+      {
+        "heading": "What is not included",
+        "body": [
+          "Two things are missing: average position and query-level data. You can see which pages earn visibility inside AI answers, but not which searches triggered them or where you appeared in the answer. If a property had no AI impressions in the period, the API simply returns no rows.",
+          "Existing integrations are unaffected. Requests without the new parameter keep returning the same data as before."
+        ]
+      },
+      {
+        "heading": "Social profiles join the same API",
+        "body": [
+          "Platform properties, which let creators and brands see how their YouTube, Instagram, TikTok and X content performs in Google Search, are now available in the Search Console APIs and in the BigQuery bulk export. The Sites API marks them with a platformProperty object containing the platform and, where available, the handle.",
+          "These properties include Search, Discover, News and generative AI performance from the day they were verified. They can be queried through the API, but not added or removed through it."
+        ]
+      }
+    ],
+    "takeaway": [
+      "AI answers are now a channel you can report on, not a black box. The practical first step is to pull generativeAi data by page every day and compare it with classic search: which pages win clicks from AI Overviews, and which earn impressions but no clicks.",
+      "Because there is no query data, page-level analysis matters more. Pages that appear in AI answers tend to give direct, well-structured answers; pages that drop out are a signal to rewrite. This is exactly the loop our AI SEO agent runs: read Search Console data, find the opportunity, rewrite through a quality gate, then measure again."
+    ]
+  },
+  "vi": {
+    "title": "Search Console API đã có dữ liệu AI Overviews và AI Mode: nên theo dõi gì",
+    "description": "Google thêm scope generativeAi vào Search Console API: lượt nhấp, hiển thị, CTR từ AI Overviews và AI Mode. Dữ liệu gồm những gì và nên dùng thế nào.",
+    "intro": "Trước đây, lưu lượng từ AI Overviews và AI Mode chỉ xem được trong giao diện Search Console. Ngày 9/12/2026, Google mở dữ liệu này qua Search Console API, kèm hỗ trợ hồ sơ YouTube, Instagram, TikTok và X. Với ai đang tự động hoá báo cáo SEO, đây là thay đổi giúp đo được tìm kiếm bằng AI ở quy mô lớn.",
+    "sections": [
+      {
+        "heading": "Scope mới cho lưu lượng từ AI",
+        "body": [
+          "Search Analytics API có thêm tham số tuỳ chọn scope. Đặt giá trị generativeAi, API trả về lượt nhấp, lượt hiển thị và CTR từ các tính năng AI tạo sinh của Google: AI Overviews và AI Mode trong Search, cùng các tính năng AI trong Discover.",
+          "Dữ liệu có cho tìm kiếm web, tìm kiếm web đa phương thức và Discover, lịch sử từ ngày 18/5/2026. Chiều dữ liệu và bộ lọc giống báo cáo AI trong giao diện Search Console, nên có thể tách theo trang, quốc gia, thiết bị và ngày."
+        ]
+      },
+      {
+        "heading": "Những gì chưa có",
+        "body": [
+          "Thiếu hai thứ: vị trí trung bình và dữ liệu theo truy vấn. Bạn biết trang nào được hiển thị trong câu trả lời AI, nhưng không biết truy vấn nào kích hoạt và trang nằm ở đâu trong câu trả lời. Nếu trong kỳ không có lượt hiển thị AI nào, API trả về rỗng.",
+          "Các tích hợp đang chạy không bị ảnh hưởng. Request không có tham số mới vẫn trả về dữ liệu như cũ."
+        ]
+      },
+      {
+        "heading": "Hồ sơ mạng xã hội vào chung API",
+        "body": [
+          "Platform properties, loại property giúp nhà sáng tạo và thương hiệu xem nội dung YouTube, Instagram, TikTok, X hoạt động thế nào trên Google Search, nay đã có trong Search Console API và bản xuất hàng loạt sang BigQuery. Sites API đánh dấu chúng bằng đối tượng platformProperty, gồm nền tảng và tên tài khoản nếu có.",
+          "Các property này có dữ liệu Search, Discover, News và AI từ ngày được xác minh. Có thể truy vấn qua API, nhưng chưa thêm hay xoá được qua API."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Câu trả lời AI giờ là một kênh có thể báo cáo, không còn là hộp đen. Bước đầu thực tế là lấy dữ liệu generativeAi theo trang mỗi ngày và so với tìm kiếm thường: trang nào có lượt nhấp từ AI Overviews, trang nào có hiển thị mà không ai nhấp.",
+      "Vì không có dữ liệu truy vấn, phân tích theo trang càng quan trọng. Trang xuất hiện trong câu trả lời AI thường trả lời thẳng, cấu trúc rõ; trang bị rớt là tín hiệu cần viết lại. Đây đúng là vòng lặp mà SEO Agent của chúng tôi chạy: đọc dữ liệu Search Console, tìm cơ hội, viết lại qua Quality Gate, rồi đo lại."
+    ]
+  }
+}

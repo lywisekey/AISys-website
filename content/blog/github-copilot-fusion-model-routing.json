@@ -1,0 +1,77 @@
+{
+  "slug": "github-copilot-fusion-model-routing",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "software-factory",
+  "source": {
+    "name": "GitHub Blog",
+    "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+    "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+    "author": "Cami Williams",
+    "date": "2026-12-17"
+  },
+  "en": {
+    "title": "Copilot Fusion and the end of picking one model: routing, review effort and guardrails",
+    "description": "GitHub Copilot Fusion routes each task to one or several models. How the single, cascade and critique patterns work, plus review effort and org controls.",
+    "intro": "Choosing a model used to be a decision developers made once and lived with. GitHub's Q&A from Copilot Day explains how Copilot Fusion now makes that choice per task, and adds useful detail on code review effort, automations and the controls engineering leaders get.",
+    "sections": [
+      {
+        "heading": "Three ways to combine models",
+        "body": [
+          "Fusion picks a model, or a combination, for each task at the effort level the user selects. It considers the type of work (reasoning, code generation, debugging, tool use) and each model's current health and availability, and only chooses among models the user's plan and organization allow.",
+          "Most requests run on a single model. In a cascade, an efficient model drafts and a judge either accepts the draft or escalates to a stronger model. In a critique, one model drafts, others review in parallel without editing, and the first model revises. Users can see which models handled a response.",
+          "GitHub reports that, in an analysis with Microsoft's AI for Good Lab, Fusion cost 58% less and used 41% less energy than a single top-tier model at maximum effort. Fusion itself carries no extra fee; each model it calls is billed at its normal rate, so higher effort levels can use more credits."
+        ]
+      },
+      {
+        "heading": "Code review that sizes itself",
+        "body": [
+          "Adaptive review effort is now generally available. For each pull request it chooses Lite, Balanced or Max based on complexity and risk, never above the maximum set for the enterprise, organization or repository. GitHub's estimated average cost is about $0.25, $1.50 and $10 per review respectively, and Max runs independent review passes across providers before merging them.",
+          "Adaptive becomes the default from 14 January 2027 wherever no effort level is configured. Three security checks (an AI scan for secrets, dependency vulnerability scanning and license compliance) are available but off by default."
+        ]
+      },
+      {
+        "heading": "Automations, with a human in the loop",
+        "body": [
+          "Automations can run in private and internal repositories on paid plans, authenticate as the organization through a GitHub App with short-lived tokens, and write results as issue or pull request artifacts for a teammate to review before anything ships. For security teams, GitHub's advice is to start with one read-only workflow that has a named owner, a defined scope and a way to stop it."
+        ]
+      }
+    ],
+    "takeaway": [
+      "The shift is from \"which model do we use\" to \"how do we combine models and control cost and risk\". Cascades and critique loops are patterns any team can borrow: let a cheaper model do the first pass, and spend on a stronger model or a second reviewer only where the task warrants it.",
+      "The advice on automations matches what we see in practice: AI agents writing code are most useful when every change lands as a reviewable pull request with a named owner. That is the model our Software Factory runs on, with AISys engineers signing off each step before anything reaches your main branch."
+    ]
+  },
+  "vi": {
+    "title": "Copilot Fusion và chuyện không còn phải chọn một model: định tuyến, mức review và kiểm soát",
+    "description": "GitHub Copilot Fusion chọn một hoặc nhiều model cho từng việc. Cách các mẫu single, cascade, critique hoạt động, kèm mức review code và kiểm soát.",
+    "intro": "Chọn model từng là quyết định lập trình viên đưa ra một lần rồi dùng mãi. Phần hỏi đáp từ sự kiện Copilot Day của GitHub giải thích cách Copilot Fusion giờ đưa ra lựa chọn đó cho từng việc, kèm nhiều chi tiết hữu ích về mức độ review code, automation và các công cụ kiểm soát cho lãnh đạo kỹ thuật.",
+    "sections": [
+      {
+        "heading": "Ba cách kết hợp model",
+        "body": [
+          "Fusion chọn một model, hoặc một tổ hợp, cho từng việc theo mức effort người dùng chọn. Nó xét loại công việc (suy luận, sinh code, gỡ lỗi, dùng công cụ) và tình trạng sẵn sàng của từng model lúc đó, và chỉ chọn trong số model mà gói dịch vụ và tổ chức cho phép.",
+          "Phần lớn request chạy trên một model. Ở mẫu cascade, một model tiết kiệm viết nháp, một model đánh giá sẽ chấp nhận hoặc chuyển lên model mạnh hơn. Ở mẫu critique, một model viết nháp, các model khác review song song mà không sửa, rồi model đầu tiên chỉnh lại. Người dùng xem được model nào đã xử lý câu trả lời.",
+          "GitHub cho biết trong một phân tích cùng Microsoft AI for Good Lab, Fusion rẻ hơn 58% và tốn ít hơn 41% năng lượng so với dùng một model hàng đầu ở mức effort tối đa. Bản thân Fusion không thu thêm phí; mỗi model nó gọi được tính theo giá thường, nên mức effort cao có thể tốn nhiều credit hơn."
+        ]
+      },
+      {
+        "heading": "Review code tự điều chỉnh mức độ",
+        "body": [
+          "Adaptive review effort đã chính thức phát hành. Với mỗi pull request, nó chọn Lite, Balanced hoặc Max theo độ phức tạp và rủi ro, không bao giờ vượt mức tối đa đặt cho doanh nghiệp, tổ chức hay repository. GitHub ước tính chi phí trung bình khoảng 0,25 USD, 1,5 USD và 10 USD mỗi lần review, và mức Max chạy các lượt review độc lập qua nhiều nhà cung cấp rồi gộp lại.",
+          "Từ 14/1/2027, Adaptive thành mặc định ở những nơi chưa cấu hình mức effort. Ba kiểm tra bảo mật (quét secret bằng AI, quét lỗ hổng thư viện phụ thuộc và kiểm tra giấy phép) đã có nhưng mặc định tắt."
+        ]
+      },
+      {
+        "heading": "Automation, có con người trong vòng lặp",
+        "body": [
+          "Automation chạy được trong repository riêng tư và nội bộ ở các gói trả phí, xác thực với tư cách tổ chức qua GitHub App bằng token ngắn hạn, và ghi kết quả thành artifact trong issue hoặc pull request để đồng nghiệp duyệt trước khi phát hành. Với đội bảo mật, GitHub khuyên bắt đầu bằng một workflow chỉ đọc, có người chịu trách nhiệm rõ ràng, phạm vi xác định và cách dừng nó."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Câu hỏi đã chuyển từ \"dùng model nào\" sang \"kết hợp các model ra sao và kiểm soát chi phí, rủi ro thế nào\". Cascade và critique là những mẫu đội nào cũng áp dụng được: để model rẻ làm lượt đầu, chỉ tốn tiền cho model mạnh hơn hoặc người review thứ hai khi việc thật sự cần.",
+      "Lời khuyên về automation khớp với những gì chúng tôi thấy thực tế: AI agent viết code hữu ích nhất khi mọi thay đổi đều thành một pull request có thể review, có người chịu trách nhiệm. Đó cũng là cách Software Factory của chúng tôi vận hành, với kỹ sư AISys nghiệm thu từng bước trước khi bất cứ thứ gì vào nhánh chính của bạn."
+    ]
+  }
+}

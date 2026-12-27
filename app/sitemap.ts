@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, localizePath } from "@/lib/i18n";
+import { getPosts, postDate } from "@/lib/posts";
 import { products, routes, siteConfig } from "@/lib/site";
 
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -34,14 +35,19 @@ const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
 /** Mỗi trang có 2 URL (EN ở gốc, VI dưới /vi), kèm hreflang trỏ lẫn nhau. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
-  return PAGES.flatMap((page) => {
+  const posts = getPosts().filter((p) => p.status === "published");
+  const pages = [
+    ...PAGES.map((p) => ({ ...p, lastModified: LAST_MODIFIED[p.path] })),
+    ...posts.map((p) => ({ path: routes.post(p.slug), changeFrequency: "yearly" as Freq, priority: 0.6, lastModified: postDate(p) })),
+  ];
+  return pages.flatMap((page) => {
     const languages = {
       ...Object.fromEntries(locales.map((l) => [l, u(localizePath(l, page.path))])),
       "x-default": u(page.path), // khớp alternatesFor(): bản EN ở gốc là mặc định
     };
     return locales.map((l) => ({
       url: u(localizePath(l, page.path)),
-      lastModified: new Date(LAST_MODIFIED[page.path]),
+      lastModified: new Date(page.lastModified),
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       alternates: { languages },

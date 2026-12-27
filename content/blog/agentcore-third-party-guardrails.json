@@ -1,0 +1,77 @@
+{
+  "slug": "agentcore-third-party-guardrails",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "topic": "ai-security",
+  "source": {
+    "name": "AWS Machine Learning Blog",
+    "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+    "author": "Dhanil Parwani, Veena Vasudevan, Vinit Anshuman",
+    "date": "2026-12-23"
+  },
+  "en": {
+    "title": "Guardrails outside the agent: what AWS AgentCore's third-party checks get right",
+    "description": "AWS AgentCore now runs third-party guardrails at the gateway, so security checks live outside the agent. How it works and why it matters for AI agents.",
+    "intro": "Most companies that deploy AI agents end up wiring a prompt-injection or data-leak filter into each agent separately. AWS's post on third-party guardrails in Amazon Bedrock AgentCore, now generally available, describes a different design: put the checks in one place in front of every agent, and make the final decision deterministic.",
+    "sections": [
+      {
+        "heading": "One enforcement point at the gateway",
+        "body": [
+          "Requests to agents pass through an AgentCore gateway, which hands them to a policy engine. The policy engine sends the selected content (prompts, model responses or tool interactions) to a guardrail provider, receives the detection result, and evaluates it against Cedar policies. The outcome is allow, deny, or a redacted response.",
+          "Five providers are supported at launch: Check Point AI Guardrails, Netskope AI Guardrails, Rubrik Agent Cloud, SentinelOne Prompt Security and Zscaler AI Guard, with CrowdStrike announced as coming. Results can also be combined with Amazon Bedrock Guardrails in the same policy."
+        ]
+      },
+      {
+        "heading": "Probabilistic detection, deterministic enforcement",
+        "body": [
+          "Detectors are statistical: they return a level or a confidence score. The policy turns that into a hard rule, for example deny when a prompt-injection score is at or above a threshold, or when the security team's existing profile on the provider says the prompt is not allowed.",
+          "Two defaults are worth noting. The policy engine denies by default, so a forbid rule only narrows access that a permit rule already grants. And if the provider is unreachable, times out or rejects the credentials, the request is denied rather than let through."
+        ]
+      },
+      {
+        "heading": "Test before you enforce",
+        "body": [
+          "The walkthrough starts the gateway in a log-only mode. Every request is evaluated, nothing is blocked, and CloudWatch counts how many requests would have been allowed or denied. The team sends benign prompts, prompts that should be blocked and edge cases, tunes the profile on the provider side until the counts match expectations, and only then switches to enforcement.",
+          "Once enforced, a blocked prompt never reaches the agent: the caller gets an HTTP 403 naming the policy that denied it, and the trace records the decision and per-provider latency."
+        ]
+      }
+    ],
+    "takeaway": [
+      "The important idea is architectural, not AWS-specific: security checks should sit outside the agent, where the agent cannot talk its way around them, and the final decision should be a rule, not another model's judgment. Fail-closed behavior and a log-only trial period are the two habits we would copy into any agent deployment.",
+      "Guardrails reduce risk, but they are not proof that an agent is safe. A filter tuned on known attack patterns says little about how your specific agent, with its tools and data access, behaves under a determined attacker. That is what red-teaming before go-live is for, and it is the part of AI security we run with a human approving every risky step."
+    ]
+  },
+  "vi": {
+    "title": "Đặt guardrail bên ngoài agent: AWS AgentCore làm đúng ở điểm nào",
+    "description": "AWS AgentCore cho chạy guardrail của bên thứ ba ngay tại gateway, tách kiểm soát bảo mật khỏi agent. Cách hoạt động và ý nghĩa với bảo mật AI agent.",
+    "intro": "Phần lớn doanh nghiệp triển khai AI agent đều phải gắn bộ lọc prompt injection hay rò rỉ dữ liệu vào từng agent riêng lẻ. Bài viết của AWS về guardrail bên thứ ba trong Amazon Bedrock AgentCore, nay đã chính thức phát hành, mô tả một thiết kế khác: đặt kiểm soát ở một chỗ, đứng trước mọi agent, và để quyết định cuối cùng mang tính tất định.",
+    "sections": [
+      {
+        "heading": "Một điểm thực thi duy nhất tại gateway",
+        "body": [
+          "Request tới agent đi qua AgentCore gateway, rồi được chuyển cho policy engine. Policy engine gửi phần nội dung được chọn (prompt, câu trả lời của model hoặc thao tác với công cụ) tới nhà cung cấp guardrail, nhận kết quả phát hiện và đối chiếu với các policy viết bằng Cedar. Kết quả là cho qua, chặn, hoặc che bớt nội dung trả về.",
+          "Khi ra mắt có năm nhà cung cấp: Check Point AI Guardrails, Netskope AI Guardrails, Rubrik Agent Cloud, SentinelOne Prompt Security và Zscaler AI Guard; CrowdStrike được thông báo sẽ có sau. Kết quả cũng có thể kết hợp với Amazon Bedrock Guardrails trong cùng một policy."
+        ]
+      },
+      {
+        "heading": "Phát hiện theo xác suất, thực thi tất định",
+        "body": [
+          "Bộ phát hiện mang tính thống kê: trả về mức độ hoặc điểm tin cậy. Policy biến kết quả đó thành luật cứng, ví dụ chặn khi điểm prompt injection vượt ngưỡng, hoặc khi profile mà đội bảo mật đã cấu hình sẵn trên nhà cung cấp báo prompt không được phép.",
+          "Có hai mặc định đáng chú ý. Policy engine mặc định là chặn, nên luật forbid chỉ thu hẹp quyền mà luật permit đã cấp. Và nếu nhà cung cấp không phản hồi, quá thời gian hay từ chối thông tin xác thực, request bị chặn chứ không được cho qua."
+        ]
+      },
+      {
+        "heading": "Chạy thử trước khi bật chặn",
+        "body": [
+          "Hướng dẫn bắt đầu với chế độ chỉ ghi log. Mọi request đều được đánh giá nhưng không bị chặn, CloudWatch đếm bao nhiêu request lẽ ra được cho qua hay bị chặn. Đội vận hành gửi prompt bình thường, prompt cần chặn và các trường hợp sát ranh giới, chỉnh profile phía nhà cung cấp tới khi số liệu khớp kỳ vọng, rồi mới chuyển sang chế độ thực thi.",
+          "Khi đã bật, prompt bị chặn không bao giờ tới được agent: phía gọi nhận HTTP 403 kèm tên policy đã chặn, còn trace ghi lại quyết định và độ trễ của từng nhà cung cấp."
+        ]
+      }
+    ],
+    "takeaway": [
+      "Ý tưởng quan trọng nằm ở kiến trúc, không riêng gì AWS: kiểm soát bảo mật nên nằm ngoài agent, nơi agent không thể lách qua, và quyết định cuối cùng phải là luật chứ không phải phán đoán của một model khác. Chặn khi lỗi và giai đoạn chạy thử chỉ ghi log là hai thói quen chúng tôi khuyên áp dụng cho mọi dự án agent.",
+      "Guardrail giảm rủi ro, nhưng không chứng minh được agent an toàn. Bộ lọc được tinh chỉnh trên các mẫu tấn công đã biết nói rất ít về cách agent cụ thể của bạn, với công cụ và quyền truy cập dữ liệu riêng, phản ứng trước một kẻ tấn công quyết tâm. Đó là lý do cần red-teaming trước khi go-live, phần việc chúng tôi làm với con người duyệt từng bước rủi ro."
+    ]
+  }
+}

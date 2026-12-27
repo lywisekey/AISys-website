@@ -30,6 +30,7 @@ export const routes = {
   services: "/services",
   privacy: "/privacy",
   blog: "/blog",
+  post: (slug: string) => `/blog/${slug}`,
   about: "/about",
   contact: "/contact",
 } as const;

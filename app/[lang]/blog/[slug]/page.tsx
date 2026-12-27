@@ -1,0 +1,265 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { SiteFooter } from "@/components/FooterCTA";
+import { formatFeedDate } from "@/components/blog/date";
+import { TopicChip } from "@/components/blog/FeedCard";
+import { TopicVisual } from "@/components/blog/TopicVisual";
+import { BookingLink, Container } from "@/components/ui/primitives";
+import { buttonStyles } from "@/components/ui/styles";
+import { alternatesFor, localizePath, ogLocale, type Locale } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
+import { breadcrumbJsonLd, crumbNames } from "@/lib/jsonld";
+import { getPost, getPosts, postDate, readingMinutes, type Post } from "@/lib/posts";
+import { getProduct, routes, siteConfig } from "@/lib/site";
+
+/** Cache Components cần ít nhất một param; khi chưa có bài nào thì dùng placeholder (trang sẽ 404). */
+export function generateStaticParams() {
+  const posts = getPosts();
+  return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "__none__" }];
+}
+
+const T = {
+  en: {
+    back: "All posts",
+    draft: "Draft: only visible in local preview. Not published on aisys.vn yet.",
+    min: (n: number) => `${n} min read`,
+    basedOn: "Based on",
+    take: "What it means for your business",
+    takeBy: "AISys's view",
+    source: "Source",
+    sourceNote:
+      "This article is AISys's own summary and commentary. The original article and its images belong to their authors; read it for the full details.",
+    readOriginal: "Read the original",
+    related: "Related solution",
+    learn: "Learn more",
+    contact: "Talk to an engineer",
+    more: "More from the blog",
+  },
+  vi: {
+    back: "Tất cả bài viết",
+    draft: "Bản nháp: chỉ hiện khi xem thử trên máy. Chưa đăng trên aisys.vn.",
+    min: (n: number) => `${n} phút đọc`,
+    basedOn: "Dựa trên",
+    take: "Ý nghĩa với doanh nghiệp",
+    takeBy: "Góc nhìn AISys",
+    source: "Nguồn",
+    sourceNote:
+      "Bài viết này là phần tóm tắt và nhận định riêng của AISys. Bài gốc và hình ảnh thuộc về tác giả; đọc bài gốc để xem đầy đủ chi tiết.",
+    readOriginal: "Đọc bài gốc",
+    related: "Giải pháp liên quan",
+    learn: "Tìm hiểu thêm",
+    contact: "Trao đổi với kỹ sư",
+    more: "Bài viết khác",
+  },
+};
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const lang = await getLang();
+  const post = getPost(slug);
+  // gọi notFound() ở metadata để trả đúng HTTP 404 thay vì 200 + giao diện 404
+  if (!post) notFound();
+  const b = post[lang];
+  return {
+    title: { absolute: `${b.title} | ${siteConfig.name}` },
+    description: b.description,
+    alternates: alternatesFor(lang, routes.post(slug)),
+    openGraph: {
+      type: "article",
+      title: b.title,
+      description: b.description,
+      locale: ogLocale[lang],
+      publishedTime: postDate(post),
+    },
+    robots: post.status === "draft" ? { index: false, follow: false } : undefined,
+  };
+}
+
+function articleJsonLd(post: Post, lang: Locale) {
+  const b = post[lang];
+  const url = `${siteConfig.url}${localizePath(lang, routes.post(post.slug))}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: b.title,
+    description: b.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: lang === "vi" ? "vi-VN" : "en",
+    datePublished: postDate(post),
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, logo: `${siteConfig.url}/apple-icon.png` },
+    isBasedOn: {
+      "@type": "CreativeWork",
+      name: post.source.title,
+      url: post.source.url,
+      ...(post.source.author ? { author: post.source.author } : {}),
+      publisher: post.source.name,
+      datePublished: post.source.date,
+    },
+  };
+}
+
+/** Đọc `params` bên trong <Suspense> giống các trang động khác. */
+export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-dvh" />}>
+      <PostContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]">["params"] }) {
+  const { slug } = await params;
+  const lang = await getLang();
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const t = T[lang];
+  const b = post[lang];
+  const product = getProduct(post.topic);
+  const href = (p: string) => localizePath(lang, p);
+  const others = getPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 3);
+  const crumbs = [
+    { name: crumbNames.blog[lang], path: routes.blog },
+    { name: b.title, path: routes.post(post.slug) },
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(post, lang)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(lang, crumbs)) }} />
+      <main>
+        <Container className="py-24 sm:py-32">
+          <div className="mx-auto max-w-3xl">
+            <Link href={href(routes.blog)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+              <ArrowLeft className="size-4" /> {t.back}
+            </Link>
+
+            {post.status === "draft" && (
+              <p className="mt-6 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-600 dark:text-amber-300">
+                {t.draft}
+              </p>
+            )}
+
+            <header className="mt-10">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-subtle">
+                <TopicChip topic={post.topic} />
+                <time dateTime={postDate(post)}>{formatFeedDate(postDate(post), lang)}</time>
+                <span aria-hidden>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="size-3.5" /> {t.min(readingMinutes(post, lang))}
+                </span>
+              </div>
+              <h1 className="mt-5 text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-fg sm:text-5xl">{b.title}</h1>
+              <p className="mt-5 text-sm text-muted">
+                {t.basedOn}{" "}
+                <a href={post.source.url} target="_blank" rel="noopener noreferrer" className="text-fg underline-offset-4 hover:underline">
+                  {post.source.name}
+                </a>
+                {post.source.author ? ` · ${post.source.author}` : ""}
+              </p>
+            </header>
+
+            <div className="relative mt-10 h-48 overflow-hidden rounded-2xl border border-line sm:h-64">
+              <TopicVisual topic={post.topic} />
+            </div>
+
+            <article className="mt-12 text-[17px] leading-[1.75] text-muted">
+              <p className="text-lg leading-relaxed text-fg sm:text-xl">{b.intro}</p>
+
+              {b.sections.map((s) => (
+                <section key={s.heading} className="mt-12">
+                  <h2 className="text-balance text-2xl font-semibold tracking-[-0.02em] text-fg">{s.heading}</h2>
+                  {s.body.map((para, i) => (
+                    <p key={i} className="mt-4">
+                      {para}
+                    </p>
+                  ))}
+                </section>
+              ))}
+
+              <section className="mt-14 rounded-2xl border border-accent/30 bg-accent/[0.05] p-6 sm:p-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-soft">{t.takeBy}</p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-fg">{t.take}</h2>
+                {b.takeaway.map((para, i) => (
+                  <p key={i} className="mt-4">
+                    {para}
+                  </p>
+                ))}
+              </section>
+            </article>
+
+            {/* nguồn: ghi rõ tác giả, link sang bài gốc */}
+            <aside className="mt-10 rounded-2xl border border-line bg-surface p-6">
+              <p className="text-xs font-medium uppercase tracking-wider text-subtle">{t.source}</p>
+              <p className="mt-3 font-medium text-fg">{post.source.title}</p>
+              <p className="mt-1 text-sm text-muted">
+                {post.source.name}
+                {post.source.author ? ` · ${post.source.author}` : ""} · {formatFeedDate(post.source.date, lang)}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-subtle">{t.sourceNote}</p>
+              <a
+                href={post.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${buttonStyles.secondary} group mt-5`}
+              >
+                {t.readOriginal}
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </aside>
+
+            {product && (
+              <aside className="mt-6 flex flex-col gap-5 rounded-2xl border border-line p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-subtle">{t.related}</p>
+                  <p className="mt-2 flex items-center gap-2 font-medium text-fg">
+                    <span className="size-2 rounded-full" style={{ backgroundColor: product.tint }} />
+                    {product.name}
+                  </p>
+                  <p className="mt-1 max-w-md text-sm text-muted">{product.short[lang]}</p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <Link href={href(product.href)} className={buttonStyles.secondary}>
+                    {t.learn}
+                  </Link>
+                  <BookingLink topic={product.name} className={`${buttonStyles.primary} group`}>
+                    {t.contact} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                  </BookingLink>
+                </div>
+              </aside>
+            )}
+
+            {others.length > 0 && (
+              <section className="mt-20 border-t border-line pt-10">
+                <h2 className="text-lg font-semibold text-fg">{t.more}</h2>
+                <ul className="mt-4 divide-y divide-line">
+                  {others.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={href(routes.post(p.slug))} className="group flex items-start justify-between gap-4 py-4">
+                        <span>
+                          <span className="block font-medium text-fg group-hover:underline group-hover:underline-offset-4">{p[lang].title}</span>
+                          <span className="mt-1 block text-xs text-subtle">
+                            {formatFeedDate(postDate(p), lang)} · {getProduct(p.topic)?.name}
+                          </span>
+                        </span>
+                        <ArrowRight className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        </Container>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
