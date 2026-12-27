@@ -7,6 +7,10 @@ import { ogImageAlt } from "@/lib/seo";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Đọc logo một lần lúc nạp module (theo docs Next 16); đọc file trong hàm Image() bị cacheComponents coi là IO chưa cache → 500.
+const logo = await readFile(join(process.cwd(), "public/brand/aisys-logo-dark.png"), "base64");
+const src = `data:image/png;base64,${logo}`;
+
 /** Một ảnh cho mỗi ngôn ngữ để alt (og:image:alt / twitter:image:alt) được dịch. */
 export async function generateImageMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -14,8 +18,6 @@ export async function generateImageMetadata({ params }: { params: Promise<{ lang
 }
 
 export default async function Image() {
-  const logo = await readFile(join(process.cwd(), "public/brand/aisys-logo-dark.png"));
-  const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 88, background: "#050507", color: "#fafafa" }}>
