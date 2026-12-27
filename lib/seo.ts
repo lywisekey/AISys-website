@@ -86,11 +86,12 @@ export const pageMeta = {
 } satisfies Record<string, Meta>;
 
 export const solutionMeta: Record<ProductSlug, Meta> = {
+  // Title ai-agents đã được chủ site duyệt ngày 2026-12-27; không tự đổi lại.
   // TO CONFIRM: "AI agent development company Germany / Netherlands / Poland" — việc cần làm là ngoài site (tạo hồ sơ danh bạ: cần pháp nhân, địa chỉ, người đại diện hồ sơ). Chưa tạo trang quốc gia vì repo không có khách hàng nào ở các nước đó.
   "ai-agents": {
     title: {
-      en: "Enterprise AI Agents Development Company | AISys",
-      vi: "Công ty phát triển AI Agent cho doanh nghiệp | AISys",
+      en: "Custom AI Agent Development for Enterprises | AISys",
+      vi: "Phát triển AI Agent riêng cho doanh nghiệp | AISys",
     },
     description: {
       en: "AI agent development company: enterprise AI agents development on Nexa, running business tasks 24/7, wired into your CRM, ERP and docs, with approvals.",
