@@ -12,6 +12,7 @@
   },
   "en": {
     "title": "Search Console API now reports AI Overviews and AI Mode traffic: what to track",
+    "metaTitle": "Search Console API Now Reports AI Overviews",
     "description": "Google added a generativeAi scope to the Search Console API: clicks, impressions and CTR from AI Overviews and AI Mode. What it covers and how to use it.",
     "intro": "Until now, traffic from AI Overviews and AI Mode was only visible in the Search Console interface. On 9 December 2026 Google opened the same data to the Search Console API, together with support for YouTube, Instagram, TikTok and X profiles. For anyone running SEO reporting on autopilot, this is the change that makes AI search measurable at scale.",
     "sections": [
@@ -44,6 +45,7 @@
   },
   "vi": {
     "title": "Search Console API đã có dữ liệu AI Overviews và AI Mode: nên theo dõi gì",
+    "metaTitle": "Search Console API có dữ liệu AI Overviews",
     "description": "Google thêm scope generativeAi vào Search Console API: lượt nhấp, hiển thị, CTR từ AI Overviews và AI Mode. Dữ liệu gồm những gì và nên dùng thế nào.",
     "intro": "Trước đây, lưu lượng từ AI Overviews và AI Mode chỉ xem được trong giao diện Search Console. Ngày 9/12/2026, Google mở dữ liệu này qua Search Console API, kèm hỗ trợ hồ sơ YouTube, Instagram, TikTok và X. Với ai đang tự động hoá báo cáo SEO, đây là thay đổi giúp đo được tìm kiếm bằng AI ở quy mô lớn.",
     "sections": [

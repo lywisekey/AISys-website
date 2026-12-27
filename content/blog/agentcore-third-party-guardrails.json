@@ -12,6 +12,7 @@
   },
   "en": {
     "title": "Guardrails outside the agent: what AWS AgentCore's third-party checks get right",
+    "metaTitle": "AWS AgentCore Guardrails Outside the Agent",
     "description": "AWS AgentCore now runs third-party guardrails at the gateway, so security checks live outside the agent. How it works and why it matters for AI agents.",
     "intro": "Most companies that deploy AI agents end up wiring a prompt-injection or data-leak filter into each agent separately. AWS's post on third-party guardrails in Amazon Bedrock AgentCore, now generally available, describes a different design: put the checks in one place in front of every agent, and make the final decision deterministic.",
     "sections": [
@@ -44,6 +45,7 @@
   },
   "vi": {
     "title": "Đặt guardrail bên ngoài agent: AWS AgentCore làm đúng ở điểm nào",
+    "metaTitle": "Guardrail ngoài agent: bài học AWS AgentCore",
     "description": "AWS AgentCore cho chạy guardrail của bên thứ ba ngay tại gateway, tách kiểm soát bảo mật khỏi agent. Cách hoạt động và ý nghĩa với bảo mật AI agent.",
     "intro": "Phần lớn doanh nghiệp triển khai AI agent đều phải gắn bộ lọc prompt injection hay rò rỉ dữ liệu vào từng agent riêng lẻ. Bài viết của AWS về guardrail bên thứ ba trong Amazon Bedrock AgentCore, nay đã chính thức phát hành, mô tả một thiết kế khác: đặt kiểm soát ở một chỗ, đứng trước mọi agent, và để quyết định cuối cùng mang tính tất định.",
     "sections": [

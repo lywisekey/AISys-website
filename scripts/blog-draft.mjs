@@ -77,6 +77,7 @@ const page = {
 // ---------- 2. Gọi Claude ----------
 const Body = z.object({
   title: z.string().describe("Our own headline, not the original's. 50-75 characters."),
+  metaTitle: z.string().describe("Short title for the <title> tag, at most 52 characters (the site appends ' | AISys')."),
   description: z.string().describe("Meta description, 120-155 characters."),
   intro: z.string().describe("2-3 sentences: what the original covers and why a business reader should care."),
   sections: z
@@ -184,4 +185,6 @@ console.log(`Preview:     http://localhost:3000/blog/${slug}  (and /vi/blog/${sl
 for (const l of ["en", "vi"]) {
   const d = post[l].description.length;
   if (d < 120 || d > 155) console.warn(`Note: ${l} description is ${d} characters (target 120-155).`);
+  const m = post[l].metaTitle?.length ?? 0;
+  if (m < 1 || m > 52) console.warn(`Note: ${l} metaTitle is ${m} characters (target 1-52).`);
 }

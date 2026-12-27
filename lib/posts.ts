@@ -17,6 +17,8 @@ export type PostSection = { heading: string; body: string[] };
 
 export type PostBody = {
   title: string;
+  /** title thẻ <title> (không gồm tên brand), để tổng độ dài kèm " | AISys" ≤ 60 ký tự; thiếu thì dùng `title` */
+  metaTitle?: string;
   /** meta description, 120–155 ký tự */
   description: string;
   /** đoạn mở đầu: bài gốc nói gì, vì sao đáng đọc */

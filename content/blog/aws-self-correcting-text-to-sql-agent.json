@@ -12,6 +12,7 @@
   },
   "en": {
     "title": "Asking your database in plain language: lessons from AWS's Text-to-SQL agent",
+    "metaTitle": "Lessons from AWS's Text-to-SQL Agent",
     "description": "AWS built a Text-to-SQL agent that fixes its own failed queries and caches repeat questions. What worked, what didn't, and what it teaches about AI agents.",
     "intro": "Letting staff ask a database questions in plain language is one of the most requested AI use cases, and one of the hardest to run reliably. An AWS post walks through a complete, deployable Text-to-SQL agent and, more usefully, reports what went wrong while building it. The lessons apply well beyond AWS.",
     "sections": [
@@ -45,6 +46,7 @@
   },
   "vi": {
     "title": "Hỏi cơ sở dữ liệu bằng tiếng thường: bài học từ agent Text-to-SQL của AWS",
+    "metaTitle": "Bài học từ agent Text-to-SQL của AWS",
     "description": "AWS dựng agent Text-to-SQL tự sửa câu truy vấn lỗi và lưu đệm câu hỏi lặp lại. Cái gì hiệu quả, cái gì không, và bài học cho việc triển khai AI agent.",
     "intro": "Cho nhân viên hỏi cơ sở dữ liệu bằng ngôn ngữ thường là một trong những nhu cầu AI được nhắc tới nhiều nhất, và cũng thuộc loại khó vận hành ổn định nhất. Một bài viết của AWS trình bày trọn vẹn một agent Text-to-SQL có thể triển khai ngay, và quan trọng hơn, kể lại những chỗ sai trong lúc xây dựng. Các bài học này đúng cả khi bạn không dùng AWS.",
     "sections": [
