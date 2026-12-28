@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { I18nProvider } from "@/components/I18nProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
@@ -116,6 +117,16 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
           <CookieConsent />
           {process.env.NODE_ENV === "production" && <WebVitals />}
+          {/* Chat widget (ringo.dxvn.tech): nạp khi trình duyệt rảnh sau lúc tải trang, không làm chậm LCP.
+              Domain phải có trong CSP (script-src, frame-src) và Permissions-Policy (microphone) ở next.config.ts. */}
+          <Script
+            src="https://ringo.dxvn.tech/widget.js"
+            strategy="lazyOnload"
+            data-widget-key="7603ba6d-04be-4b7f-bb13-915e01cc8b89"
+            data-color="#0f766e"
+            data-label="Chat"
+            data-theme="light"
+          />
         </I18nProvider>
       </body>
     </html>

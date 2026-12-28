@@ -90,8 +90,8 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          // Mobile: một dải thấp sát đáy để không che nút chính của trang (audit F15); từ sm trở lên là thẻ ở góc phải.
-          className="fixed inset-x-2 bottom-2 z-50 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:block sm:max-w-sm sm:p-4"
+          // Mobile: một dải thấp, nằm phía trên nút chat (nút chat 60px ở góc phải-dưới); từ sm: thẻ ở góc TRÁI để không đè nút chat.
+          className="fixed inset-x-2 bottom-[92px] z-50 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:block sm:max-w-sm sm:p-4"
         >
           <p className="min-w-0 flex-1 text-xs leading-snug text-muted sm:text-sm sm:leading-relaxed">
             <span className="sm:hidden">{t.short}</span>

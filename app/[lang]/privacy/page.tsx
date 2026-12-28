@@ -55,6 +55,11 @@ function BodyEn() {
           don&apos;t store it in any database: it exists only as an email in that mailbox, and we delete it when you ask.
         </p>
         <p>
+          <strong>Chat.</strong> The chat button opens a chat window served by <strong>ringo.dxvn.tech</strong>. The window is loaded
+          from that service on every page, so your browser connects to it even if you never open the chat. If you write in it, your
+          messages are sent to that service so we can reply.
+        </p>
+        <p>
           <strong>Browser storage.</strong> The site keeps one value in your browser: your analytics choice (
           <code className="font-mono text-sm">aisys-consent</code>). It never leaves your device.
         </p>
@@ -74,10 +79,11 @@ function BodyEn() {
       <Section title="2. Why we need it">
         <p>Form data is used only to answer your request. Nothing else, and never passed to a third party.</p>
         <p>Analytics data, when analytics is on, is used only to see which pages are useful and improve the site.</p>
+        <p>Chat messages are used only to answer you.</p>
       </Section>
 
       <Section title="3. Who else sees it">
-        <p>Three parties, each only as far as it needs to:</p>
+        <p>Four parties, each only as far as it needs to:</p>
         <ul>
           <li>
             <strong>Vercel</strong>: where the site runs; it handles the request when you submit the form.
@@ -88,8 +94,11 @@ function BodyEn() {
           <li>
             <strong>Google</strong>: Google Analytics, only when analytics is on; it receives page views and device information.
           </li>
+          <li>
+            <strong>ringo.dxvn.tech</strong>: the chat service; it loads the chat window and receives the messages you send in it.
+          </li>
         </ul>
-        <p>All three may process data outside Vietnam. We don&apos;t sell, trade or share your data with anyone else.</p>
+        <p>Vercel, Resend and Google may process data outside Vietnam. We don&apos;t sell, trade or share your data with anyone else.</p>
       </Section>
 
       <Section title="4. How long we keep it">
@@ -137,6 +146,11 @@ function BodyVi() {
             chúng tôi xoá.
           </p>
           <p>
+            <strong>Chat.</strong> Nút chat mở cửa sổ chat do <strong>ringo.dxvn.tech</strong> cung cấp. Cửa sổ này được tải từ dịch vụ
+            đó trên mọi trang, nên trình duyệt của bạn kết nối tới dịch vụ kể cả khi bạn không mở chat. Nếu bạn nhắn tin, nội dung tin
+            nhắn được gửi tới dịch vụ đó để chúng tôi trả lời.
+          </p>
+          <p>
             <strong>Lưu trữ trong trình duyệt.</strong> Trang lưu một giá trị trong trình duyệt của bạn: lựa chọn về analytics (
             <code className="font-mono text-sm">aisys-consent</code>). Giá trị này không rời khỏi máy bạn.
           </p>
@@ -156,10 +170,11 @@ function BodyVi() {
         <Section title="2. Vì sao chúng tôi cần">
           <p>Dữ liệu từ biểu mẫu chỉ dùng để trả lời yêu cầu của bạn. Không dùng vào việc gì khác, không gửi cho bên thứ ba.</p>
           <p>Dữ liệu analytics, khi analytics được bật, chỉ dùng để biết trang nào hữu ích và cải thiện website.</p>
+          <p>Tin nhắn chat chỉ dùng để trả lời bạn.</p>
         </Section>
 
         <Section title="3. Ai khác nhìn thấy">
-          <p>Ba bên, mỗi bên chỉ trong phạm vi cần thiết:</p>
+          <p>Bốn bên, mỗi bên chỉ trong phạm vi cần thiết:</p>
           <ul>
             <li>
               <strong>Vercel</strong>: nơi website chạy, xử lý yêu cầu khi bạn gửi biểu mẫu.
@@ -170,8 +185,11 @@ function BodyVi() {
             <li>
               <strong>Google</strong>: Google Analytics, chỉ khi analytics được bật; nhận lượt xem trang và thông tin thiết bị.
             </li>
+            <li>
+              <strong>ringo.dxvn.tech</strong>: dịch vụ chat; tải cửa sổ chat và nhận tin nhắn bạn gửi trong đó.
+            </li>
           </ul>
-          <p>Cả ba có thể xử lý dữ liệu ngoài Việt Nam. Chúng tôi không bán, trao đổi hay chia sẻ dữ liệu của bạn với ai khác.</p>
+          <p>Vercel, Resend và Google có thể xử lý dữ liệu ngoài Việt Nam. Chúng tôi không bán, trao đổi hay chia sẻ dữ liệu của bạn với ai khác.</p>
         </Section>
 
         <Section title="4. Lưu trong bao lâu">

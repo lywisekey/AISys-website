@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=(), payment=()" },
+          // microphone chỉ cho iframe chat (ringo.dxvn.tech) dùng, để gửi tin nhắn thoại; trang chính vẫn không có quyền.
+          { key: "Permissions-Policy", value: 'geolocation=(), microphone=("https://ringo.dxvn.tech"), camera=(), payment=()' },
           // Không dùng includeSubDomains: chưa chắc mọi subdomain của aisys.vn đều có HTTPS (quyết định 2026-12-27).
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
           // CSP áp dụng thật (audit F5): đã chạy Report-Only và crawl 15 trang × 2 vùng (US, DE có bấm Allow) ngày 2026-12-28, không có vi phạm.
@@ -28,7 +29,9 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://ringo.dxvn.tech`,
+              // khung chat là iframe từ ringo.dxvn.tech
+              "frame-src https://ringo.dxvn.tech",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
