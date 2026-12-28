@@ -223,26 +223,8 @@ section[id] {
 }
 
 /* ───────── Hero stage (components/visuals/HeroStage.tsx) ───────── */
-/* cả "sàn" agent trôi nhẹ qua lại để có cảm giác camera lướt qua */
-@keyframes hs-drift {
-  from {
-    transform: translate3d(-40px, 0, 0);
-  }
-  to {
-    transform: translate3d(40px, -18px, 0);
-  }
-}
-.hs-drift {
-  animation: hs-drift 18s ease-in-out infinite alternate;
-}
 .hero-stage[data-paused] * {
   animation-play-state: paused !important;
-}
-/* làm mờ phần xa của mặt phẳng (phía trên) và phần dưới cùng, giữ rõ dải giữa */
-.hero-stage-blur {
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 42%, transparent 72%, #000 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
