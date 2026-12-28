@@ -55,9 +55,8 @@ function BodyEn() {
           don&apos;t store it in any database: it exists only as an email in that mailbox, and we delete it when you ask.
         </p>
         <p>
-          <strong>Browser storage.</strong> The site keeps two values in your browser: light or dark theme (
-          <code className="font-mono text-sm">aisys-theme</code>) and your analytics choice (
-          <code className="font-mono text-sm">aisys-consent</code>). Neither leaves your device.
+          <strong>Browser storage.</strong> The site keeps one value in your browser: your analytics choice (
+          <code className="font-mono text-sm">aisys-consent</code>). It never leaves your device.
         </p>
         <p>
           <strong>Analytics.</strong> We use Google Analytics 4 to see which pages people read, in aggregate. If you are in
@@ -138,9 +137,8 @@ function BodyVi() {
             chúng tôi xoá.
           </p>
           <p>
-            <strong>Lưu trữ trong trình duyệt.</strong> Trang lưu hai giá trị trong trình duyệt của bạn: giao diện sáng hay tối (
-            <code className="font-mono text-sm">aisys-theme</code>) và lựa chọn về analytics (
-            <code className="font-mono text-sm">aisys-consent</code>). Cả hai không rời khỏi máy bạn.
+            <strong>Lưu trữ trong trình duyệt.</strong> Trang lưu một giá trị trong trình duyệt của bạn: lựa chọn về analytics (
+            <code className="font-mono text-sm">aisys-consent</code>). Giá trị này không rời khỏi máy bạn.
           </p>
           <p>
             <strong>Analytics.</strong> Chúng tôi dùng Google Analytics 4 để biết tổng quan trang nào được đọc. Nếu bạn ở Việt Nam,

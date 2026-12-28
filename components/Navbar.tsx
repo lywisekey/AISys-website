@@ -7,7 +7,6 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useHref, useLang } from "@/components/I18nProvider";
 import { Logo } from "@/components/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { BookingLink, buttonStyles } from "@/components/ui/primitives";
 import { localizePath, locales, stripLocale } from "@/lib/i18n";
 import { navItems, products, routes } from "@/lib/site";
@@ -201,7 +200,6 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LangSwitch className="hidden sm:flex" />
-          <ThemeToggle />
           <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>{t.contact}</BookingLink>
           <button
             type="button"
