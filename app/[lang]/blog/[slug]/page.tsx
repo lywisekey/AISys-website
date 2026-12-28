@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
@@ -114,16 +113,11 @@ function articleJsonLd(post: Post, lang: Locale) {
   };
 }
 
-/** Đọc `params` bên trong <Suspense> giống các trang động khác. */
-export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
-      <PostContent params={params} />
-    </Suspense>
-  );
-}
-
-async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]">["params"] }) {
+/**
+ * Đọc `params` ngay ở page, không bọc <Suspense>: mọi slug đều có trong generateStaticParams nên trang dựng tĩnh trọn vẹn,
+ * và <main> nằm thẳng trong HTML thay vì trong <div hidden> chờ JavaScript (audit F2). Slug lạ → notFound().
+ */
+export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { slug } = await params;
   const lang = await getLang();
   const post = getPost(slug);

@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useHref, useLang } from "@/components/I18nProvider";
 import { buttonStyles } from "@/components/ui/styles";
 import { routes, siteConfig } from "@/lib/site";
@@ -84,8 +83,13 @@ export function ContactForm() {
   const lang = useLang();
   const t = T[lang];
   const href = useHref();
-  const topic = useSearchParams().get("topic")?.slice(0, 120) ?? "";
-  const [f, setF] = useState<Fields>(() => ({ ...EMPTY, line: topic ? `${t.topic}: ${topic}\n` : "" }));
+  const [f, setF] = useState<Fields>(EMPTY);
+  // Đọc ?topic= sau khi mount (không dùng useSearchParams) để form được render sẵn trong HTML tĩnh, không phải chờ Suspense (audit F4).
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic")?.slice(0, 120);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ chạy một lần khi mount, điền sẵn từ URL
+    if (topic) setF((prev) => (prev.line ? prev : { ...prev, line: `${t.topic}: ${topic}\n` }));
+  }, [t.topic]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 

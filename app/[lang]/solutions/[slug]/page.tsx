@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
@@ -93,16 +92,11 @@ function SectionTitle({ eyebrow, title, note }: { eyebrow: string; title: string
   );
 }
 
-/** Đọc `params` bên trong <Suspense> để App Shell dùng chung cho mọi link (Instant Navigations). */
-export default function SolutionPage({ params }: PageProps<"/[lang]/solutions/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
-      <SolutionContent params={params} />
-    </Suspense>
-  );
-}
-
-async function SolutionContent({ params }: { params: PageProps<"/[lang]/solutions/[slug]">["params"] }) {
+/**
+ * Đọc `params` ngay ở page, không bọc <Suspense>: mọi slug đều có trong generateStaticParams nên trang dựng tĩnh trọn vẹn,
+ * và <main> nằm thẳng trong HTML thay vì trong <div hidden> chờ JavaScript (audit F2). Slug lạ → notFound().
+ */
+export default async function SolutionPage({ params }: PageProps<"/[lang]/solutions/[slug]">) {
   const { slug } = await params;
   const lang = await getLang();
   const t = T[lang];

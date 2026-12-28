@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Clock, FileLock2, Mail, MapPin, MessagesSquare, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageShell } from "@/components/PageShell";
@@ -104,9 +103,7 @@ export default async function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.06} className="order-1 rounded-2xl border border-line bg-surface p-5 sm:p-8 lg:order-2">
-          <Suspense fallback={<div className="h-[520px]" />}>
-            <ContactForm />
-          </Suspense>
+          <ContactForm />
         </Reveal>
       </div>
     </PageShell>
