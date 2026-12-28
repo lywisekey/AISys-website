@@ -83,6 +83,16 @@ export const pageMeta = {
       vi: "Website aisys.vn thu thập gì, dùng vào việc gì, ai khác nhìn thấy và bạn có quyền gì với dữ liệu của mình. Viết rõ ràng, đúng với những gì chúng tôi làm.",
     },
   },
+  security: {
+    title: {
+      en: "Security & Data Protection: How AISys Handles Data | AISys",
+      vi: "Bảo mật & bảo vệ dữ liệu: AISys xử lý dữ liệu thế nào",
+    },
+    description: {
+      en: "On-prem option, scoped access, two-factor login, human approval, encrypted credentials and run logs. What to ask AISys for your GDPR or security review.",
+      vi: "Tuỳ chọn on-prem, quyền truy cập giới hạn, xác thực hai lớp, người duyệt bước rủi ro, mã hoá thông tin đăng nhập và nhật ký. Cần gì để đánh giá GDPR.",
+    },
+  },
 } satisfies Record<string, Meta>;
 
 export const solutionMeta: Record<ProductSlug, Meta> = {

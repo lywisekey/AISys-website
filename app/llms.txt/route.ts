@@ -23,6 +23,7 @@ export function GET() {
     `- [Services: how to work with ${siteConfig.name}](${u(routes.services)}): Discovery & Proposal, fixed-scope project, or monthly engineers`,
     `- [About](${u(routes.about)}): the team and how we work`,
     `- [Contact](${u(routes.contact)}): engineers reply within 24 business hours`,
+    `- [Security & data protection](${u(routes.security)}): on-prem option, access controls, approvals, credentials and what to ask for a GDPR review`,
     `- [Privacy policy](${u(routes.privacy)})`,
     "",
     ...(posts.length

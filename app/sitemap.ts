@@ -11,14 +11,15 @@ type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
  * /blog là danh sách tự cập nhật theo cron; ngày dưới đây chỉ là lần sửa mã nguồn trang.
  */
 const LAST_MODIFIED: Record<string, string> = {
-  [routes.home]: "2026-12-26",
-  [routes.solutions]: "2026-12-26",
-  ...Object.fromEntries(products.map((p) => [p.href, "2026-12-27"])),
-  [routes.services]: "2026-12-27",
-  [routes.contact]: "2026-12-26",
-  [routes.about]: "2026-12-26",
+  [routes.home]: "2026-12-28",
+  [routes.solutions]: "2026-12-28",
+  ...Object.fromEntries(products.map((p) => [p.href, "2026-12-28"])),
+  [routes.services]: "2026-12-28",
+  [routes.contact]: "2026-12-28",
+  [routes.about]: "2026-12-28",
   [routes.blog]: "2026-12-26",
-  [routes.privacy]: "2026-12-26", // khớp "Cập nhật" trong app/[lang]/privacy/page.tsx
+  [routes.privacy]: "2026-12-28", // khớp "Cập nhật" trong app/[lang]/privacy/page.tsx
+  [routes.security]: "2026-12-28", // khớp "Cập nhật" trong app/[lang]/security/page.tsx
 };
 
 const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
@@ -29,6 +30,7 @@ const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
   { path: routes.contact, changeFrequency: "yearly", priority: 0.7 },
   { path: routes.about, changeFrequency: "yearly", priority: 0.6 },
   { path: routes.blog, changeFrequency: "daily", priority: 0.5 },
+  { path: routes.security, changeFrequency: "yearly", priority: 0.5 },
   { path: routes.privacy, changeFrequency: "yearly", priority: 0.2 },
 ];
 

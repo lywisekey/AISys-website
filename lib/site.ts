@@ -41,6 +41,7 @@ export const routes = {
   solution: (slug: string) => `/solutions/${slug}`,
   services: "/services",
   privacy: "/privacy",
+  security: "/security",
   blog: "/blog",
   posts: "/blog/posts",
   post: (slug: string) => `/blog/${slug}`,

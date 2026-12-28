@@ -38,6 +38,7 @@ const T = {
     techNote: "Chosen to fit the systems you already have and the team that will run them; we don't make you switch to ours.",
     faqTitle: "Frequently asked questions",
     faqNote: (name: string) => `Questions clients often ask about ${name}.`,
+    security: "How we handle your data, code and access",
     together: "Better together",
     togetherTitle: (name: string) => `Often paired with ${name}`,
     togetherNote: "All AISys solutions share one platform, so they combine with very little effort.",
@@ -62,6 +63,7 @@ const T = {
     techNote: "Chọn theo hệ thống bạn đang có và đội sẽ vận hành nó, không bắt bạn đổi theo chúng tôi.",
     faqTitle: "Câu hỏi thường gặp",
     faqNote: (name: string) => `Những câu khách hàng hay hỏi về ${name}.`,
+    security: "Cách chúng tôi xử lý dữ liệu, mã nguồn và quyền truy cập",
     together: "Dùng cùng nhau",
     togetherTitle: (name: string) => `Thường đi cùng ${name}`,
     togetherNote: "Các giải pháp của AISys dùng chung một nền tảng, nên ghép lại với nhau rất nhẹ nhàng.",
@@ -271,6 +273,12 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
         <Reveal>
           <h2 className="text-3xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">{t.faqTitle}</h2>
           <p className="mt-3 text-[15px] text-muted">{t.faqNote(product.name)}</p>
+          <Link
+            href={localizePath(lang, routes.security)}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm text-fg underline-offset-4 hover:underline"
+          >
+            {t.security} <ArrowRight className="size-3.5" />
+          </Link>
         </Reveal>
         <div className="divide-y divide-line border-y border-line">
           {p.faq.map((f) => (

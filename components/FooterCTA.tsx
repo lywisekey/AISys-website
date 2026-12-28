@@ -23,6 +23,7 @@ const T = {
     resources: "Resources",
     aiReading: "AI reading list",
     privacy: "Privacy policy",
+    security: "Security & data protection",
     cookies: "Cookie settings",
   },
   vi: {
@@ -36,6 +37,7 @@ const T = {
     resources: "Tài nguyên",
     aiReading: "Blog AI tổng hợp",
     privacy: "Chính sách bảo mật",
+    security: "Bảo mật & dữ liệu",
     cookies: "Cài đặt cookie",
   },
 };
@@ -60,6 +62,7 @@ function columns(lang: Locale): Column[] {
       title: t.resources,
       links: [
         { label: t.aiReading, href: routes.blog },
+        { label: t.security, href: routes.security },
         { label: t.privacy, href: routes.privacy },
       ],
     },

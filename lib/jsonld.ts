@@ -47,6 +47,7 @@ export const crumbNames = {
   blog: { en: "Blog", vi: "Blog" },
   contact: { en: "Contact", vi: "Liên hệ" },
   privacy: { en: "Privacy policy", vi: "Chính sách bảo mật" },
+  security: { en: "Security & data protection", vi: "Bảo mật & bảo vệ dữ liệu" },
 } as const;
 
 export type Crumb = { name: string; path: string };
