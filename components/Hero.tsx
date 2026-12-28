@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { useLang } from "@/components/I18nProvider";
-import { ArchitectureDiagram } from "@/components/visuals/ArchitectureDiagram";
+import { HeroStage } from "@/components/visuals/HeroStage";
 import { BookingLink, Container, buttonStyles } from "@/components/ui/primitives";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -37,9 +37,18 @@ const T = {
 export function Hero() {
   const t = T[useLang()];
   return (
-    <section className="relative -mt-16 overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section className="relative -mt-16 overflow-hidden pb-20 sm:pb-28">
+      {/* sân khấu 3D các giải pháp (trang trí), chữ nằm ở phần dưới, đè lên chỗ sân khấu tan vào nền */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        className="absolute inset-x-0 top-0 h-[400px] sm:h-[540px]"
+      >
+        <HeroStage className="absolute inset-0" />
+      </motion.div>
 
-      <Container className="relative">
+      <Container className="relative pt-[300px] sm:pt-[400px]">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div {...fadeUp(0)} className="flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink/[0.03] py-1 pl-2.5 pr-3 text-xs text-muted backdrop-blur">
@@ -73,15 +82,6 @@ export function Hero() {
             </BookingLink>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.35 }}
-          className="relative mt-16 sm:mt-20"
-        >
-          <ArchitectureDiagram />
-        </motion.div>
       </Container>
     </section>
   );
