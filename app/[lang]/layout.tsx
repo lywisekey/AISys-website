@@ -57,7 +57,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}/apple-icon.png`,
-    legalName: siteConfig.legalName,
+    // AISys là thương hiệu của Linkosys Inc. (chủ site xác nhận 2026-12-27): khai báo qua parentOrganization,
+    // không đặt legalName = Linkosys nữa để schema chỉ mô tả một quan hệ (audit F18).
     email: siteConfig.contactEmail,
     telephone: siteConfig.phone.tel,
     address: {
@@ -81,10 +82,15 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         availableLanguage: ["English", "Vietnamese"],
       },
     ],
-    // TO CONFIRM: areaServed — danh sách quốc gia/thị trường AISys thật sự phục vụ (US/EU?) để khai báo; hiện chưa khai báo.
-    // TO CONFIRM: URL hồ sơ thật của AISys (LinkedIn, GitHub, Clutch/G2...) để thêm vào sameAs; repo chỉ có toolgo.app.
-    sameAs: [siteConfig.saasUrl],
-    knowsAbout: ["AI agents", "Software engineering", "Penetration testing", "AI security", "SEO"],
+    // Thị trường chủ site xác nhận 2026-12-28: Việt Nam, EU, Mỹ.
+    areaServed: [
+      { "@type": "Country", name: "Vietnam" },
+      { "@type": "Place", name: "European Union" },
+      { "@type": "Country", name: "United States" },
+    ],
+    // Bỏ toolgo.app khỏi sameAs: đó là sản phẩm, không phải hồ sơ của AISys (audit F19).
+    // TO CONFIRM: URL hồ sơ thật của AISys (LinkedIn công ty, GitHub, Clutch...) rồi thêm lại sameAs.
+    knowsAbout: ["AI agents", "LLM red teaming", "AI penetration testing", "AI software engineering", "AI SEO"],
   };
 
   const webJsonLd = websiteJsonLd(lang);

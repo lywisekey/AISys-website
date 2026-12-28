@@ -38,6 +38,10 @@ const T = {
         The team is small on purpose. The person you talk to in the first meeting is the one who designs the architecture and writes
         the code — no sales layer in between, no promises an engineer hasn&apos;t signed off on.
       </>,
+      <>
+        AISys is a brand of <S>{siteConfig.legalName}</S>, a US company (Irvine, California). The engineering team is based in Hanoi,
+        Vietnam, works in English and Vietnamese, and takes on projects in Vietnam, Europe and the United States.
+      </>,
     ],
     principles: "How we work",
     principlesTitle: "What we don't compromise on",
@@ -69,6 +73,10 @@ const T = {
       <>
         Đội ngũ nhỏ có chủ đích. Người bạn trao đổi trong buổi đầu tiên cũng là người thiết kế kiến trúc và viết code — không có lớp
         sales ở giữa, không có lời hứa mà kỹ sư không ký tên.
+      </>,
+      <>
+        AISys là thương hiệu của <S>{siteConfig.legalName}</S>, công ty Mỹ (Irvine, California). Đội kỹ sư làm việc tại Hà Nội, trao đổi
+        bằng tiếng Việt và tiếng Anh, nhận dự án ở Việt Nam, châu Âu và Mỹ.
       </>,
     ],
     principles: "Nguyên tắc làm việc",
