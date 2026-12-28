@@ -7,9 +7,9 @@ import { buttonStyles } from "@/components/ui/styles";
 import { getCompany, getProblemSolutions } from "@/lib/content";
 import { alternatesFor, localizePath } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
-import { crumbNames } from "@/lib/jsonld";
+import { crumbNames, orgRef } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
-import { getProduct, products, routes } from "@/lib/site";
+import { getProduct, products, routes, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const T = {
@@ -76,6 +76,28 @@ export default async function ServicesPage() {
   const t = T[lang];
   const { engagements, fitCases, processSteps } = getCompany(lang);
   const problemSolutions = getProblemSolutions(lang);
+  // Service + 3 Offer lấy đúng từ 3 cách hợp tác hiển thị trên trang (audit F21); không khai báo giá vì trang chưa có.
+  const url = `${siteConfig.url}${localizePath(lang, routes.services)}`;
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: pageMeta.services.title[lang].replace(/ \| AISys$/, ""),
+    serviceType: lang === "vi" ? "Dịch vụ kỹ thuật AI" : "AI engineering services",
+    description: pageMeta.services.description[lang],
+    url,
+    inLanguage: lang === "vi" ? "vi-VN" : "en",
+    provider: orgRef(),
+    areaServed: ["Vietnam", "European Union", "United States"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t.modelsTitle,
+      itemListElement: engagements.map((e) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: e.name, description: `${e.meta}. ${e.points.join(". ")}.`, provider: orgRef() },
+      })),
+    },
+  };
   return (
     <PageShell
       eyebrow="Services"
@@ -84,6 +106,7 @@ export default async function ServicesPage() {
       align="center"
       crumbs={[{ name: crumbNames.services[lang], path: routes.services }]}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <Reveal className="flex flex-wrap items-center justify-center gap-3">
         <BookingLink className={buttonStyles.primary}>
           {t.book} <ArrowRight className="size-4" />
