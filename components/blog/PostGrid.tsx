@@ -8,7 +8,7 @@ import { postDate, readingMinutes, type Post } from "@/lib/posts";
 import { routes } from "@/lib/site";
 
 /** Thẻ một bài viết của AISys (trang nội bộ, không mở tab mới). */
-export function PostCard({ post: p, lang, variant = 0 }: { post: Post; lang: Locale; variant?: number }) {
+export function PostCard({ post: p, lang, variant = 0, heading: H = "h3" }: { post: Post; lang: Locale; variant?: number; heading?: "h2" | "h3" }) {
   const b = p[lang];
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
@@ -25,11 +25,11 @@ export function PostCard({ post: p, lang, variant = 0 }: { post: Post; lang: Loc
           <TopicChip topic={p.topic} />
           <time dateTime={postDate(p)}>{formatFeedDate(postDate(p), lang)}</time>
         </div>
-        <h3 className="mt-4 text-balance text-lg font-semibold leading-snug tracking-[-0.015em] text-fg">
+        <H className="mt-4 text-balance text-lg font-semibold leading-snug tracking-[-0.015em] text-fg">
           <Link href={localizePath(lang, routes.post(p.slug))} className="after:absolute after:inset-0">
             {b.title}
           </Link>
-        </h3>
+        </H>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{b.description}</p>
         <p className="mt-auto flex items-center justify-between pt-5 text-xs text-subtle">
           <span>

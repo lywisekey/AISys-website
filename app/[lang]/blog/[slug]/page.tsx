@@ -35,7 +35,7 @@ const T = {
       "This article is AISys's own summary and commentary. The original article and its images belong to their authors; read it for the full details.",
     readOriginal: "Read the original",
     related: "Related solution",
-    learn: "Learn more",
+    learn: (name: string) => `Explore ${name}`,
     contact: "Talk to an engineer",
     more: "More from the blog",
     by: "By",
@@ -52,7 +52,7 @@ const T = {
       "Bài viết này là phần tóm tắt và nhận định riêng của AISys. Bài gốc và hình ảnh thuộc về tác giả; đọc bài gốc để xem đầy đủ chi tiết.",
     readOriginal: "Đọc bài gốc",
     related: "Giải pháp liên quan",
-    learn: "Tìm hiểu thêm",
+    learn: (name: string) => `Xem giải pháp ${name}`,
     contact: "Trao đổi với kỹ sư",
     more: "Bài viết khác",
     by: "Tác giả",
@@ -251,7 +251,7 @@ async function PostContent({ params }: { params: PageProps<"/[lang]/blog/[slug]"
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
                   <Link href={href(product.href)} className={buttonStyles.secondary}>
-                    {t.learn}
+                    {t.learn(product.name)}
                   </Link>
                   <BookingLink topic={product.name} className={`${buttonStyles.primary} group`}>
                     {t.contact} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

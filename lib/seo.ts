@@ -11,33 +11,33 @@ type Meta = { title: L10n; description: L10n };
 export const pageMeta = {
   home: {
     title: {
-      en: "AISys: AI Software Factory, Agents, Security & SEO",
+      en: "AI Agent, Software & LLM Security Services | AISys",
       vi: "AISys: Nhà máy phần mềm AI, Agent, Bảo mật & AI SEO",
     },
     description: {
-      en: "AISys builds, runs and secures AI systems for businesses: Software Factory, Enterprise AI Agents, AI Security and AI SEO, built by an in-house team.",
+      en: "AISys builds custom AI agents, ships software with AI coding agents and red-teams LLM apps. In-house engineers reply within 24 business hours.",
       vi: "AISys xây dựng, vận hành và bảo mật hệ thống AI cho doanh nghiệp: Software Factory, Enterprise AI Agents, AI Security và AI SEO, do đội kỹ sư in-house làm.",
     },
   },
   solutions: {
     title: {
-      en: "AI Solutions: Agents, Software Factory, Security, SEO",
+      en: "AI Solutions for Business: Agents, Security, SEO | AISys",
       vi: "Giải pháp AI: Agent, Software Factory, Bảo mật, SEO | AISys",
     },
     description: {
-      en: "Four AISys solutions, each running in production every day: Enterprise AI Agents, Software Factory, AI Security and AI SEO, from one in-house team.",
+      en: "Compare four AISys solutions: custom AI agents, an AI software factory, LLM red teaming and AI SEO. See what each one does and which problem it fits.",
       vi: "Bốn giải pháp của AISys, mỗi giải pháp là một hệ thống đang chạy thật mỗi ngày: Enterprise AI Agents, Software Factory, AI Security và AI SEO.",
     },
   },
-  // TO CONFIRM: từ khoá "offshore AI engineers Vietnam" cần xác nhận đội kỹ sư làm việc từ Việt Nam, có nhận khách nước ngoài theo mô hình offshore không (múi giờ, hợp đồng, thị trường phục vụ). Repo chỉ có dấu hiệu gián tiếp (tên miền .vn, Luật bảo vệ dữ liệu cá nhân của Việt Nam trong trang Privacy) nên chưa đưa "offshore"/"Vietnam" vào nội dung.
-  // TO CONFIRM: "dedicated AI engineering team Vietnam" — đội kỹ sư làm việc ở đâu, múi giờ nào, trùng giờ làm việc với khách ra sao. Trang công ty ghi địa chỉ Linkosys ở Mỹ, không ghi vị trí đội kỹ sư, nên chưa đưa "Vietnam" vào nội dung.
+  // Đội kỹ sư ở Hà Nội, nhận khách Việt Nam, EU, Mỹ (chủ site xác nhận 2026-12-28).
+  // TO CONFIRM: múi giờ / số giờ làm việc trùng với khách EU, US nếu muốn nêu trên trang.
   services: {
     title: {
-      en: "Dedicated AI Engineering Team: Hire LLM Engineers | AISys",
+      en: "Hire a Dedicated AI Engineering Team in Vietnam | AISys",
       vi: "Đội kỹ sư AI riêng: Thuê kỹ sư LLM theo tháng | AISys",
     },
     description: {
-      en: "Hire LLM engineers monthly as a dedicated AI engineering team, or take a fixed-scope project. See how AI agent development cost is quoted.",
+      en: "Hire LLM, computer vision or MLOps engineers monthly (3-month minimum), or book a fixed-scope project. Start with a free 60-minute call.",
       vi: "Thuê kỹ sư LLM theo tháng thành đội kỹ sư AI riêng, hoặc làm dự án trọn gói. Xem cách tính chi phí phát triển AI agent và báo giá theo phạm vi.",
     },
   },
@@ -86,7 +86,7 @@ export const pageMeta = {
 } satisfies Record<string, Meta>;
 
 export const solutionMeta: Record<ProductSlug, Meta> = {
-  // Title ai-agents đã được chủ site duyệt ngày 2026-12-27; không tự đổi lại.
+  // Title ai-agents và ai-seo đã được chủ site duyệt ngày 2026-12-27; không tự đổi lại.
   // TO CONFIRM: "AI agent development company Germany / Netherlands / Poland" — việc cần làm là ngoài site (tạo hồ sơ danh bạ: cần pháp nhân, địa chỉ, người đại diện hồ sơ). Chưa tạo trang quốc gia vì repo không có khách hàng nào ở các nước đó.
   "ai-agents": {
     title: {
@@ -94,17 +94,17 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Phát triển AI Agent riêng cho doanh nghiệp | AISys",
     },
     description: {
-      en: "AI agent development company: enterprise AI agents development on Nexa, running business tasks 24/7, wired into your CRM, ERP and docs, with approvals.",
+      en: "Custom AI agents wired into your CRM, ERP and documents, with human approval, budgets and full logs. Trial on your real data in 2-4 weeks.",
       vi: "Công ty phát triển AI agent doanh nghiệp trên nền tảng Nexa: tự động hoá nghiệp vụ 24/7, nối vào CRM, ERP, tài liệu, có bước duyệt và kiểm soát chi phí.",
     },
   },
   "software-factory": {
     title: {
-      en: "AI Software Factory: Agents Build, Engineers Approve | AISys",
+      en: "AI Software Factory: Coding Agents in Your Repo | AISys",
       vi: "Nhà máy phần mềm AI: Agent làm, kỹ sư nghiệm thu | AISys",
     },
     description: {
-      en: "AI software factory development service: AI coding agents work in your new or existing GitHub codebase; AISys engineers review and sign off each step.",
+      en: "AI coding agents work in your new or existing GitHub repo: specs, code, tests and pull requests. AISys engineers review and sign off every batch.",
       vi: "Dịch vụ nhà máy phần mềm AI: AI Agent viết code trên codebase GitHub mới hoặc sẵn có của bạn, kỹ sư AISys review và nghiệm thu từng bước.",
     },
   },
@@ -129,7 +129,7 @@ export const solutionMeta: Record<ProductSlug, Meta> = {
       vi: "Dịch vụ AI SEO: SEO agent làm việc mỗi ngày | AISys",
     },
     description: {
-      en: "AI SEO agent service for WordPress and custom CMS: Search Console opportunities, a Quality Gate, an approval workflow and daily rank protection.",
+      en: "An AI SEO agent that finds Search Console opportunities, writes through a quality gate and lets you set the approval level. For WordPress or custom CMS.",
       vi: "Dịch vụ AI SEO agent cho WordPress và CMS riêng: cơ hội từ Search Console, Quality Gate, quy trình duyệt và bảo vệ thứ hạng từ khoá mỗi ngày.",
     },
   },

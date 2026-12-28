@@ -13,9 +13,9 @@ export const pillars: Pillar[] = [
     summary:
       "Hand off work in plain words, approve what matters. Agents run on a schedule or on events, plug into the systems you already use and log every run.",
     sceneTitle: "An invoice goes from the inbox to the expense ledger, with a human sign-off",
-    headline: "Enterprise AI agents development: a team of agents working inside your systems",
+    headline: "Enterprise AI agent development: agents that work inside your systems",
     intro:
-      "AISys is an AI agent development company: we handle enterprise AI agents development, building and deploying agents on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
+      "AISys builds and deploys custom AI agents for businesses on the Nexa platform. Each agent has its own instructions, model, tools and budget. Your staff hand off work in plain language, approve the actions that matter, and let agents run on a schedule or when events arrive. Agents connect to the systems you already use, access is tightly scoped, and every run records who asked, which model ran, what it cost and what came out.",
     cta: "Discuss a process to automate",
     ctaNote: "Describe the process that takes the most effort today. We build a trial agent on your real data so you can judge it before deciding.",
     includes: ["Nexa platform", "Agents & Agent Builder", "Workflows & Routines", "Knowledge base (RAG)", "Document & Vision Agents", "Chat channels: Slack, Teams, Zalo…"],
@@ -134,7 +134,7 @@ export const pillars: Pillar[] = [
         q: "What do we need to get started?",
         a: "A specific process, someone to own approvals and access to the systems involved. AISys handles agent configuration, integrations and the evaluation set; your team is then trained to run it themselves.",
       },
-      // TO CONFIRM: case study thật (khách hàng được phép nêu tên hoặc ẩn danh, quy trình, số liệu trước/sau) cho từ khoá "enterprise AI agents development company" và cho use case hoá đơn; repo chưa có nên chưa viết case study.
+      // TO CONFIRM: case study thật (khách hàng được phép nêu tên hoặc ẩn danh, quy trình, số liệu trước/sau) cho từ khoá "enterprise AI agent development" và cho use case hoá đơn; repo chưa có nên chưa viết case study.
       {
         q: "How does an AI invoice processing agent with human approval work?",
         a: "Here is an example workflow on Nexa. A new invoice email triggers it, the Document Agent reads the invoice and turns it into structured data, and the workflow waits for your accounting owner to approve it in their Inbox, where they can edit, approve or reject. After approval the row is written to Google Sheets, Teams is notified and the run is logged with its cost. The simulation at the top of this page shows this flow with sample data.",

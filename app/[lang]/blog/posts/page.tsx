@@ -57,7 +57,7 @@ export default async function PostsPage() {
           slug: p.slug,
           topic: p.topic,
           text: [p.en.title, p.vi.title, p[lang].description, p.source.name, p.source.title, getProduct(p.topic)?.name].join(" "),
-          card: <PostCard post={p} lang={lang} variant={variants[i]} />,
+          card: <PostCard post={p} lang={lang} variant={variants[i]} heading="h2" />,
         }))}
       />
     </PageShell>
