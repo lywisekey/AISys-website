@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// `next dev` cần eval() (React dựng lại call stack) và WebSocket cho HMR; production không cần nên không mở.
+const isDev = process.env.NODE_ENV !== "production";
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -25,11 +28,11 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://*.googletagmanager.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com",
+              `connect-src 'self'${isDev ? " ws: wss:" : ""} https://*.googletagmanager.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com`,
               "base-uri 'self'",
               "object-src 'none'",
               "frame-ancestors 'self'",

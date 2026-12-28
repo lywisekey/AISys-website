@@ -97,7 +97,11 @@ function SectionTitle({ eyebrow, title, note }: { eyebrow: string; title: string
 /**
  * Đọc `params` ngay ở page, không bọc <Suspense>: mọi slug đều có trong generateStaticParams nên trang dựng tĩnh trọn vẹn,
  * và <main> nằm thẳng trong HTML thay vì trong <div hidden> chờ JavaScript (audit F2). Slug lạ → notFound().
+ * `instant = false`: cả trang phụ thuộc slug nên không có App Shell dùng chung đáng giữ (trước đây chỉ là một khung trống);
+ * điều hướng tới trang chờ bản dựng tĩnh của đúng URL thay vì hiện khung trống (Next: instant-shell-url-data).
  */
+export const instant = false;
+
 export default async function SolutionPage({ params }: PageProps<"/[lang]/solutions/[slug]">) {
   const { slug } = await params;
   const lang = await getLang();
