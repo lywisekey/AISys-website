@@ -5,8 +5,8 @@ import { useLang } from "@/components/I18nProvider";
 import { getProduct, type ProductSlug } from "@/lib/site";
 
 /**
- * Nền hero kiểu "sân khấu 3D": một mặt phẳng nghiêng chứa các bảng minh hoạ của 4 giải pháp, trôi chậm qua khung hình.
- * Mỗi bảng có màu (tint của sản phẩm) và chuyển động riêng. Thuần trang trí: aria-hidden, không có số liệu thật.
+ * Nền hero kiểu "sân khấu 3D": một mặt lưới nghiêng, trên đó 4 biểu đồ của 4 giải pháp (không đóng hộp) trôi chậm qua khung hình.
+ * Mỗi biểu đồ có màu (tint của sản phẩm) và chuyển động riêng. Thuần trang trí: aria-hidden, không có số liệu thật.
  * Chỉ dùng CSS animation (transform/opacity); dừng khi hero ra khỏi màn hình hoặc khi người dùng bật giảm chuyển động.
  */
 
@@ -160,41 +160,34 @@ const ART: Record<ProductSlug, (p: { c: string }) => ReactNode> = {
   "ai-seo": SeoArt,
 };
 
-function Panel({ slug }: { slug: ProductSlug }) {
+/** Một vùng biểu đồ vẽ thẳng lên mặt lưới: không viền, không nền thẻ, chỉ nhãn nhỏ theo màu giải pháp. */
+function Zone({ slug }: { slug: ProductSlug }) {
   const lang = useLang();
   const p = getProduct(slug)!;
   const Art = ART[slug];
-  const [title, sub] = LABELS[slug][lang];
   return (
-    <div
-      className="relative h-[230px] w-[380px] shrink-0 overflow-hidden rounded-2xl border border-line bg-surface/70 p-5"
-      style={{ backgroundImage: `radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, ${p.tint} 14%, transparent), transparent 60%)` }}
-    >
-      <div className="flex items-center gap-2">
+    <div className="relative h-[230px] w-[520px] shrink-0">
+      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: p.tint }}>
         <span className="size-1.5 rounded-full" style={{ backgroundColor: p.tint }} />
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: p.tint }}>
-          {p.name}
-        </span>
-      </div>
-      <p className="mt-2 text-[17px] font-semibold tracking-tight text-fg">{title}</p>
-      <p className="font-mono text-[11px] text-subtle">{sub}</p>
-      <div className="absolute inset-x-5 bottom-4 h-[118px]">
+        {p.name}
+        <span className="normal-case tracking-normal text-subtle">· {LABELS[slug][lang][0]}</span>
+      </p>
+      <div className="absolute inset-x-0 bottom-0 h-[190px]">
         <Art c={p.tint} />
       </div>
     </div>
   );
 }
 
-const ROW_A: ProductSlug[] = ["ai-agents", "software-factory", "ai-security", "ai-seo"];
-const ROW_B: ProductSlug[] = ["ai-security", "ai-seo", "ai-agents", "software-factory"];
+const ORDER: ProductSlug[] = ["ai-agents", "software-factory", "ai-security", "ai-seo"];
 
-function Row({ order, reverse, duration }: { order: ProductSlug[]; reverse?: boolean; duration: number }) {
-  // nhân đôi danh sách để dải trôi liên tục (dịch đúng -50% rồi lặp)
-  const items = [...order, ...order, ...order, ...order];
+function Strip() {
+  // hai bản giống nhau nối tiếp: dịch đúng -50% rồi lặp lại liền mạch
+  const items = [...ORDER, ...ORDER];
   return (
-    <div className="hs-pan flex w-max gap-6" style={{ animationDuration: `${duration}s`, animationDirection: reverse ? "reverse" : "normal" }}>
+    <div className="hs-pan flex w-max gap-24 px-12" style={{ animationDuration: "70s" }}>
       {items.map((s, i) => (
-        <Panel key={i} slug={s} />
+        <Zone key={i} slug={s} />
       ))}
     </div>
   );
@@ -215,12 +208,12 @@ export function HeroStage({ className }: { className?: string }) {
     <div ref={ref} aria-hidden className={`hero-stage pointer-events-none select-none overflow-hidden ${className ?? ""}`}>
       <div className="absolute inset-0 [perspective:1300px]">
         <div
-          className="absolute left-1/2 top-[46%] flex flex-col gap-6"
-          style={{ transform: "translate(-50%, -50%) rotateX(52deg) rotateZ(-14deg)", transformStyle: "preserve-3d" }}
+          className="absolute left-1/2 top-1/2"
+          style={{ transform: "translate(-50%, -50%) rotateX(58deg) rotateZ(-10deg)", transformStyle: "preserve-3d" }}
         >
-          <Row order={ROW_A} duration={80} />
-          <Row order={ROW_B} duration={95} reverse />
-          <Row order={ROW_A.slice().reverse()} duration={110} />
+          {/* mặt lưới liền một tấm làm "sàn" cho các biểu đồ */}
+          <div className="bg-grid absolute -inset-x-[40%] -inset-y-[120%] [mask-image:radial-gradient(closest-side,#000,transparent)]" />
+          <Strip />
         </div>
       </div>
       {/* chiều sâu: phần xa (phía trên) và hai mép bị làm mờ, rồi tan vào nền */}
