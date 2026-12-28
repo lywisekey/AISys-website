@@ -6,7 +6,7 @@ import { crumbNames } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { routes, siteConfig } from "@/lib/site";
 
-const UPDATED = "27/12/2026";
+const UPDATED = "28/12/2026";
 
 const T = {
   en: {
@@ -61,9 +61,9 @@ function BodyEn() {
         </p>
         <p>
           <strong>Analytics.</strong> We use Google Analytics 4 to see which pages people read, in aggregate. If you are in
-          Vietnam, the EU/EEA, the UK or Switzerland, it stays off until you press &ldquo;Allow&rdquo; on the banner: until then no
-          analytics cookie is set and Google only receives anonymous, cookieless pings. Elsewhere it is on by default and no banner
-          is shown. When it is on, Google sets cookies (<code className="font-mono text-sm">_ga</code>) to count visits. To know which
+          Vietnam, the EU/EEA, the UK or Switzerland, it stays off until you press &ldquo;Allow&rdquo; on the banner: until then the
+          Google Analytics script is not loaded at all, no analytics cookie is set and nothing is sent to Google. Elsewhere it is on
+          by default and no banner is shown. When it is on, Google sets cookies (<code className="font-mono text-sm">_ga</code>) to count visits. To know which
           case applies, our server reads your country from your IP address and keeps only the two-letter country code in a cookie (
           <code className="font-mono text-sm">aisys-geo</code>); your IP address is not stored. Advertising signals are always off;
           the site runs no ads. Wherever you are, you can turn analytics on or off any time with &ldquo;Cookie settings&rdquo; in the
@@ -144,8 +144,8 @@ function BodyVi() {
           </p>
           <p>
             <strong>Analytics.</strong> Chúng tôi dùng Google Analytics 4 để biết tổng quan trang nào được đọc. Nếu bạn ở Việt Nam,
-            EU/EEA, Anh hoặc Thuỵ Sĩ, công cụ này tắt cho tới khi bạn bấm &ldquo;Cho phép&rdquo; trên banner: trước đó không cookie
-            analytics nào được đặt và Google chỉ nhận tín hiệu ẩn danh, không cookie. Ở nơi khác, analytics bật sẵn và không hiện
+            EU/EEA, Anh hoặc Thuỵ Sĩ, công cụ này tắt cho tới khi bạn bấm &ldquo;Cho phép&rdquo; trên banner: trước đó mã Google
+            Analytics không được tải, không cookie analytics nào được đặt và không có dữ liệu nào gửi tới Google. Ở nơi khác, analytics bật sẵn và không hiện
             banner. Khi bật, Google đặt cookie (<code className="font-mono text-sm">_ga</code>) để đếm lượt truy cập. Để biết bạn
             thuộc trường hợp nào, máy chủ của chúng tôi đọc quốc gia từ địa chỉ IP và chỉ giữ mã quốc gia hai chữ cái trong một
             cookie (<code className="font-mono text-sm">aisys-geo</code>); địa chỉ IP không được lưu. Tín hiệu quảng cáo luôn tắt,

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    aisysLoadGA?: () => boolean;
   }
 }
 
@@ -69,8 +70,12 @@ export function CookieConsent() {
       localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
     } catch {}
     window.gtag?.("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
-    // Lượt xem trang hiện tại đã gửi lúc chưa được phép (GA không tính), nên gửi lại một lần để trang này được đếm.
-    if (granted && prev !== "granted" && needsConsent()) window.gtag?.("event", "page_view");
+    if (granted) {
+      // Lần đầu tải gtag.js: lệnh config đang chờ trong dataLayer sẽ tự gửi page_view của trang này.
+      const fresh = window.aisysLoadGA?.();
+      // gtag.js đã chạy từ trước (đổi ý từ "Từ chối" sang "Cho phép") thì gửi lại page_view để trang này được đếm.
+      if (!fresh && prev !== "granted" && needsConsent()) window.gtag?.("event", "page_view");
+    }
     setOpen(false);
   };
 

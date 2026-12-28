@@ -30,11 +30,19 @@ export function needsConsent(): boolean {
 }
 
 /**
- * Phải chạy TRƯỚC khi tải gtag.js để trạng thái consent có sẵn trong dataLayer.
+ * Khởi tạo dataLayer + consent, rồi chỉ tải gtag.js khi được phép (audit F24/F10):
+ *  - đã bấm "Cho phép", hoặc ở ngoài vùng cần xin phép mà chưa từ chối → tải sau khi trang rảnh;
+ *  - còn lại (VN/EU... chưa đồng ý, hoặc đã từ chối) → không tải gtag.js, không gửi gì tới Google.
+ * window.aisysLoadGA() để banner tải ngay khi khách bấm "Cho phép"; trả về true nếu lần này mới tải.
+ * Lệnh config chỉ được đẩy vào dataLayer khi đã được phép (sau consent update), để page_view đầu tiên mang trạng thái granted.
  * Lựa chọn đã lưu trên banner (kể cả khi mở lại từ footer) luôn được ưu tiên.
  */
 export const gaInitScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 var c=null;try{c=localStorage.getItem('${CONSENT_KEY}');}catch(e){}
 var a=c==='granted'||(c!=='denied'&&!${needsConsentJs});
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:a?'granted':'denied',wait_for_update:500});
-gtag('js',new Date());gtag('config','${GA_ID}');`;
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:a?'granted':'denied'});
+gtag('js',new Date());
+function cfg(){if(!window.__aisysCfg){window.__aisysCfg=1;gtag('config','${GA_ID}');}}
+if(a)cfg();
+window.aisysLoadGA=function(){if(window.__aisysGA)return false;window.__aisysGA=1;cfg();var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);return true;};
+if(a){var go=function(){(window.requestIdleCallback||setTimeout)(function(){window.aisysLoadGA();});};document.readyState==='complete'?go():window.addEventListener('load',go);}`;

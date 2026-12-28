@@ -3,7 +3,7 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { I18nProvider } from "@/components/I18nProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
-import { GA_ID, gaInitScript } from "@/lib/analytics";
+import { gaInitScript } from "@/lib/analytics";
 import { WebVitals } from "@/components/WebVitals";
 import { alternatesFor, locales, localizePath, ogLocale } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
@@ -108,10 +108,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webJsonLd) }} />
         {process.env.NODE_ENV === "production" && (
-          <>
-            <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-          </>
+          // gtag.js do gaInitScript tự tải khi được phép (không tải trước khi khách ở VN/EU đồng ý)
+          <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
         )}
       </head>
       <body className="min-h-dvh bg-bg text-fg">
