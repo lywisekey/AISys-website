@@ -70,12 +70,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
     title: { absolute: `${b.metaTitle?.trim() || b.title} | ${siteConfig.name}` },
     description: b.description,
     alternates: alternatesFor(lang, routes.post(slug)),
+    // openGraph của trang ghi đè của layout nên phải khai báo lại siteName; ảnh lấy từ opengraph-image.tsx cùng thư mục.
     openGraph: {
       type: "article",
+      siteName: siteConfig.name,
       title: b.title,
       description: b.description,
       locale: ogLocale[lang],
       publishedTime: postDate(post),
+      modifiedTime: post.updatedAt ?? postDate(post),
+      ...(post.author ? { authors: [post.author] } : {}),
     },
     robots: post.status === "draft" ? { index: false, follow: false } : undefined,
   };
@@ -94,6 +98,9 @@ function articleJsonLd(post: Post, lang: Locale) {
     mainEntityOfPage: url,
     inLanguage: lang === "vi" ? "vi-VN" : "en",
     datePublished: postDate(post),
+    dateModified: post.updatedAt ?? postDate(post),
+    // cùng URL với og:image (app/[lang]/blog/[slug]/opengraph-image.tsx)
+    image: `${siteConfig.url}${localizePath(lang, routes.post(post.slug))}/opengraph-image/og`,
     author: member ? personJsonLd(lang, member) : orgRef(),
     publisher: { ...orgRef(), logo: `${siteConfig.url}/apple-icon.png` },
     isBasedOn: {

@@ -30,7 +30,8 @@ export function personJsonLd(lang: Locale, m: TeamMember) {
     name: m.name,
     jobTitle: m.role,
     description: m.bio,
-    url: abs(lang, routes.about),
+    // neo tới thẻ của người đó trên trang About (chưa có trang riêng cho từng người)
+    url: `${abs(lang, routes.about)}#${personId(m.name).split("#")[1]}`,
     ...(photo ? { image: `${siteConfig.url}${photo}` } : {}),
     ...(profiles?.length ? { sameAs: profiles } : {}),
     worksFor: orgRef(),

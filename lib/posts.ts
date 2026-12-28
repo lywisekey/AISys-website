@@ -34,6 +34,8 @@ export type Post = {
   status: "draft" | "published";
   /** ngày đăng trên aisys.vn (YYYY-MM-DD); null khi còn nháp */
   publishedAt: string | null;
+  /** ngày sửa nội dung thật gần nhất (YYYY-MM-DD); thiếu thì dateModified = publishedAt */
+  updatedAt?: string;
   topic: ProductSlug;
   source: { name: string; title: string; url: string; author?: string; date: string };
   /**
