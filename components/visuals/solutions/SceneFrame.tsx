@@ -62,7 +62,7 @@ export function SceneFrame({
       {/* step bar */}
       <div className="border-t border-line">
         <p className="flex items-center gap-2 px-4 py-3 text-sm text-fg md:hidden">
-          <span className="font-mono text-xs text-subtle">
+          <span className="font-mono text-xs text-muted">
             {phase + 1}/{steps.length}
           </span>
           {steps[phase].label}
@@ -75,6 +75,8 @@ export function SceneFrame({
                 <button
                   type="button"
                   onClick={() => setPhase(i)}
+                  // nhãn chữ bị ẩn dưới md nên nút cần tên riêng cho trình đọc màn hình (Lighthouse button-name)
+                  aria-label={`${i + 1}. ${s.label}`}
                   aria-current={st === "active" ? "step" : undefined}
                   className={cn(
                     "group flex h-full w-full flex-col gap-2 px-3 py-2 text-left transition-colors md:py-3",
@@ -98,7 +100,7 @@ export function SceneFrame({
                   <span
                     className={cn(
                       "hidden text-xs leading-snug md:block",
-                      st === "active" ? "text-fg" : "text-subtle group-hover:text-muted",
+                      st === "active" ? "text-fg" : "text-muted group-hover:text-fg",
                     )}
                   >
                     <span className="font-mono">{String(i + 1).padStart(2, "0")}</span> {s.label}

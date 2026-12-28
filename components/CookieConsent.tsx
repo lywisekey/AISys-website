@@ -4,7 +4,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useHref, useLang } from "@/components/I18nProvider";
-import { buttonStyles } from "@/components/ui/styles";
 import { CONSENT_EVENT, CONSENT_KEY, needsConsent } from "@/lib/analytics";
 import { routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -18,17 +17,23 @@ declare global {
 const T = {
   en: {
     text: "We'd like to use Google Analytics to understand which pages are useful. It stays off unless you allow it.",
+    short: "Allow Google Analytics? It stays off unless you do.",
     more: "Privacy policy",
     accept: "Allow",
     decline: "Decline",
   },
   vi: {
     text: "Chúng tôi muốn dùng Google Analytics để biết trang nào hữu ích. Công cụ này chỉ bật khi bạn cho phép.",
+    short: "Cho phép Google Analytics? Chỉ bật khi bạn đồng ý.",
     more: "Chính sách bảo mật",
     accept: "Cho phép",
     decline: "Từ chối",
   },
 };
+
+// Hai nút cùng cỡ, cùng độ nổi (Allow/Decline ngang nhau); không ghép với buttonStyles vì cn() không gộp class trùng (h-10 vs h-9).
+const btn =
+  "inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-all active:scale-[0.98] sm:h-9 sm:flex-1 sm:text-sm";
 
 function read(): string | null {
   try {
@@ -80,19 +85,21 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-x-4 bottom-4 z-50 rounded-xl border border-line bg-surface p-4 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+          // Mobile: một dải thấp sát đáy để không che nút chính của trang (audit F15); từ sm trở lên là thẻ ở góc phải.
+          className="fixed inset-x-2 bottom-2 z-50 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:block sm:max-w-sm sm:p-4"
         >
-          <p className="text-sm leading-relaxed text-muted">
-            {t.text}{" "}
+          <p className="min-w-0 flex-1 text-xs leading-snug text-muted sm:text-sm sm:leading-relaxed">
+            <span className="sm:hidden">{t.short}</span>
+            <span className="hidden sm:inline">{t.text}</span>{" "}
             <Link href={href(routes.privacy)} className="text-fg underline underline-offset-4">
               {t.more}
             </Link>
           </p>
-          <div className="mt-3 flex gap-2">
-            <button type="button" onClick={() => choose(true)} className={cn(buttonStyles.primary, "h-9 flex-1")}>
+          <div className="flex shrink-0 gap-2 sm:mt-3">
+            <button type="button" onClick={() => choose(true)} className={cn(btn, "bg-fg text-bg hover:bg-fg/90")}>
               {t.accept}
             </button>
-            <button type="button" onClick={() => choose(false)} className={cn(buttonStyles.secondary, "h-9 flex-1")}>
+            <button type="button" onClick={() => choose(false)} className={cn(btn, "border border-line bg-ink/[0.03] text-fg hover:border-line-strong hover:bg-ink/[0.06]")}>
               {t.decline}
             </button>
           </div>
