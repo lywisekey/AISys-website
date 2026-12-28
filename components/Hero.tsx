@@ -5,7 +5,8 @@ import { ArrowRight, MessageSquare } from "lucide-react";
 import { useLang } from "@/components/I18nProvider";
 import { ArchitectureDiagram } from "@/components/visuals/ArchitectureDiagram";
 import { HeroStage } from "@/components/visuals/HeroStage";
-import { BookingLink, Container, buttonStyles } from "@/components/ui/primitives";
+import { BookingLink, Container } from "@/components/ui/primitives";
+import { buttonBase, buttonTone } from "@/components/ui/styles";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -72,12 +73,13 @@ export function Hero() {
             {t.sub}
           </motion.p>
 
-          <motion.div {...fadeUp(0.24)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#solutions" className={cn(buttonStyles.primary, "group h-11 w-full px-5 sm:w-auto")}>
+          {/* hai nút luôn nằm cạnh nhau, vừa với chữ (mobile không giãn hết bề ngang) */}
+          <motion.div {...fadeUp(0.24)} className="mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <a href="#solutions" className={cn(buttonBase, buttonTone.primary, "group h-11 rounded-lg px-5 text-sm")}>
               {t.explore}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-            <BookingLink className={cn(buttonStyles.secondary, "h-11 w-full px-5 sm:w-auto")}>
+            <BookingLink className={cn(buttonBase, buttonTone.secondary, "h-11 rounded-lg px-4 text-sm sm:px-5")}>
               <MessageSquare className="size-4 text-muted" />
               {t.contact}
             </BookingLink>

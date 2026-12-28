@@ -7,7 +7,8 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useHref, useLang } from "@/components/I18nProvider";
 import { Logo } from "@/components/Logo";
-import { BookingLink, buttonStyles } from "@/components/ui/primitives";
+import { BookingLink } from "@/components/ui/primitives";
+import { buttonBase, buttonTone } from "@/components/ui/styles";
 import { localizePath, locales, stripLocale } from "@/lib/i18n";
 import { navItems, products, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ const T = {
     contact: "Contact",
     open: "Open menu",
     close: "Close menu",
+    language: "Language",
     lang: "Language",
   },
   vi: {
@@ -29,6 +31,7 @@ const T = {
     contact: "Liên hệ",
     open: "Mở menu",
     close: "Đóng menu",
+    language: "Ngôn ngữ",
     lang: "Ngôn ngữ",
   },
 };
@@ -200,10 +203,15 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LangSwitch className="hidden sm:flex" />
-          <BookingLink className={cn(buttonStyles.primary, "h-9 px-3 sm:px-4")}>{t.contact}</BookingLink>
+          {/* mobile: viên thuốc nhỏ để không lấn logo; từ sm: nút thường */}
+          <BookingLink
+            className={cn(buttonBase, buttonTone.primary, "h-8 rounded-full px-3.5 text-[13px] sm:h-9 sm:rounded-lg sm:px-4 sm:text-sm")}
+          >
+            {t.contact}
+          </BookingLink>
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg border border-line text-fg md:hidden"
+            className="-mr-1.5 flex size-9 items-center justify-center rounded-full text-fg transition-colors hover:bg-ink/[0.06] md:hidden"
             aria-label={mobileOpen ? t.close : t.open}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
@@ -256,11 +264,10 @@ export function Navbar() {
                   </Link>
                 ),
               )}
-              <div className="flex items-center gap-2 pt-3">
-                <LangSwitch onNavigate={closeAll} className="sm:hidden" />
-                <BookingLink onNavigate={closeAll} className={cn(buttonStyles.primary, "flex-1")}>
-                  {t.contact}
-                </BookingLink>
+              {/* nút Liên hệ đã có trên thanh menu nên không lặp lại ở đây */}
+              <div className="mt-2 flex items-center justify-between border-t border-line px-3 pt-4 sm:hidden">
+                <span className="text-sm text-muted">{t.language}</span>
+                <LangSwitch onNavigate={closeAll} />
               </div>
             </div>
           </motion.div>
