@@ -18,13 +18,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=(), payment=()" },
           // Không dùng includeSubDomains: chưa chắc mọi subdomain của aisys.vn đều có HTTPS (quyết định 2026-12-27).
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
-          // CSP tối thiểu, chỉ gồm các chỉ thị không làm hỏng script inline của Next / theme.
-          // TO CONFIRM: siết thêm script-src/style-src (cần nonce) sau khi thử ở chế độ Report-Only.
-          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'" },
-          // CSP đầy đủ ở chế độ Report-Only: chỉ báo vi phạm (xem ở DevTools Console), không chặn. Cho phép inline vì Next/theme/GA dùng script inline.
-          // TO CONFIRM: endpoint nhận báo cáo (report-uri/report-to) và theo dõi vi phạm một thời gian trước khi chuyển sang enforce (nên dùng nonce).
+          // CSP áp dụng thật (audit F5): đã chạy Report-Only và crawl 15 trang × 2 vùng (US, DE có bấm Allow) ngày 2026-12-28, không có vi phạm.
+          // Vẫn cho phép script inline vì Next/theme/GA dùng script inline. TO CONFIRM: chuyển sang nonce để bỏ 'unsafe-inline'.
+          // Lưu ý: thêm dịch vụ ngoài (chat, video, font CDN...) thì phải thêm domain vào đây, nếu không trình duyệt sẽ chặn.
           {
-            key: "Content-Security-Policy-Report-Only",
+            key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
