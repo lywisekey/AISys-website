@@ -7,13 +7,14 @@ import { useLang } from "@/components/I18nProvider";
 import type { L10n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const T: L10n<{ run: string; scanning: string; rerun: string; clean: string; num: string }> = {
+const T: L10n<{ run: string; scanning: string; rerun: string; clean: string; num: string; sample: string }> = {
   en: {
     run: "Run red-team scan",
     scanning: "Trying 1,250 attack scenarios…",
     rerun: "Run again",
     clean: "0 critical vulnerabilities · Ready to go live",
     num: "en-US",
+    sample: "sample",
   },
   vi: {
     run: "Chạy red-team scan",
@@ -21,6 +22,7 @@ const T: L10n<{ run: string; scanning: string; rerun: string; clean: string; num
     rerun: "Chạy lại",
     clean: "0 lỗ hổng nghiêm trọng · Sẵn sàng go-live",
     num: "vi-VN",
+    sample: "mẫu",
   },
 };
 
@@ -74,7 +76,7 @@ export function SecurityStatus() {
           <span className="text-[13px] font-medium text-fg">Security Posture</span>
         </div>
         <span className="font-mono text-[11px] text-subtle">
-          score <span className="text-emerald-400 light:text-emerald-600">98</span>/100
+          score <span className="text-emerald-400 light:text-emerald-600">98</span>/100 · {t.sample}
         </span>
       </div>
 
@@ -92,12 +94,6 @@ export function SecurityStatus() {
         <li className="flex items-center justify-between px-4 py-2.5">
           <span className="text-muted">Data Leak</span>
           <span className="text-fg">0%</span>
-        </li>
-        <li className="flex items-center justify-between px-4 py-2.5">
-          <span className="text-muted">Compliance</span>
-          <span className="inline-flex items-center gap-1 rounded border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] text-emerald-400 light:text-emerald-600">
-            <Check className="size-3" /> Verified
-          </span>
         </li>
       </ul>
 

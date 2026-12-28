@@ -12,18 +12,20 @@ const H = 180;
 const PAD_T = 18;
 const PAD_B = 8;
 
-const T: L10n<{ months: string[]; units: Record<"organic" | "ai", string>; tabs: string; num: string }> = {
+const T: L10n<{ months: string[]; units: Record<"organic" | "ai", string>; tabs: string; num: string; sample: string }> = {
   en: {
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     units: { organic: "visits", ai: "AI citations" },
     tabs: "Choose growth channel",
     num: "en-US",
+    sample: "Sample data",
   },
   vi: {
     months: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"],
     units: { organic: "lượt truy cập", ai: "trích dẫn AI" },
     tabs: "Chọn kênh tăng trưởng",
     num: "vi-VN",
+    sample: "Số liệu mẫu",
   },
 };
 
@@ -122,7 +124,7 @@ export function SeoChart() {
             transition={{ duration: 0.2 }}
             className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 light:text-cyan-700"
           >
-            <TrendingUp className="size-3" /> {s.badge}
+            <TrendingUp className="size-3" /> {s.badge} · {t.sample}
           </motion.span>
         </AnimatePresence>
       </div>
