@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import type { ComponentProps, ReactNode } from "react";
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 export { buttonStyles } from "@/components/ui/styles";
 import { useHref } from "@/components/I18nProvider";
@@ -11,6 +11,11 @@ import { routes } from "@/lib/site";
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
 /* ───────────────────────── Reveal (fade-up on scroll) ───────────────────────── */
+/**
+ * Hiện dần khi cuộn tới. HTML render sẵn ở trạng thái HIỆN (không ghi opacity:0 vào HTML), để nội dung luôn thấy được
+ * khi không có JavaScript, khi công cụ chụp toàn trang (không cuộn) hoặc trình tự động hoá đọc trang.
+ * Chỉ ẩn rồi hiện dần với khối nằm dưới màn hình đầu tiên, trên trình duyệt thật, khi người dùng không tắt chuyển động.
+ */
 export function Reveal({
   children,
   className,
@@ -22,13 +27,22 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top > window.innerHeight) setArmed(true);
+  }, []);
+  const hidden = armed && !inView;
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, ease: EASE, delay }}
+      initial={false}
+      animate={hidden ? { opacity: 0, y } : { opacity: 1, y: 0 }}
+      transition={hidden ? { duration: 0 } : { duration: 0.65, ease: EASE, delay }}
     >
       {children}
     </motion.div>
