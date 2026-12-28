@@ -371,6 +371,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "Red teaming LLM là gì?",
+        a: "Red teaming LLM là một đợt tấn công có kiểm soát vào chatbot, agent hoặc hệ thống RAG của bạn trước khi người dùng chạm tới. AISys thử Prompt Injection, jailbreak, rò rỉ dữ liệu qua RAG và lạm dụng công cụ theo OWASP Top 10 cho LLM. Kỹ sư duyệt từng lệnh rủi ro, và mỗi lỗ hổng đều kèm bằng chứng cùng các bước tái hiện.",
+      },
+      {
         q: "Kiểm thử bằng AI có an toàn cho hệ thống đang chạy không?",
         a: "Có giới hạn rõ ràng. Lệnh bị cấm (xoá dữ liệu, quét ngoài phạm vi, DoS) bị chặn tự động trước khi chạy. Các lệnh còn lại phải được kỹ sư duyệt. Tốc độ request có thể đặt ở mức thấp, và chúng tôi ưu tiên môi trường staging với tài khoản kiểm thử riêng.",
       },

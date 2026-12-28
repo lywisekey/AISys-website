@@ -389,6 +389,10 @@ export const pillars: Pillar[] = [
     ],
     faq: [
       {
+        q: "What is LLM red teaming?",
+        a: "LLM red teaming is a controlled attack on your chatbot, agent or RAG system before users reach it. AISys tests for Prompt Injection, jailbreaks, data leakage through RAG and tool misuse, following the OWASP Top 10 for LLM. Engineers approve every risky command, and each finding comes with evidence and reproduction steps.",
+      },
+      {
         q: "Is AI-driven testing safe for live systems?",
         a: "Within clear limits. Forbidden commands (deleting data, out-of-scope scanning, DoS) are blocked automatically before they run. Everything else must be approved by an engineer. Request rates can be kept low, and we prefer a staging environment with dedicated test accounts.",
       },
