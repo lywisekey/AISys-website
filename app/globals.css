@@ -223,105 +223,17 @@ section[id] {
 }
 
 /* ───────── Hero stage (components/visuals/HeroStage.tsx) ───────── */
-@keyframes hs-pan {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.hs-pan {
-  animation: hs-pan 80s linear infinite;
-  will-change: transform;
-}
-@keyframes hs-flow {
+/* cả "sàn" agent trôi nhẹ qua lại để có cảm giác camera lướt qua */
+@keyframes hs-drift {
   from {
-    stroke-dashoffset: 1;
+    transform: translate3d(-40px, 0, 0);
   }
   to {
-    stroke-dashoffset: 0;
+    transform: translate3d(40px, -18px, 0);
   }
 }
-.hs-flow {
-  animation: hs-flow 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes hs-blink {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.hs-blink {
-  animation: hs-blink 2.4s ease-in-out infinite;
-}
-@keyframes hs-grow {
-  0%,
-  100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-.hs-grow {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: hs-grow 2.8s ease-in-out infinite;
-}
-@keyframes hs-scan {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(370px);
-  }
-}
-.hs-scan {
-  animation: hs-scan 4s linear infinite;
-}
-@keyframes hs-hit {
-  0%,
-  45% {
-    fill: #ef4444;
-    opacity: 1;
-  }
-  60%,
-  100% {
-    fill: var(--hs-ok);
-    opacity: 0.55;
-  }
-}
-.hs-hit {
-  fill: var(--hs-ok);
-  animation: hs-hit 4s linear infinite;
-}
-@keyframes hs-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.hs-twinkle {
-  animation: hs-twinkle 3s ease-in-out infinite;
-}
-@keyframes hs-draw {
-  0% {
-    stroke-dashoffset: 1;
-  }
-  45%,
-  70% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: -1;
-  }
-}
-.hs-draw {
-  animation: hs-draw 5s ease-in-out infinite;
+.hs-drift {
+  animation: hs-drift 18s ease-in-out infinite alternate;
 }
 .hero-stage[data-paused] * {
   animation-play-state: paused !important;
