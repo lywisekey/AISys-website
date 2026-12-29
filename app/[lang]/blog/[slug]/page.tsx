@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { SiteFooter } from "@/components/FooterCTA";
 import { formatFeedDate } from "@/components/blog/date";
 import { TopicChip } from "@/components/blog/FeedCard";
-import { PostToc, type TocItem } from "@/components/blog/PostToc";
+import { PostToc, PostTocMobile, type TocItem } from "@/components/blog/PostToc";
 import { PostVisual } from "@/components/blog/TopicVisual";
 import { BookingLink, Container } from "@/components/ui/primitives";
 import { buttonStyles } from "@/components/ui/styles";
@@ -142,8 +142,8 @@ function headingIds(headings: string[]) {
   });
 }
 
-/** Tiêu đề được nhảy tới từ mục lục: chừa chỗ cho thanh menu dính (h-16) */
-const anchor = "scroll-mt-24";
+/** Tiêu đề được nhảy tới từ mục lục: chừa chỗ cho thanh menu dính (h-16), trên mobile cộng thêm thanh mục lục */
+const anchor = "scroll-mt-36 lg:scroll-mt-24";
 
 /**
  * Đọc `params` ngay ở page, không bọc <Suspense>: mọi slug đều có trong generateStaticParams nên trang dựng tĩnh trọn vẹn,
@@ -233,7 +233,12 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
                 <PostVisual slug={post.slug} topic={post.topic} />
               </div>
 
-              <article className="mt-12 text-[17px] leading-[1.75] text-muted">
+              {/* mobile: thanh mục lục dính dưới thanh menu (z dưới menu để menu mobile vẫn phủ lên) */}
+              <div className="sticky top-[72px] z-40 mt-8 lg:hidden">
+                <PostTocMobile items={toc} title={t.onPage} />
+              </div>
+
+              <article className="mt-10 text-[17px] lg:mt-12 leading-[1.75] text-muted">
                 <p className="text-lg leading-relaxed text-fg sm:text-xl">{b.intro}</p>
 
                 {b.sections.map((s, i) => (
